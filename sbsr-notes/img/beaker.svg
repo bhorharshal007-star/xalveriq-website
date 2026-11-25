@@ -1,63 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <defs>
-    <radialGradient id="beaker-shadow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.35"/>
+    <radialGradient id="beaker-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#0C1B48" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="beaker-glass" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#eaf4fa" stop-opacity="0.45"/>
-      <stop offset="0.5" stop-color="#dbe9f2" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#eaf4fa" stop-opacity="0.35"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="0.3" stop-color="#e6f1fc" stop-opacity="0.35"/>
+      <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#a9d0f5" stop-opacity="0.45"/>
     </linearGradient>
-    <linearGradient id="beaker-liq" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fbf59a"/>
-      <stop offset="0.4" stop-color="#F3EA1E"/>
-      <stop offset="1" stop-color="#F3EA1E"/>
+    <linearGradient id="beaker-liquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6a8"/>
+      <stop offset="0.45" stop-color="#F3EA1E"/>
+      <stop offset="1" stop-color="#c9bf0e"/>
     </linearGradient>
     <radialGradient id="beaker-bub" cx="0.4" cy="0.4" r="0.6">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
-      <stop offset="0.6" stop-color="#fbf59a" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#fbf6a8" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.15"/>
     </radialGradient>
   </defs>
 
-  <!-- soft ground shadow -->
-  <ellipse cx="200" cy="370" rx="115" ry="11" fill="url(#beaker-shadow)"/>
+  <!-- soft contact shadow -->
+  <ellipse cx="200" cy="354" rx="115" ry="11" fill="url(#beaker-shadow)"/>
 
-  <!-- glass body -->
-  <path d="M110 66L130 50H290V340Q290 356 274 356H126Q110 356 110 340Z" fill="url(#beaker-glass)"/>
+  <!-- glass body with pour spout -->
+  <path d="M100,82 Q112,94 120,100 L280,100 L280,314 Q280,340 254,340 L146,340 Q120,340 120,314 L120,108 Q112,98 100,82 Z" fill="url(#beaker-glass)"/>
 
-  <!-- yellow to amber liquid, about 55 percent full -->
-  <path d="M112 188H288V340Q288 354 274 354H126Q112 354 112 340Z" fill="url(#beaker-liq)"/>
-  <ellipse cx="200" cy="188" rx="88" ry="7" fill="#fbf59a" fill-opacity="0.85"/>
-  <path d="M122 206V330" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+  <!-- lemon liquid, about 55 percent full -->
+  <path d="M122,208 H278 V314 Q278,338 254,338 H146 Q122,338 122,314 Z" fill="url(#beaker-liquid)"/>
+  <path d="M130,222 V318" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- meniscus -->
+  <ellipse cx="200" cy="208" rx="78" ry="5" fill="#fbf6a8" stroke="#c9bf0e" stroke-opacity="0.5" stroke-width="1"/>
 
   <!-- bubbles -->
   <g fill="url(#beaker-bub)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2">
     <circle cx="160" cy="262" r="7"/>
-    <circle cx="196" cy="232" r="4.5"/>
-    <circle cx="232" cy="286" r="9"/>
-    <circle cx="182" cy="318" r="5"/>
-    <circle cx="250" cy="220" r="3.5"/>
-    <circle cx="214" cy="330" r="4"/>
-    <circle cx="146" cy="224" r="3"/>
+    <circle cx="196" cy="236" r="4.5"/>
+    <circle cx="234" cy="286" r="9"/>
+    <circle cx="182" cy="316" r="5"/>
+    <circle cx="250" cy="228" r="3.5"/>
+    <circle cx="146" cy="300" r="3"/>
+    <circle cx="214" cy="326" r="4"/>
   </g>
 
-  <!-- glass outline with light blue-grey edges -->
-  <path d="M110 66L130 50H290V340Q290 356 274 356H126Q110 356 110 340Z" fill="none" stroke="#a9bfcf" stroke-width="4" stroke-linejoin="round"/>
+  <!-- glass outline -->
+  <path d="M100,82 Q112,94 120,100 L280,100 L280,314 Q280,340 254,340 L146,340 Q120,340 120,314 L120,108 Q112,98 100,82 Z" fill="none" stroke="#7ea6c0" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="200" cy="100" rx="80" ry="6" fill="#ffffff" fill-opacity="0.5" stroke="#7ea6c0" stroke-width="1.5"/>
 
   <!-- measurement ticks -->
-  <g stroke="#5b7383" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round" fill="none">
-    <path d="M278 100H290"/>
-    <path d="M264 140H290"/>
-    <path d="M278 180H290"/>
-    <path d="M264 220H290"/>
-    <path d="M278 260H290"/>
-    <path d="M264 300H290"/>
+  <g stroke="#0C1B48" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round">
+    <line x1="270" y1="140" x2="280" y2="140"/>
+    <line x1="256" y1="180" x2="280" y2="180"/>
+    <line x1="270" y1="220" x2="280" y2="220"/>
+    <line x1="256" y1="260" x2="280" y2="260"/>
+    <line x1="270" y1="300" x2="280" y2="300"/>
   </g>
 
   <!-- glass reflections -->
-  <path d="M124 96V316" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="7" stroke-linecap="round"/>
-  <path d="M282 110V320" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
-  <path d="M136 56H156" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>
+  <line x1="132" y1="118" x2="132" y2="318" stroke="#ffffff" stroke-opacity="0.75" stroke-width="8" stroke-linecap="round"/>
+  <line x1="270" y1="118" x2="270" y2="300" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+  <line x1="138" y1="112" x2="160" y2="112" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
 </svg>

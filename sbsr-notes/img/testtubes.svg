@@ -1,88 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <defs>
-    <radialGradient id="testtubes-shadow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.35"/>
+    <radialGradient id="testtubes-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#0C1B48" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="testtubes-rack" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0C1B48"/>
-      <stop offset="0.5" stop-color="#0C1B48"/>
-      <stop offset="1" stop-color="#0C1B48"/>
-    </linearGradient>
     <linearGradient id="testtubes-glass" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#eaf4fa" stop-opacity="0.35"/>
-      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.2"/>
-      <stop offset="0.8" stop-color="#dbe9f2" stop-opacity="0.15"/>
-      <stop offset="1" stop-color="#eaf4fa" stop-opacity="0.35"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="0.25" stop-color="#e6f1fc" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#a9d0f5" stop-opacity="0.5"/>
     </linearGradient>
-    <linearGradient id="testtubes-red" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fbf59a"/>
-      <stop offset="0.45" stop-color="#F3EA1E"/>
-      <stop offset="1" stop-color="#1d2f6b"/>
+    <linearGradient id="testtubes-glacier" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a9d0f5"/>
+      <stop offset="0.5" stop-color="#62A7EA"/>
+      <stop offset="1" stop-color="#2f6fb0"/>
     </linearGradient>
-    <linearGradient id="testtubes-green" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fbf59a"/>
-      <stop offset="0.45" stop-color="#62A7EA"/>
+    <linearGradient id="testtubes-navyliq" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d2f6b"/>
+      <stop offset="0.5" stop-color="#1d2f6b"/>
       <stop offset="1" stop-color="#0C1B48"/>
     </linearGradient>
-    <linearGradient id="testtubes-yellow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fbf59a"/>
-      <stop offset="0.45" stop-color="#F3EA1E"/>
-      <stop offset="1" stop-color="#b8ad00"/>
+    <linearGradient id="testtubes-lemon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbf6a8"/>
+      <stop offset="0.5" stop-color="#F3EA1E"/>
+      <stop offset="1" stop-color="#c9bf0e"/>
+    </linearGradient>
+    <linearGradient id="testtubes-navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2f6b"/>
+      <stop offset="1" stop-color="#0C1B48"/>
     </linearGradient>
   </defs>
 
-  <!-- soft ground shadow -->
-  <ellipse cx="200" cy="378" rx="140" ry="12" fill="url(#testtubes-shadow)"/>
+  <!-- soft contact shadow -->
+  <ellipse cx="200" cy="350" rx="150" ry="12" fill="url(#testtubes-shadow)"/>
 
-  <!-- tubes, back layer (glass body + liquid) -->
-  <!-- tube 1 (red) centre x=130 -->
-  <path d="M110 44V296A20 20 0 0 0 150 296V44Z" fill="url(#testtubes-glass)"/>
-  <path d="M112 130V296A18 18 0 0 0 148 296V130Z" fill="url(#testtubes-red)"/>
-  <ellipse cx="130" cy="130" rx="18" ry="4" fill="#fbf59a"/>
-  <!-- tube 2 (green) centre x=200 -->
-  <path d="M180 44V296A20 20 0 0 0 220 296V44Z" fill="url(#testtubes-glass)"/>
-  <path d="M182 150V296A18 18 0 0 0 218 296V150Z" fill="url(#testtubes-green)"/>
-  <ellipse cx="200" cy="150" rx="18" ry="4" fill="#fbf59a"/>
-  <!-- tube 3 (yellow) centre x=270 -->
-  <path d="M250 44V296A20 20 0 0 0 290 296V44Z" fill="url(#testtubes-glass)"/>
-  <path d="M252 120V296A18 18 0 0 0 288 296V120Z" fill="url(#testtubes-yellow)"/>
-  <ellipse cx="270" cy="120" rx="18" ry="4" fill="#fbf59a"/>
+  <!-- rack posts and base -->
+  <rect x="84" y="240" width="14" height="80" rx="5" fill="#0C1B48"/>
+  <rect x="302" y="240" width="14" height="80" rx="5" fill="#0C1B48"/>
+  <rect x="64" y="318" width="272" height="24" rx="10" fill="url(#testtubes-navy)"/>
+  <rect x="74" y="320" width="252" height="3" rx="1.5" fill="#ffffff" opacity="0.3"/>
 
-  <!-- glass outlines, rims and highlights -->
-  <g fill="none" stroke="#a9bfcf" stroke-width="2.5" stroke-linejoin="round">
-    <path d="M110 44V296A20 20 0 0 0 150 296V44"/>
-    <path d="M180 44V296A20 20 0 0 0 220 296V44"/>
-    <path d="M250 44V296A20 20 0 0 0 290 296V44"/>
-  </g>
-  <g fill="#ffffff" stroke="#a9bfcf" stroke-width="1.5">
-    <rect x="107" y="40" width="46" height="8" rx="3"/>
-    <rect x="177" y="40" width="46" height="8" rx="3"/>
-    <rect x="247" y="40" width="46" height="8" rx="3"/>
-  </g>
-  <g fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round">
-    <path d="M118 66V240"/>
-    <path d="M188 66V240"/>
-    <path d="M258 66V240"/>
+  <!-- tube 1: glacier liquid (x 135) -->
+  <path d="M115,50 V270 A20,20 0 0 0 155,270 V50 Z" fill="url(#testtubes-glass)"/>
+  <path d="M117,122 H153 V270 A18,18 0 0 1 117,270 Z" fill="url(#testtubes-glacier)"/>
+  <ellipse cx="135" cy="122" rx="18" ry="3.5" fill="#e6f1fc" stroke="#2f6fb0" stroke-opacity="0.5" stroke-width="1"/>
+
+  <!-- tube 2: navy liquid (x 200) -->
+  <path d="M180,50 V270 A20,20 0 0 0 220,270 V50 Z" fill="url(#testtubes-glass)"/>
+  <path d="M182,150 H218 V270 A18,18 0 0 1 182,270 Z" fill="url(#testtubes-navyliq)"/>
+  <ellipse cx="200" cy="150" rx="18" ry="3.5" fill="#62A7EA" fill-opacity="0.45" stroke="#1d2f6b" stroke-opacity="0.6" stroke-width="1"/>
+
+  <!-- tube 3: lemon liquid (x 265) -->
+  <path d="M245,50 V270 A20,20 0 0 0 285,270 V50 Z" fill="url(#testtubes-glass)"/>
+  <path d="M247,108 H283 V270 A18,18 0 0 1 247,270 Z" fill="url(#testtubes-lemon)"/>
+  <ellipse cx="265" cy="108" rx="18" ry="3.5" fill="#fbf6a8" stroke="#c9bf0e" stroke-opacity="0.6" stroke-width="1"/>
+
+  <!-- glass outlines -->
+  <g fill="none" stroke="#7ea6c0" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M115,50 V270 A20,20 0 0 0 155,270 V50"/>
+    <path d="M180,50 V270 A20,20 0 0 0 220,270 V50"/>
+    <path d="M245,50 V270 A20,20 0 0 0 285,270 V50"/>
   </g>
 
-  <!-- rack: posts and back board -->
-  <rect x="72" y="252" width="14" height="84" rx="5" fill="url(#testtubes-rack)"/>
-  <rect x="314" y="252" width="14" height="84" rx="5" fill="url(#testtubes-rack)"/>
-  <rect x="72" y="252" width="256" height="26" rx="8" fill="url(#testtubes-rack)"/>
-  <!-- holes visible around tube necks -->
-  <g fill="#0C1B48" fill-opacity="0.85">
-    <ellipse cx="130" cy="265" rx="24" ry="7"/>
-    <ellipse cx="200" cy="265" rx="24" ry="7"/>
-    <ellipse cx="270" cy="265" rx="24" ry="7"/>
+  <!-- rims -->
+  <g fill="#ffffff" stroke="#7ea6c0" stroke-width="1.5">
+    <rect x="112" y="44" width="46" height="8" rx="3"/>
+    <rect x="177" y="44" width="46" height="8" rx="3"/>
+    <rect x="242" y="44" width="46" height="8" rx="3"/>
   </g>
-  <!-- rack top highlight and base -->
-  <rect x="78" y="254" width="244" height="4" rx="2" fill="#ffffff" fill-opacity="0.3"/>
-  <rect x="62" y="336" width="276" height="24" rx="10" fill="url(#testtubes-rack)"/>
-  <rect x="70" y="338" width="260" height="4" rx="2" fill="#ffffff" fill-opacity="0.3"/>
 
-  <!-- tube front sections that pass through the rack lip -->
-  <g fill="none" stroke="#a9bfcf" stroke-width="2.5">
-    <path d="M110 268V296A20 20 0 0 0 150 296V268" stroke-opacity="0.9"/>
+  <!-- glossy highlights -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M124,64 V214" stroke-opacity="0.85" stroke-width="4"/>
+    <path d="M189,64 V142" stroke-opacity="0.85" stroke-width="4"/>
+    <path d="M254,64 V100" stroke-opacity="0.85" stroke-width="4"/>
+    <path d="M141,70 V96" stroke-opacity="0.6" stroke-width="2"/>
+    <path d="M206,70 V96" stroke-opacity="0.6" stroke-width="2"/>
+    <path d="M271,70 V96" stroke-opacity="0.6" stroke-width="2"/>
   </g>
+
+  <!-- front rack plate that the tubes pass through -->
+  <rect x="76" y="226" width="248" height="16" rx="6" fill="url(#testtubes-navy)"/>
+  <rect x="82" y="228" width="236" height="2.5" rx="1.25" fill="#ffffff" opacity="0.4"/>
 </svg>

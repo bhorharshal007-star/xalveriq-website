@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="rotate(-4 32 32)"><rect x="9" y="9" width="48" height="48" rx="12" fill="#1f0d0d"/><rect x="5" y="5" width="48" height="48" rx="12" fill="#FBC531" stroke="#1f0d0d" stroke-width="4"/><text x="29" y="38" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#1f0d0d">UR</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="UR-Notes">
+  <rect width="64" height="64" rx="16" fill="#0C1B48"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="12" fill="none" stroke="#F3EA1E" stroke-width="3"/>
+  <g fill="#FFFFFF" stroke="#62A7EA" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M32 36C25 31 17 27 10 28V46C17 45 25 47 32 53Z"/>
+    <path d="M32 36C39 31 47 27 54 28V46C47 45 39 47 32 53Z"/>
+  </g>
+  <path d="M26 32H38M26 24H38M26 16H38" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M32 36C29.6 35 26 33 26 32C26 31 29.6 29 32 28C34.4 27 38 25 38 24C38 23 34.4 21 32 20C29.6 19 26 17 26 16C26 15 29.6 13 32 12" fill="none" stroke="#A9D0F5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 36C34.4 35 38 33 38 32C38 31 34.4 29 32 28C29.6 27 26 25 26 24C26 23 29.6 21 32 20C34.4 19 38 17 38 16C38 15 34.4 13 32 12" fill="none" stroke="#F3EA1E" stroke-width="3" stroke-linecap="round"/>
+</svg>

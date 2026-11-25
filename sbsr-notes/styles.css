@@ -45,8 +45,8 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
 .btn-lemon { background: var(--lemon); color: var(--navy); }
 .btn-ghost { background: #fff; color: var(--ink); }
 .btn-sm { padding: .7em 1.2em; font-size: .92rem; }
-.hero .btn { box-shadow: 4px 4px 0 var(--glacier); }
-.hero .btn:hover { box-shadow: 6px 6px 0 var(--glacier); }
+.hero .btn { box-shadow: 4px 4px 0 var(--navy); }
+.hero .btn:hover { box-shadow: 6px 6px 0 var(--navy); }
 
 .pill {
   display: inline-flex; align-items: center; gap: .5em; font: 700 .78rem/1 var(--body);
@@ -83,9 +83,9 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
 
 /* ---------- hero: animated navy/glacier lab backdrop ---------- */
 .hero {
-  position: relative; overflow: hidden; color: #fff;
+  position: relative; overflow: hidden; color: var(--navy);
   padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem) 4.5rem;
-  background: linear-gradient(135deg, #0C1B48, #1d2f6b 40%, #2f6fb0 75%, #62A7EA);
+  background: linear-gradient(135deg, #ffffff, #f4f9fe 40%, #ffffff 70%, #fdfbe6);
   background-size: 220% 220%; animation: bgShift 18s ease-in-out infinite alternate;
 }
 @keyframes bgShift { to { background-position: 100% 100%; } }
@@ -96,7 +96,7 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
 .back span:nth-child(2) { width: 380px; height: 380px; background: var(--lemon); right: -120px; top: 40%; animation-delay: -7s; opacity: .22; }
 .back span:nth-child(3) { width: 320px; height: 320px; background: var(--glacier-l); left: 40%; bottom: -180px; animation-delay: -13s; opacity: .25; }
 @keyframes blobDrift { to { transform: translate(60px, 40px) scale(1.12); } }
-.mid { color: rgba(255,255,255,.13); }
+.mid { color: rgba(12,27,72,.07); }
 .hex { position: absolute; left: var(--x); top: var(--y); width: 90px; animation: sideDrift var(--d) ease-in-out infinite alternate; }
 @keyframes sideDrift { from { transform: translateX(-40px) rotate(0deg); } to { transform: translateX(60px) rotate(60deg); } }
 .helix-line { position: absolute; right: 2%; top: 0; height: 100%; width: 60px; animation: helixScroll 14s linear infinite; }
@@ -133,31 +133,31 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
 /* SBSR-BIOTECH department highlight */
 .dept {
   display: flex; width: fit-content; max-width: 100%; align-items: center; gap: .9rem; margin-bottom: 1.1rem; padding: .7rem 1.1rem .7rem .7rem;
-  border-radius: 18px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.35);
+  border-radius: 18px; background: #fff; border: 2.5px solid var(--navy);
   backdrop-filter: blur(8px); box-shadow: 4px 4px 0 var(--lemon);
 }
 .dept-icon { flex: none; width: 58px; height: 58px; border-radius: 14px; background: #fff; display: grid; place-items: center; border: 2px solid var(--navy); }
 .dept-icon img { width: 46px; height: 46px; animation: floatY 5s ease-in-out infinite; }
 .dept-text { display: grid; gap: .2rem; }
-.dept-text small { font: 700 .66rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--glacier-l); }
+.dept-text small { font: 700 .66rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--glacier-d); }
 .dept-text strong {
-  font: 800 1.55rem/1 var(--head); letter-spacing: .02em; color: var(--lemon); position: relative; width: max-content;
+  font: 800 1.55rem/1 var(--head); letter-spacing: .02em; color: var(--navy); position: relative; width: max-content;
 }
 .dept-text strong::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; border-radius: 3px; background: var(--glacier); transform-origin: left; animation: markIn 1s .8s both; }
 .dept-info { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
-.dept-info em { font: 700 .7rem/1 var(--body); font-style: normal; padding: .4em .7em; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; }
+.dept-info em { font: 700 .7rem/1 var(--body); font-style: normal; padding: .4em .7em; border-radius: 999px; background: var(--glacier-xl); color: var(--navy); border: 1.5px solid var(--glacier-l); }
 
-.hero-title { font-size: clamp(2.6rem, 5.4vw, 4.4rem); margin: 1rem 0; color: #fff; }
-.hero-title .mark { position: relative; color: var(--lemon); white-space: nowrap; }
+.hero-title { font-size: clamp(2.6rem, 5.4vw, 4.4rem); margin: 1rem 0; color: var(--navy); }
+.hero-title .mark { position: relative; color: var(--glacier-d); white-space: nowrap; }
 .hero-title .mark::after {
   content: ""; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .3em; z-index: -1;
   background: var(--glacier); opacity: .55; border-radius: 6px; transform-origin: left; animation: markIn 1s .6s both;
 }
 @keyframes markIn { from { transform: scaleX(0); } }
-.lead { font-size: 1.12rem; color: #d6e8fa; max-width: 33rem; }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 33rem; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.8rem 0 1.2rem; }
-.trust { color: #d6e8fa; font-size: .95rem; margin: 0; }
-.trust strong { color: #fff; }
+.trust { color: var(--muted); font-size: .95rem; margin: 0; }
+.trust strong { color: var(--navy); }
 
 /* lab scene (all vector) */
 .scene { position: relative; padding: 1rem 2rem 3rem 1rem; }
@@ -166,7 +166,7 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
   box-shadow: 9px 9px 0 var(--lemon); overflow: hidden; transform: rotate(-1.5deg); color: var(--ink);
   animation: cardFloat 7s ease-in-out infinite;
 }
-@keyframes cardFloat { 50% { transform: rotate(-.5deg) translateY(-8px); } }
+@keyframes cardFloat { 50% { transform: rotate(-.4deg) translateX(4px); } }
 .chrome { display: flex; align-items: center; gap: .45rem; padding: .75rem 1rem; border-bottom: 2px solid var(--navy); background: #f7fbff; }
 .tl { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--navy); }
 .tl-red { background: var(--glacier); } .tl-yellow { background: var(--lemon); } .tl-green { background: var(--navy); }
@@ -185,7 +185,7 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
 .b-micro { left: 2%; width: 30%; animation: microBob 6s ease-in-out infinite; transform-origin: bottom center; }
 .b-flask { left: 59%; width: 20%; animation: floatY 5s ease-in-out infinite; }
 .b-beaker { left: 78%; width: 19%; animation: floatY 6s ease-in-out infinite reverse; }
-@keyframes microBob { 50% { transform: rotate(-2deg) translateY(-3px); } }
+@keyframes microBob { 50% { transform: rotate(-2deg); } }
 
 /* books: a standing row that takes turns popping up */
 .books { position: absolute; left: 30%; bottom: 21%; display: flex; align-items: flex-end; gap: 3px; height: 60%; }
@@ -227,7 +227,7 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
 
 /* glass tubes */
 .tubes { position: absolute; right: -2.6rem; bottom: -2.4rem; width: 150px; z-index: 3; filter: drop-shadow(0 14px 16px rgba(0,0,0,.3)); animation: tubesSway 6s ease-in-out infinite; transform-origin: bottom center; }
-@keyframes tubesSway { 50% { transform: rotate(2.5deg) translateY(-6px); } }
+@keyframes tubesSway { 50% { transform: rotate(2deg); } }
 .wave { animation: slosh 2.8s linear infinite; }
 .w2 { animation-duration: 3.4s; } .w3 { animation-duration: 2.4s; }
 @keyframes slosh { from { transform: translateX(0); } to { transform: translateX(-40px); } }
@@ -237,8 +237,8 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
 
 .float-obj { position: absolute; z-index: 4; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(0,0,0,.25)); }
 .fo-prism { width: 120px; right: 16%; top: -2.6rem; animation: floatSpin 8s ease-in-out infinite; }
-@keyframes floatSpin { 50% { transform: translateY(-14px) rotate(8deg) scale(1.05); } }
-@keyframes floatY { 50% { transform: translateY(-10px) rotate(4deg); } }
+@keyframes floatSpin { 50% { transform: translateX(6px) rotate(5deg); } }
+@keyframes floatY { 50% { transform: translateX(4px) rotate(3deg); } }
 
 /* ---------- strip ---------- */
 .strip { display: flex; align-items: center; background: var(--glacier); color: var(--navy); overflow: hidden; border-block: 2.5px solid var(--navy); }
@@ -310,7 +310,7 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
 .s-icon img { width: 86%; height: 86%; object-fit: contain; }
 .s-icon > * { animation: iconFloat 4s ease-in-out infinite; animation-delay: calc(var(--n) * -.6s); }
 .subject:hover .s-icon > * { animation-duration: 1.4s; }
-@keyframes iconFloat { 50% { transform: translateY(-5px) rotate(-4deg) scale(1.04); } }
+@keyframes iconFloat { 50% { transform: translateX(3px) rotate(-4deg); } }
 .bg-coral { background: linear-gradient(145deg, var(--glacier-l), var(--glacier) 60%, var(--glacier-d)); }
 .bg-teal { background: linear-gradient(145deg, #3a4f8f, var(--navy-2) 60%, var(--navy)); }
 .bg-violet { background: linear-gradient(145deg, #7fb8ee, var(--glacier-d) 60%, var(--navy-2)); }
@@ -423,3 +423,16 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- white hero overrides + new logo mark ---------- */
+.hero .front i { background: radial-gradient(circle at 30% 30%, #fff, var(--glacier-l) 60%, transparent); border-color: rgba(98,167,234,.5); }
+.hero .back span:nth-child(1) { opacity: .22; }
+.hero .back span:nth-child(2) { opacity: .3; }
+.hero-title .mark::after { background: var(--lemon); opacity: .8; }
+.festive b[style*="#fff"] { background: var(--glacier-l) !important; }
+.brand-logo { width: 46px; height: 46px; flex: none; filter: drop-shadow(3px 3px 0 rgba(12,27,72,.9)); transition: transform .25s; }
+.brand:hover .brand-logo { transform: rotate(-6deg); }
+.brand-name { color: var(--navy); }
+.brand-sub { color: var(--muted); }
+.brand-dot { background: var(--lemon); box-shadow: 0 0 0 1px var(--navy); }
+.footer-brand .brand-logo { width: 36px; height: 36px; filter: none; }
