@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <defs>
     <radialGradient id="prism-shadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#0e3b2e" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#0e3b2e" stop-opacity="0"/>
+      <stop offset="0" stop-color="#3b0d10" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b0d10" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="prism-glass" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.65"/>
-      <stop offset="0.5" stop-color="#e6f7f2" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#ffece8" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#bcd6e0" stop-opacity="0.38"/>
     </linearGradient>
     <linearGradient id="prism-side" x1="0" y1="0" x2="1" y2="0">
@@ -33,10 +33,10 @@
 
   <!-- rainbow spectrum fan -->
   <g opacity="0.8">
-    <polygon points="262,205 384,104 384,130" fill="#e5484d"/>
+    <polygon points="262,205 384,104 384,130" fill="#f08a24"/>
     <polygon points="262,205 384,130 384,156" fill="#ff9f43"/>
     <polygon points="262,205 384,156 384,182" fill="#f6cf4a"/>
-    <polygon points="262,205 384,182 384,208" fill="#12a37a"/>
+    <polygon points="262,205 384,182 384,208" fill="#ef4b4b"/>
     <polygon points="262,205 384,208 384,234" fill="#3b82f6"/>
     <polygon points="262,205 384,234 384,260" fill="#8b5cf6"/>
   </g>

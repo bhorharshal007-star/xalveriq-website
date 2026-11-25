@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
   <defs>
     <radialGradient id="padlock-shadow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#0e3b2e" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#0e3b2e" stop-opacity="0"/>
+      <stop offset="0" stop-color="#3b0d10" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b0d10" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="padlock-shackle" gradientUnits="userSpaceOnUse" x1="113" y1="0" x2="287" y2="0">
       <stop offset="0" stop-color="#7d8792"/>
@@ -27,8 +27,8 @@
       <stop offset="1" stop-color="#0b1117"/>
     </radialGradient>
     <linearGradient id="padlock-stripe" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff9a9d"/>
-      <stop offset="0.5" stop-color="#e5484d"/>
+      <stop offset="0" stop-color="#ffc58a"/>
+      <stop offset="0.5" stop-color="#f08a24"/>
       <stop offset="1" stop-color="#a52a2e"/>
     </linearGradient>
   </defs>
@@ -37,7 +37,7 @@
   <ellipse cx="200" cy="376" rx="125" ry="12" fill="url(#padlock-shadow)"/>
 
   <!-- shackle depth shadow -->
-  <path d="M130 190V130A70 70 0 0 1 270 130V190" fill="none" stroke="#0e3b2e" stroke-opacity="0.25" stroke-width="34" transform="translate(6 6)"/>
+  <path d="M130 190V130A70 70 0 0 1 270 130V190" fill="none" stroke="#3b0d10" stroke-opacity="0.25" stroke-width="34" transform="translate(6 6)"/>
 
   <!-- polished metal shackle -->
   <path d="M130 190V130A70 70 0 0 1 270 130V190" fill="none" stroke="url(#padlock-shackle)" stroke-width="34"/>
