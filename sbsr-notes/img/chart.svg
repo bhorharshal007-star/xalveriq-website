@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <defs>
     <radialGradient id="chart-shadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#3b0d10" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#3b0d10" stop-opacity="0"/>
+      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0C1B48" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="chart-plate" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
       <stop offset="1" stop-color="#9fc2cf" stop-opacity="0.35"/>
     </linearGradient>
     <linearGradient id="chart-gG" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ff8a80"/>
-      <stop offset="0.6" stop-color="#ef4b4b"/>
-      <stop offset="1" stop-color="#ef4b4b"/>
+      <stop offset="0" stop-color="#a9d0f5"/>
+      <stop offset="0.6" stop-color="#62A7EA"/>
+      <stop offset="1" stop-color="#62A7EA"/>
     </linearGradient>
     <linearGradient id="chart-gR" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffc58a"/>
-      <stop offset="0.6" stop-color="#f08a24"/>
-      <stop offset="1" stop-color="#b85d0c"/>
+      <stop offset="0" stop-color="#fbf59a"/>
+      <stop offset="0.6" stop-color="#F3EA1E"/>
+      <stop offset="1" stop-color="#b8ad00"/>
     </linearGradient>
     <linearGradient id="chart-gD" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#c62828"/>
-      <stop offset="0.6" stop-color="#a61e22"/>
-      <stop offset="1" stop-color="#8e1b1f"/>
+      <stop offset="0" stop-color="#2f6fb0"/>
+      <stop offset="0.6" stop-color="#1d2f6b"/>
+      <stop offset="1" stop-color="#0C1B48"/>
     </linearGradient>
     <linearGradient id="chart-gY" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fde58f"/>
-      <stop offset="0.6" stop-color="#f6cf4a"/>
-      <stop offset="1" stop-color="#d19f1c"/>
+      <stop offset="0" stop-color="#fbf59a"/>
+      <stop offset="0.6" stop-color="#F3EA1E"/>
+      <stop offset="1" stop-color="#b8ad00"/>
     </linearGradient>
   </defs>
 
@@ -40,36 +40,36 @@
   <line x1="74" y1="299" x2="330" y2="299" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
 
   <!-- bar 1 (green) -->
-  <polygon points="66,232 106,232 124,222 84,222" fill="#ff8a80"/>
-  <polygon points="106,232 124,222 124,302 106,312" fill="#c62828"/>
+  <polygon points="66,232 106,232 124,222 84,222" fill="#a9d0f5"/>
+  <polygon points="106,232 124,222 124,302 106,312" fill="#2f6fb0"/>
   <rect x="66" y="232" width="40" height="80" fill="url(#chart-gG)"/>
   <rect x="71" y="240" width="5" height="64" rx="2.5" fill="#ffffff" opacity="0.4"/>
 
   <!-- bar 2 (green) -->
-  <polygon points="136,192 176,192 194,182 154,182" fill="#c62828"/>
-  <polygon points="176,192 194,182 194,302 176,312" fill="#8e1b1f"/>
+  <polygon points="136,192 176,192 194,182 154,182" fill="#2f6fb0"/>
+  <polygon points="176,192 194,182 194,302 176,312" fill="#0C1B48"/>
   <rect x="136" y="192" width="40" height="120" fill="url(#chart-gD)"/>
   <rect x="141" y="200" width="5" height="104" rx="2.5" fill="#ffffff" opacity="0.4"/>
 
   <!-- bar 3 (red) -->
-  <polygon points="206,152 246,152 264,142 224,142" fill="#ffc58a"/>
-  <polygon points="246,152 264,142 264,302 246,312" fill="#b85d0c"/>
+  <polygon points="206,152 246,152 264,142 224,142" fill="#fbf59a"/>
+  <polygon points="246,152 264,142 264,302 246,312" fill="#b8ad00"/>
   <rect x="206" y="152" width="40" height="160" fill="url(#chart-gR)"/>
   <rect x="211" y="160" width="5" height="144" rx="2.5" fill="#ffffff" opacity="0.4"/>
 
   <!-- bar 4 (yellow) -->
-  <polygon points="276,112 316,112 334,102 294,102" fill="#fde99a"/>
-  <polygon points="316,112 334,102 334,302 316,312" fill="#b8891c"/>
+  <polygon points="276,112 316,112 334,102 294,102" fill="#fbf59a"/>
+  <polygon points="316,112 334,102 334,302 316,312" fill="#b8ad00"/>
   <rect x="276" y="112" width="40" height="200" fill="url(#chart-gY)"/>
   <rect x="281" y="120" width="5" height="184" rx="2.5" fill="#ffffff" opacity="0.4"/>
 
   <!-- rising trend line with dots -->
-  <polyline points="95,226 165,186 235,146 305,106" fill="none" stroke="#3b0d10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-  <g fill="#ffffff" stroke="#3b0d10" stroke-width="2.5">
+  <polyline points="95,226 165,186 235,146 305,106" fill="none" stroke="#0C1B48" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+  <g fill="#ffffff" stroke="#0C1B48" stroke-width="2.5">
     <circle cx="95" cy="226" r="5"/>
     <circle cx="165" cy="186" r="5"/>
     <circle cx="235" cy="146" r="5"/>
     <circle cx="305" cy="106" r="5"/>
   </g>
-  <polygon points="332,91 324.2,103.5 317.2,91.3" fill="#3b0d10"/>
+  <polygon points="332,91 324.2,103.5 317.2,91.3" fill="#0C1B48"/>
 </svg>

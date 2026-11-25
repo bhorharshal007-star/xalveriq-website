@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>UR-Notes · SBSR Bioengineering notes, PYQs and lab stuff</title>
   <meta name="description" content="UR-Notes, an unofficial student-run notes hub for the SBSR department (Bioengineering). First Year and Second Year notes, PYQs and lab material, sorted by subject." />
-  <meta name="theme-color" content="#c62828" />
+  <meta name="theme-color" content="#0C1B48" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
   <header class="nav">
     <a href="#top" class="brand" aria-label="UR-Notes home">
       <span class="brand-tile"><span class="brand-mono">UR</span></span>
-      <span class="brand-word"><span class="shine-text">UR-Notes</span><small class="brand-sub">SBSR · Bioengineering</small></span>
+      <span class="brand-word"><span class="brand-name">UR-Notes</span><small class="brand-sub">SBSR<i class="brand-dot"></i>Bioengineering</small></span>
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#years">Years</a>
@@ -26,43 +26,85 @@
       <a href="#community">Community</a>
       <a href="#credits">Credits</a>
     </nav>
-    <a href="#years" class="btn btn-green btn-sm">Get notes</a>
+    <a href="#years" class="btn btn-navy btn-sm">Get notes</a>
   </header>
 
   <main id="top">
-    <!-- ================= HERO ================= -->
+    <!-- ================= HERO (animated lab backdrop) ================= -->
     <section class="hero">
-      <div class="blobs" aria-hidden="true"><span class="blob b-red"></span><span class="blob b-green"></span><span class="blob b-yellow"></span></div>
-      <div class="molecules" aria-hidden="true">
-        <span class="mol" style="--x:6%;--y:72%;--s:46px;--d:14s"></span>
-        <span class="mol" style="--x:46%;--y:12%;--s:30px;--d:11s"></span>
-        <span class="mol" style="--x:92%;--y:80%;--s:38px;--d:16s"></span>
+      <div class="lab-bg" aria-hidden="true">
+        <div class="layer back"><span></span><span></span><span></span></div>
+        <div class="layer mid">
+          <svg class="hex" style="--x:4%;--y:14%;--d:26s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M88 28l10-6M12 72 2 78" stroke="currentColor" stroke-width="3"/></svg>
+          <svg class="hex" style="--x:52%;--y:6%;--d:32s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="currentColor"/></svg>
+          <svg class="hex" style="--x:44%;--y:76%;--d:22s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          <svg class="hex" style="--x:12%;--y:80%;--d:28s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 6v-6M50 94v6" stroke="currentColor" stroke-width="3"/></svg>
+          <svg class="helix-line" viewBox="0 0 60 400"><path d="M10 0c0 50 40 50 40 100s-40 50-40 100 40 50 40 100-40 50-40 100M50 0c0 50-40 50-40 100s40 50 40 100-40 50-40 100 40 50 40 100" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        </div>
+        <div class="layer front">
+          <i style="--x:5%;--d:9s;--w:10px"></i><i style="--x:15%;--d:13s;--w:6px"></i><i style="--x:28%;--d:11s;--w:14px"></i>
+          <i style="--x:41%;--d:15s;--w:8px"></i><i style="--x:55%;--d:10s;--w:12px"></i><i style="--x:66%;--d:14s;--w:6px"></i>
+          <i style="--x:78%;--d:12s;--w:10px"></i><i style="--x:90%;--d:16s;--w:8px"></i><i style="--x:97%;--d:9s;--w:6px"></i>
+        </div>
+      </div>
+
+      <!-- festive confetti + sparkles -->
+      <div class="festive" aria-hidden="true">
+        <b style="--x:6%;--d:9s;--t:0s;--c:#F3EA1E"></b><b style="--x:14%;--d:11s;--t:-3s;--c:#62A7EA"></b><b style="--x:23%;--d:8s;--t:-6s;--c:#fff"></b>
+        <b style="--x:31%;--d:12s;--t:-1s;--c:#F3EA1E"></b><b style="--x:39%;--d:10s;--t:-7s;--c:#a9d0f5"></b><b style="--x:47%;--d:9s;--t:-4s;--c:#fff"></b>
+        <b style="--x:56%;--d:13s;--t:-2s;--c:#F3EA1E"></b><b style="--x:64%;--d:8s;--t:-5s;--c:#62A7EA"></b><b style="--x:72%;--d:11s;--t:-8s;--c:#fff"></b>
+        <b style="--x:80%;--d:10s;--t:-3s;--c:#F3EA1E"></b><b style="--x:88%;--d:12s;--t:-6s;--c:#a9d0f5"></b><b style="--x:95%;--d:9s;--t:-1s;--c:#F3EA1E"></b>
+        <s style="--x:9%;--y:22%;--t:0s"></s><s style="--x:44%;--y:12%;--t:-1.2s"></s><s style="--x:36%;--y:88%;--t:-.6s"></s>
+        <s style="--x:92%;--y:18%;--t:-1.8s"></s><s style="--x:58%;--y:92%;--t:-2.4s"></s><s style="--x:3%;--y:58%;--t:-3s"></s>
       </div>
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="pill pill-green reveal"><i class="pill-dot"></i>Unofficial · Made by students</span>
+          <div class="dept reveal">
+            <span class="dept-icon"><img src="img/dna.svg" alt="" /></span>
+            <span class="dept-text">
+              <small>Department</small>
+              <strong>SBSR-BIOTECH</strong>
+              <span class="dept-info"><em>Bioengineering</em><em>FY + SY</em><em>4 semesters</em><em>26 subjects</em></span>
+            </span>
+          </div>
+          <span class="pill pill-lemon reveal"><i class="pill-dot"></i>Unofficial · Made by students</span>
           <h1 class="hero-title reveal">
             Study smarter.<br>Learn deeper.<br><span class="mark">Stay ahead.</span>
           </h1>
           <p class="lead reveal">Every FY and SY subject for SBSR Bioengineering in one place. Notes, PYQs, lab manuals and assignments, sorted by semester. Tap a subject and land straight in its Drive folder.</p>
           <div class="cta-row reveal">
-            <a href="#years" class="btn btn-green">Explore subjects <span aria-hidden="true">→</span></a>
+            <a href="#years" class="btn btn-lemon">Explore subjects <span aria-hidden="true">→</span></a>
             <a href="#community" class="btn btn-ghost">Join the community</a>
           </div>
           <p class="trust reveal"><strong>26 subjects across 4 semesters</strong>, free forever. No login, no ads.</p>
         </div>
 
-        <!-- Lab scene -->
+        <!-- Lab scene: all vector, sharp at any size -->
         <div class="scene reveal" aria-hidden="true">
           <div class="lab-card">
             <div class="chrome">
               <span class="tl tl-red"></span><span class="tl tl-yellow"></span><span class="tl tl-green"></span>
-              <span class="chrome-title">Lab bench · Bioengineering</span>
+              <span class="chrome-title">Lab bench · SBSR-BIOTECH</span>
               <span class="rec"><i></i>LIVE</span>
             </div>
-            <div class="lab-photo">
-              <img src="img/lab-hero.png" alt="" width="1550" height="875" />
+            <div class="bench">
+              <span class="window"></span>
+              <span class="table"></span>
+              <img class="bi b-micro" src="img/microscope.svg" alt="" />
+              <div class="books">
+                <span class="book" style="--i:0;--h:132px;--c:#0C1B48">Bioengineering</span>
+                <span class="book" style="--i:1;--h:118px;--c:#62A7EA">Physics</span>
+                <span class="book" style="--i:2;--h:126px;--c:#F3EA1E;--fc:#0C1B48">Chemistry</span>
+                <span class="book" style="--i:3;--h:110px;--c:#2f6fb0">Biostatistics</span>
+                <span class="book lean" style="--i:4;--h:122px;--c:#1d2f6b">Genetics</span>
+              </div>
+              <img class="bi b-flask" src="img/flask.svg" alt="" />
+              <img class="bi b-beaker" src="img/beaker.svg" alt="" />
+              <div class="open-book">
+                <span class="page left"></span><span class="page right"></span>
+                <span class="page flip"></span><span class="page flip f2"></span>
+              </div>
               <span class="scan"></span>
             </div>
           </div>
@@ -86,9 +128,9 @@
                 <stop offset=".7" stop-color="#fff" stop-opacity=".1"/>
                 <stop offset="1" stop-color="#fff" stop-opacity=".7"/>
               </linearGradient>
-              <linearGradient id="lq-red" x1="0" x2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset=".5" stop-color="#c62828"/><stop offset="1" stop-color="#8e1b1f"/></linearGradient>
-              <linearGradient id="lq-green" x1="0" x2="1"><stop offset="0" stop-color="#ffc58a"/><stop offset=".5" stop-color="#f08a24"/><stop offset="1" stop-color="#b85d0c"/></linearGradient>
-              <linearGradient id="lq-yellow" x1="0" x2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".5" stop-color="#f2c230"/><stop offset="1" stop-color="#b98a0a"/></linearGradient>
+              <linearGradient id="lq-red" x1="0" x2="1"><stop offset="0" stop-color="#a9d0f5"/><stop offset=".5" stop-color="#62A7EA"/><stop offset="1" stop-color="#2f6fb0"/></linearGradient>
+              <linearGradient id="lq-green" x1="0" x2="1"><stop offset="0" stop-color="#4a64b0"/><stop offset=".5" stop-color="#1d2f6b"/><stop offset="1" stop-color="#0C1B48"/></linearGradient>
+              <linearGradient id="lq-yellow" x1="0" x2="1"><stop offset="0" stop-color="#fbf59a"/><stop offset=".5" stop-color="#F3EA1E"/><stop offset="1" stop-color="#b8ad00"/></linearGradient>
               <clipPath id="tb1"><path d="M30 30h32v140a16 16 0 0 1-32 0Z"/></clipPath>
               <clipPath id="tb2"><path d="M94 30h32v140a16 16 0 0 1-32 0Z"/></clipPath>
               <clipPath id="tb3"><path d="M158 30h32v140a16 16 0 0 1-32 0Z"/></clipPath>
@@ -97,20 +139,19 @@
             <g clip-path="url(#tb2)"><path class="wave w2" d="M24 70q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0V200H24Z" fill="url(#lq-green)"/><circle class="bub b3" cx="104" cy="176" r="3.5" fill="#fff"/><circle class="bub b1" cx="116" cy="176" r="2.5" fill="#fff"/></g>
             <g clip-path="url(#tb3)"><path class="wave w3" d="M88 110q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0V200H88Z" fill="url(#lq-yellow)"/><circle class="bub b2" cx="168" cy="176" r="3.5" fill="#fff"/><circle class="bub b3" cx="180" cy="176" r="2.5" fill="#fff"/></g>
             <g>
-              <path d="M30 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#3b0d10" stroke-opacity=".55" stroke-width="2.5"/>
-              <path d="M94 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#3b0d10" stroke-opacity=".55" stroke-width="2.5"/>
-              <path d="M158 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#3b0d10" stroke-opacity=".55" stroke-width="2.5"/>
+              <path d="M30 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#0C1B48" stroke-opacity=".55" stroke-width="2.5"/>
+              <path d="M94 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#0C1B48" stroke-opacity=".55" stroke-width="2.5"/>
+              <path d="M158 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#0C1B48" stroke-opacity=".55" stroke-width="2.5"/>
               <path d="M36 40v120M100 40v120M164 40v120" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-              <path d="M25 30h42M89 30h42M153 30h42" stroke="#3b0d10" stroke-width="4" stroke-linecap="round"/>
+              <path d="M25 30h42M89 30h42M153 30h42" stroke="#0C1B48" stroke-width="4" stroke-linecap="round"/>
             </g>
-            <rect x="10" y="120" width="200" height="18" rx="6" fill="#c62828"/>
-            <rect x="10" y="120" width="200" height="6" rx="3" fill="#fff" opacity=".25"/>
-            <path d="M22 138v80M198 138v80" stroke="#c62828" stroke-width="7" stroke-linecap="round"/>
-            <rect x="6" y="212" width="208" height="12" rx="6" fill="#8e1b1f"/>
+            <rect x="10" y="120" width="200" height="18" rx="6" fill="#F3EA1E" stroke="#0C1B48" stroke-width="2.5"/>
+            <rect x="12" y="122" width="196" height="5" rx="3" fill="#fff" opacity=".5"/>
+            <path d="M22 138v80M198 138v80" stroke="#0C1B48" stroke-width="7" stroke-linecap="round"/>
+            <rect x="6" y="212" width="208" height="12" rx="6" fill="#0C1B48"/>
           </svg>
 
           <img class="float-obj fo-prism" src="img/prism.svg" alt="" />
-          <img class="float-obj fo-flask" src="img/flask.svg" alt="" />
         </div>
       </div>
     </section>
@@ -126,27 +167,11 @@
       </div>
     </section>
 
-    <!-- ================= YEARS (animated lab backdrop) ================= -->
+    <!-- ================= YEARS ================= -->
     <section class="section years" id="years">
-      <div class="lab-bg" aria-hidden="true">
-        <div class="layer back"><span></span><span></span><span></span></div>
-        <div class="layer mid">
-          <svg class="hex" style="--x:8%;--y:20%;--d:26s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M88 28l10-6M12 72 2 78" stroke="currentColor" stroke-width="3"/></svg>
-          <svg class="hex" style="--x:84%;--y:12%;--d:32s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="currentColor"/></svg>
-          <svg class="hex" style="--x:70%;--y:70%;--d:22s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-          <svg class="hex" style="--x:20%;--y:78%;--d:28s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 6v-6M50 94v6" stroke="currentColor" stroke-width="3"/></svg>
-          <svg class="helix-line" viewBox="0 0 60 400"><path d="M10 0c0 50 40 50 40 100s-40 50-40 100 40 50 40 100-40 50-40 100M50 0c0 50-40 50-40 100s40 50 40 100-40 50-40 100 40 50 40 100" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-        </div>
-        <div class="layer front">
-          <i style="--x:5%;--d:9s;--w:10px"></i><i style="--x:15%;--d:13s;--w:6px"></i><i style="--x:28%;--d:11s;--w:14px"></i>
-          <i style="--x:41%;--d:15s;--w:8px"></i><i style="--x:55%;--d:10s;--w:12px"></i><i style="--x:66%;--d:14s;--w:6px"></i>
-          <i style="--x:78%;--d:12s;--w:10px"></i><i style="--x:90%;--d:16s;--w:8px"></i><i style="--x:97%;--d:9s;--w:6px"></i>
-        </div>
-      </div>
-
-      <div class="section-head on-dark">
-        <span class="pill pill-light"><i class="pill-dot"></i>PICK YOUR YEAR</span>
-        <h2>Choose your year. <span class="mark-red">Grab your notes.</span></h2>
+      <div class="section-head">
+        <span class="pill pill-navy"><i class="pill-dot"></i>PICK YOUR YEAR</span>
+        <h2>Choose your year. <span class="mark-blue">Grab your notes.</span></h2>
       </div>
 
       <div class="year-grid">
@@ -192,7 +217,7 @@
     <!-- ================= COMMUNITY ================= -->
     <section class="section" id="community">
       <div class="section-head">
-        <span class="pill pill-green"><i class="pill-dot"></i>THE COMMUNITY</span>
+        <span class="pill pill-navy"><i class="pill-dot"></i>THE COMMUNITY</span>
         <h2>Join your batch on <span class="wa-word">WhatsApp</span>.</h2>
       </div>
       <div class="wa-grid">
@@ -213,7 +238,7 @@
     <section class="section credits-wrap" id="credits">
       <div class="credits">
         <div>
-          <span class="pill pill-red">CREDITS & DISCLAIMER</span>
+          <span class="pill pill-lemon">CREDITS & DISCLAIMER</span>
           <h2>All credit goes to our teachers.</h2>
           <p class="happy">Happy learning!</p>
         </div>
@@ -227,7 +252,7 @@
   </main>
 
   <footer class="footer">
-    <span class="brand-word small"><span class="shine-text">UR-Notes</span></span>
+    <span class="brand footer-brand"><span class="brand-tile"><span class="brand-mono">UR</span></span><span class="brand-name">UR-Notes</span></span>
     <span>Unofficial student project for the SBSR department · Bioengineering</span>
   </footer>
 
@@ -247,11 +272,11 @@
         <path d="M110 50h-14M110 75h-10M110 100h-14" stroke="#3b0d10" stroke-width="3" stroke-linecap="round"/>
       </svg>
       <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
-      <span class="pill pill-green"><i class="pill-dot"></i>THIRD YEAR</span>
+      <span class="pill pill-navy"><i class="pill-dot"></i>THIRD YEAR</span>
       <h3 id="ty-title">Still brewing in the lab.</h3>
       <p>TY notes are being cultured right now. Check back soon, or ask for them in the WhatsApp group so we know what to add first.</p>
       <div class="brew"><span></span></div>
-      <button class="btn btn-green" data-close>Got it</button>
+      <button class="btn btn-navy" data-close>Got it</button>
     </div>
   </div>
 

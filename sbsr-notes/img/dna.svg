@@ -1,45 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
   <defs>
     <radialGradient id="dna-shadow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#3b0d10" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#3b0d10" stop-opacity="0"/>
+      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0C1B48" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="dna-gF" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="280" y2="0">
-      <stop offset="0" stop-color="#ff8a80"/>
-      <stop offset="0.5" stop-color="#ef4b4b"/>
-      <stop offset="1" stop-color="#c62828"/>
+      <stop offset="0" stop-color="#a9d0f5"/>
+      <stop offset="0.5" stop-color="#62A7EA"/>
+      <stop offset="1" stop-color="#2f6fb0"/>
     </linearGradient>
     <linearGradient id="dna-gB" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="280" y2="0">
-      <stop offset="0" stop-color="#c62828"/>
-      <stop offset="0.5" stop-color="#8e1b1f"/>
-      <stop offset="1" stop-color="#5a1216"/>
+      <stop offset="0" stop-color="#2f6fb0"/>
+      <stop offset="0.5" stop-color="#0C1B48"/>
+      <stop offset="1" stop-color="#0C1B48"/>
     </linearGradient>
     <linearGradient id="dna-rF" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="280" y2="0">
-      <stop offset="0" stop-color="#ffc58a"/>
-      <stop offset="0.5" stop-color="#f08a24"/>
-      <stop offset="1" stop-color="#a52a2e"/>
+      <stop offset="0" stop-color="#fbf59a"/>
+      <stop offset="0.5" stop-color="#F3EA1E"/>
+      <stop offset="1" stop-color="#1d2f6b"/>
     </linearGradient>
     <linearGradient id="dna-rB" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="280" y2="0">
-      <stop offset="0" stop-color="#b8383c"/>
-      <stop offset="0.5" stop-color="#7a1c1f"/>
-      <stop offset="1" stop-color="#4a0e10"/>
+      <stop offset="0" stop-color="#2f6fb0"/>
+      <stop offset="0.5" stop-color="#0C1B48"/>
+      <stop offset="1" stop-color="#0C1B48"/>
     </linearGradient>
     <linearGradient id="dna-rung" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="280" y2="0">
-      <stop offset="0" stop-color="#fff3b0"/>
-      <stop offset="0.5" stop-color="#f6cf4a"/>
-      <stop offset="1" stop-color="#c99a1c"/>
+      <stop offset="0" stop-color="#fbf59a"/>
+      <stop offset="0.5" stop-color="#F3EA1E"/>
+      <stop offset="1" stop-color="#b8ad00"/>
     </linearGradient>
     <radialGradient id="dna-sg" cx="0.35" cy="0.3" r="0.75">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.2" stop-color="#ff8a80"/>
-      <stop offset="0.5" stop-color="#ef4b4b"/>
-      <stop offset="1" stop-color="#8e1b1f"/>
+      <stop offset="0.2" stop-color="#a9d0f5"/>
+      <stop offset="0.5" stop-color="#62A7EA"/>
+      <stop offset="1" stop-color="#0C1B48"/>
     </radialGradient>
     <radialGradient id="dna-sr" cx="0.35" cy="0.3" r="0.75">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.2" stop-color="#ffc58a"/>
-      <stop offset="0.5" stop-color="#f08a24"/>
-      <stop offset="1" stop-color="#7a1c1f"/>
+      <stop offset="0.2" stop-color="#fbf59a"/>
+      <stop offset="0.5" stop-color="#F3EA1E"/>
+      <stop offset="1" stop-color="#0C1B48"/>
     </radialGradient>
     <!-- front green segments (A) -->
     <path id="dna-s0" d="M200 40C242 53 280 67 280 80"/>
