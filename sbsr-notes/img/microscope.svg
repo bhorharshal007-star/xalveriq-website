@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="microscope-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0e3b2e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0e3b2e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="microscope-white" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#e4efea"/>
+      <stop offset="1" stop-color="#b9d1c8"/>
+    </linearGradient>
+    <linearGradient id="microscope-green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#12a37a"/>
+      <stop offset="0.55" stop-color="#0e6b4f"/>
+      <stop offset="1" stop-color="#0a4a38"/>
+    </linearGradient>
+    <radialGradient id="microscope-knob" cx="35%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#5fe0b5"/>
+      <stop offset="0.6" stop-color="#12a37a"/>
+      <stop offset="1" stop-color="#0e6b4f"/>
+    </radialGradient>
+  </defs>
+
+  <!-- soft ground shadow -->
+  <ellipse cx="200" cy="348" rx="135" ry="13" fill="url(#microscope-shadow)"/>
+
+  <!-- base -->
+  <rect x="70" y="316" width="260" height="26" rx="14" fill="url(#microscope-white)" stroke="#9fb8ae" stroke-width="1.5"/>
+  <rect x="80" y="334" width="240" height="8" rx="4" fill="#0e6b4f"/>
+  <line x1="92" y1="324" x2="308" y2="324" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- curved arm -->
+  <path d="M235,318 C280,300 298,240 290,172 C286,140 272,120 252,112 L226,110 C248,124 258,152 256,182 C256,232 250,272 226,292 Z" fill="url(#microscope-white)" stroke="#9fb8ae" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M278,176 C276,150 266,130 254,122" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- head joint -->
+  <rect x="196" y="98" width="60" height="26" rx="8" fill="url(#microscope-green)"/>
+
+  <!-- body tube -->
+  <rect x="172" y="62" width="48" height="128" rx="14" fill="url(#microscope-white)" stroke="#9fb8ae" stroke-width="1.5"/>
+  <rect x="172" y="118" width="48" height="8" fill="url(#microscope-green)"/>
+  <line x1="180" y1="74" x2="180" y2="176" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- eyepiece -->
+  <ellipse cx="196" cy="32" rx="17" ry="5" fill="#0e6b4f"/>
+  <rect x="180" y="32" width="32" height="34" rx="6" fill="url(#microscope-green)"/>
+  <line x1="188" y1="38" x2="188" y2="60" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- stage -->
+  <rect x="110" y="230" width="160" height="14" rx="4" fill="url(#microscope-green)" stroke="#0a4a38" stroke-width="1"/>
+  <ellipse cx="180" cy="237" rx="14" ry="4" fill="#0a3a2c"/>
+  <rect x="150" y="222" width="14" height="8" rx="2" fill="#12a37a"/>
+  <line x1="118" y1="232" x2="262" y2="232" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+  <rect x="168" y="244" width="36" height="16" rx="3" fill="#0e6b4f"/>
+
+  <!-- objective turret and lenses -->
+  <ellipse cx="190" cy="194" rx="40" ry="9" fill="url(#microscope-green)" stroke="#0a4a38" stroke-width="1"/>
+  <rect x="158" y="196" width="12" height="26" rx="4" fill="url(#microscope-white)" stroke="#9fb8ae" stroke-width="1"/>
+  <rect x="183" y="196" width="14" height="34" rx="5" fill="url(#microscope-white)" stroke="#9fb8ae" stroke-width="1"/>
+  <rect x="214" y="196" width="11" height="22" rx="4" fill="url(#microscope-white)" stroke="#9fb8ae" stroke-width="1"/>
+  <rect x="158" y="206" width="12" height="2.5" fill="#12a37a"/>
+  <rect x="183" y="204" width="14" height="3" fill="#12a37a"/>
+  <rect x="214" y="204" width="11" height="2.5" fill="#12a37a"/>
+  <ellipse cx="164" cy="222" rx="6" ry="2.5" fill="#5fe0b5" opacity="0.9"/>
+  <ellipse cx="190" cy="230" rx="7" ry="2.5" fill="#5fe0b5" opacity="0.9"/>
+  <ellipse cx="219.5" cy="218" rx="5.5" ry="2" fill="#5fe0b5" opacity="0.9"/>
+
+  <!-- focus knob -->
+  <circle cx="272" cy="200" r="18" fill="url(#microscope-knob)" stroke="#0a4a38" stroke-width="1.2"/>
+  <ellipse cx="266" cy="193" rx="6" ry="3" fill="#ffffff" opacity="0.7"/>
+</svg>

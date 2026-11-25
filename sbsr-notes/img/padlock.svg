@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="padlock-shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0e3b2e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0e3b2e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="padlock-shackle" gradientUnits="userSpaceOnUse" x1="113" y1="0" x2="287" y2="0">
+      <stop offset="0" stop-color="#7d8792"/>
+      <stop offset="0.25" stop-color="#f4f7fa"/>
+      <stop offset="0.5" stop-color="#9aa4ae"/>
+      <stop offset="0.75" stop-color="#eef2f6"/>
+      <stop offset="1" stop-color="#5d6772"/>
+    </linearGradient>
+    <linearGradient id="padlock-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#d7dde3"/>
+      <stop offset="0.6" stop-color="#8c96a0"/>
+      <stop offset="0.85" stop-color="#c9d1d9"/>
+      <stop offset="1" stop-color="#5d6772"/>
+    </linearGradient>
+    <linearGradient id="padlock-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="padlock-hole" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#2b3640"/>
+      <stop offset="1" stop-color="#0b1117"/>
+    </radialGradient>
+    <linearGradient id="padlock-stripe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a9d"/>
+      <stop offset="0.5" stop-color="#e5484d"/>
+      <stop offset="1" stop-color="#a52a2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- soft ground shadow -->
+  <ellipse cx="200" cy="376" rx="125" ry="12" fill="url(#padlock-shadow)"/>
+
+  <!-- shackle depth shadow -->
+  <path d="M130 190V130A70 70 0 0 1 270 130V190" fill="none" stroke="#0e3b2e" stroke-opacity="0.25" stroke-width="34" transform="translate(6 6)"/>
+
+  <!-- polished metal shackle -->
+  <path d="M130 190V130A70 70 0 0 1 270 130V190" fill="none" stroke="url(#padlock-shackle)" stroke-width="34"/>
+  <!-- shackle specular highlight -->
+  <path d="M124 190V130A76 76 0 0 1 200 54" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- body -->
+  <rect x="85" y="180" width="230" height="180" rx="24" fill="url(#padlock-body)"/>
+  <rect x="92" y="186" width="216" height="60" rx="20" fill="url(#padlock-sheen)"/>
+  <rect x="91" y="186" width="218" height="168" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- keyhole -->
+  <circle cx="200" cy="248" r="18" fill="url(#padlock-hole)"/>
+  <path d="M192 256H208L214 322H186Z" fill="#0b1117"/>
+
+  <!-- small red accent stripe -->
+  <rect x="120" y="336" width="160" height="10" rx="5" fill="url(#padlock-stripe)"/>
+</svg>

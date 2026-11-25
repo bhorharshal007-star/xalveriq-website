@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="flask-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0e3b2e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0e3b2e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flask-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#bcd6e0" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="flask-liquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fe0b5"/>
+      <stop offset="0.5" stop-color="#12a37a"/>
+      <stop offset="1" stop-color="#0e6b4f"/>
+    </linearGradient>
+    <clipPath id="flask-clip">
+      <path d="M160,62 Q160,58 165,58 L235,58 Q240,58 240,62 L240,72 L230,78 L230,165 L305,298 Q316,320 292,326 L108,326 Q84,320 95,298 L170,165 L170,78 L160,72 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- soft ground shadow -->
+  <ellipse cx="200" cy="344" rx="130" ry="13" fill="url(#flask-shadow)"/>
+
+  <!-- glass body -->
+  <path d="M160,62 Q160,58 165,58 L235,58 Q240,58 240,62 L240,72 L230,78 L230,165 L305,298 Q316,320 292,326 L108,326 Q84,320 95,298 L170,165 L170,78 L160,72 Z" fill="url(#flask-glass)"/>
+
+  <!-- emerald liquid (about 45 percent) -->
+  <g clip-path="url(#flask-clip)">
+    <rect x="60" y="246" width="280" height="90" fill="url(#flask-liquid)"/>
+  </g>
+  <ellipse cx="200" cy="246" rx="76" ry="7" fill="#9ff0d2" opacity="0.9"/>
+
+  <!-- bubbles -->
+  <g fill="#ffffff" fill-opacity="0.75" stroke="#ffffff" stroke-width="1" stroke-opacity="0.9">
+    <circle cx="170" cy="290" r="4"/>
+    <circle cx="215" cy="300" r="3"/>
+    <circle cx="190" cy="275" r="2.5"/>
+    <circle cx="240" cy="282" r="3.5"/>
+    <circle cx="158" cy="312" r="2"/>
+  </g>
+
+  <!-- measurement ticks -->
+  <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9">
+    <line x1="230" y1="190" x2="240" y2="190"/>
+    <line x1="241" y1="210" x2="251" y2="210"/>
+    <line x1="253" y1="230" x2="263" y2="230"/>
+    <line x1="275" y1="270" x2="285" y2="270"/>
+  </g>
+
+  <!-- glass outline -->
+  <path d="M160,62 Q160,58 165,58 L235,58 Q240,58 240,62 L240,72 L230,78 L230,165 L305,298 Q316,320 292,326 L108,326 Q84,320 95,298 L170,165 L170,78 L160,72 Z" fill="none" stroke="#a9c4d4" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- reflections and specular highlights -->
+  <line x1="182" y1="88" x2="180" y2="150" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <line x1="166" y1="63" x2="234" y2="63" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <line x1="130" y1="250" x2="112" y2="290" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+  <line x1="280" y1="258" x2="296" y2="292" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+</svg>

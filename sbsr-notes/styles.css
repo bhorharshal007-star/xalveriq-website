@@ -176,6 +176,7 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spac
   -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
+img[src$=".svg"] { -webkit-mask-image: none; mask-image: none; mix-blend-mode: normal !important; }
 .float-obj { position: absolute; z-index: 4; mix-blend-mode: multiply; pointer-events: none; }
 .fo-prism { width: 110px; right: 18%; top: -2.2rem; animation: floatSpin 8s ease-in-out infinite; }
 .fo-flask { width: 74px; left: 34%; bottom: -1.6rem; animation: floatY 6s ease-in-out infinite; }
