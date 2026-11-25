@@ -23,9 +23,11 @@
     database: `<ellipse cx="16" cy="7" rx="10" ry="3.5" ${S}/><path d="M6 7v18c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V7M6 13c0 2 4.5 3.5 10 3.5S26 15 26 13M6 19c0 2 4.5 3.5 10 3.5S26 21 26 19" ${S}/>`,
     shield:   `<path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7Z" ${S}/><path d="m11 16 4 4 7-8" ${S}/>`,
     pill:     `<rect x="3" y="11" width="26" height="10" rx="5" transform="rotate(-35 16 16)" ${S}/><path d="m13 10 6 12" ${S}/>`,
-    coin:     `<circle cx="16" cy="16" r="12" ${S}/><path d="M11 10h10M11 15h10M11 10c6 0 6 5 0 5l8 8" ${S}/>`
+    coin:     `<circle cx="16" cy="16" r="12" ${S}/><path d="M11 10h10M11 15h10M11 10c6 0 6 5 0 5l8 8" ${S}/>`,
+    leaf:     `<path d="M6 26C6 13 14 6 27 5c0 13-7 21-20 21Z" ${S}/><path d="M6 26 18 14" ${S}/>`
   };
   const COLORS = ["bg-coral", "bg-teal", "bg-violet", "bg-mustard", "bg-sky"];
+  const DRIVE_LOGO = `<svg class="s-drive" viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>`;
 
   const $ = (s) => document.querySelector(s);
   const panel = $("#subjects");
@@ -66,18 +68,21 @@
       } else {
         el.type = "button";
         el.addEventListener("click", () =>
-          toast(`${sub.name}: Drive link coming soon. Ask in the WhatsApp group!`));
+          toast(`${sub.name}: Google Drive link coming soon. Ask in the WhatsApp group!`));
       }
       const color = COLORS[(i + semIndex * 2) % COLORS.length];
       const icon = ICONS[sub.icon] || ICONS.flask;
       el.innerHTML = `
         <span class="s-icon ${color}"><svg viewBox="0 0 32 32" aria-hidden="true">${icon}</svg></span>
         <span class="s-text">
+          <span class="s-code"></span>
           <span class="s-name"></span>
-          <span class="s-status ${hasLink ? "live" : "soon"}">${hasLink ? "Open in Drive" : "Link coming soon"}</span>
+          <span class="s-status ${hasLink ? "live" : "soon"}">${DRIVE_LOGO}${hasLink ? "Open in Google Drive" : "Drive link coming soon"}</span>
         </span>
         <span class="s-arrow" aria-hidden="true">${hasLink ? "↗" : "⋯"}</span>`;
       el.querySelector(".s-name").textContent = sub.name;
+      const codeEl = el.querySelector(".s-code");
+      if (sub.code) codeEl.textContent = sub.code; else codeEl.remove();
       grid.appendChild(el);
     });
   }

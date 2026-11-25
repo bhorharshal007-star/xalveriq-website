@@ -22,23 +22,25 @@ window.SBSR = {
         {
           name: "Semester 1",
           subjects: [
-            { name: "Applied Physics",                     icon: "atom",     drive: "" },
-            { name: "Basic Mechanical Engineering",        icon: "gear",     drive: "" },
-            { name: "Applied Chemistry",                   icon: "flask",    drive: "" },
-            { name: "Biostatistics",                       icon: "chart",    drive: "" },
-            { name: "Microbiology",                        icon: "microbe",  drive: "" },
-            { name: "Introduction to Electrical Engineering", icon: "bolt",  drive: "" }
+            { code: "24IMBS101", name: "Applied Physics", icon: "atom", drive: "" },
+            { code: "24IMBS102", name: "Applied Chemistry", icon: "flask", drive: "" },
+            { code: "24IMBS103", name: "Biostatistics", icon: "chart", drive: "" },
+            { code: "24IMES101", name: "Basic Mechanical Engineering", icon: "gear", drive: "" },
+            { code: "24IMBT101", name: "Microbiology", icon: "microbe", drive: "" },
+            { code: "24IMBCM", name: "Bridge Course in Mathematics", icon: "sigma", drive: "" },
+            { code: "24IMBS202", name: "Introduction to Environmental Studies", icon: "leaf", drive: "" },
+            { code: "", name: "English Communication and Holistic Personality Development", icon: "chat", drive: "" }
           ]
         },
         {
           name: "Semester 2",
           subjects: [
-            { name: "Introduction to Programming",         icon: "code",     drive: "" },
-            { name: "Genetics",                            icon: "dna",      drive: "" },
-            { name: "Cell Biology",                        icon: "cell",     drive: "" },
-            { name: "Medical Biochemistry",                icon: "molecule", drive: "" },
-            { name: "Effective Communication and Human Dynamics", icon: "chat", drive: "" },
-            { name: "Applied Mathematics",                 icon: "sigma",    drive: "" }
+            { code: "24IMES102", name: "Basic Electrical Engineering", icon: "bolt", drive: "" },
+            { code: "24IMBS201", name: "Applied Mathematics", icon: "sigma", drive: "" },
+            { code: "24IMBT201", name: "Genetics", icon: "dna", drive: "" },
+            { code: "24IMBT202", name: "Cell Biology", icon: "cell", drive: "" },
+            { code: "24IMBT203", name: "Biochemistry", icon: "molecule", drive: "" },
+            { code: "24IMCS202", name: "Introduction to Linux and Programming", icon: "code", drive: "" }
           ]
         }
       ]
