@@ -314,3 +314,12 @@ img,svg{display:block}
 .s-drive{width:18px;height:16px;flex:none}
 .s-code{font-size:11px;font-weight:700;letter-spacing:.08em;color:#4a4537;font-family:var(--body)}
 .s-status{gap:7px}
+.subject{align-items:flex-start}
+.s-topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.s-topic{font-size:12px;font-weight:500;line-height:1;padding:5px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;opacity:0;animation:topicIn .4s ease forwards;animation-delay:calc(var(--n)*60ms + var(--k)*70ms + .25s);transition:transform .2s,background .2s}
+.subject:hover .s-topic{background:var(--mustard);transform:translateY(-2px)}
+.subject:hover .s-topic:nth-child(2){transition-delay:.04s}
+.subject:hover .s-topic:nth-child(3){transition-delay:.08s}
+.subject:hover .s-topic:nth-child(4){transition-delay:.12s}
+@keyframes topicIn{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.s-topic{opacity:1;animation:none}}

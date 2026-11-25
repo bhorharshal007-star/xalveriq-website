@@ -78,11 +78,21 @@
           <span class="s-code"></span>
           <span class="s-name"></span>
           <span class="s-status ${hasLink ? "live" : "soon"}">${DRIVE_LOGO}${hasLink ? "Open in Google Drive" : "Drive link coming soon"}</span>
+          <span class="s-topics"></span>
         </span>
         <span class="s-arrow" aria-hidden="true">${hasLink ? "↗" : "⋯"}</span>`;
       el.querySelector(".s-name").textContent = sub.name;
       const codeEl = el.querySelector(".s-code");
       if (sub.code) codeEl.textContent = sub.code; else codeEl.remove();
+      const tWrap = el.querySelector(".s-topics");
+      (sub.topics || []).forEach((t, k) => {
+        const c = document.createElement("span");
+        c.className = "s-topic";
+        c.style.setProperty("--k", k);
+        c.textContent = t;
+        tWrap.appendChild(c);
+      });
+      if (!tWrap.children.length) tWrap.remove();
       grid.appendChild(el);
     });
   }
