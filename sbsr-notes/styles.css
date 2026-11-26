@@ -395,3 +395,35 @@ h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.05; marg
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; translate: 0 0; }
 }
+
+/* ---------- real 3D stickers ---------- */
+img[src*="stickers/"] {
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+          drop-shadow(3px 4px 0 rgba(45,45,45,.28));
+}
+.photo-sticker {
+  aspect-ratio: 1; object-fit: cover; object-position: 38% 50%; border-radius: 50%;
+  border: 5px solid #fff; outline: 3px solid var(--pencil); box-shadow: 4px 4px 0 var(--pencil);
+  filter: none !important;
+}
+.s-icon .photo-sticker, .s-icon img.photo-sticker { width: 100%; height: 100%; border-width: 3px; outline-width: 0; box-shadow: none; }
+.s-icon.has-img { background: #fff; overflow: hidden; }
+.s-icon img { width: 78%; height: 78%; }
+.hero-prism.photo-sticker { width: 104px; top: -.6rem; right: 22%; }
+.yc-img.photo-sticker { width: 112px; right: .8rem; bottom: .8rem; }
+.bg-doodles img { opacity: .22; }
+.hero-tubes { width: 120px; bottom: -1.2rem; }
+.hero-dna { width: 110px; }
+.slide img { padding: 2.2rem; }
+.step img { width: 96px; }
+
+/* clean UR logo tile */
+.brand-tile {
+  flex: none; display: grid; place-items: center; width: 50px; height: 50px; transform: rotate(-4deg);
+  font: 700 1.45rem/1 var(--head); color: var(--pencil); background: #FBC531;
+  border: 3px solid var(--pencil); border-radius: 12px; box-shadow: 4px 4px 0 var(--pencil); transition: transform .15s;
+}
+.brand:hover .brand-tile { transform: rotate(4deg) scale(1.05); }
+.footer-brand .brand-tile { width: 40px; height: 40px; font-size: 1.15rem; }
+.img-credit { font-size: .85rem; color: var(--soft); }
+.s-icon img[src*="prism-photo"] { width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; filter: none; }
