@@ -350,3 +350,33 @@ h1, h2, h3 { font-weight: 450; margin: 0; letter-spacing: -.01em; }
   .ch { opacity: 1; transform: none; filter: none; }
   .words .w { transform: none; }
 }
+
+@media (max-width: 560px) {
+  .announce { flex-wrap: nowrap; justify-content: flex-start; gap: .6rem; padding: .5rem 2.6rem .5rem 1rem; font-size: 12.5px; }
+  .announce-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .new-pill { flex: none; }
+  .hero-inner { padding-top: 3rem; }
+  .float-head { font-size: 2.45rem; }
+  .hero-actions .pill-btn { flex: 1 1 100%; justify-content: center; }
+  .year-card { aspect-ratio: 4 / 3; border-radius: 20px; }
+  .yc-body { left: 1.1rem; right: 1.1rem; bottom: 1rem; }
+  .yc-title { font-size: 1.45rem; margin-top: .25rem; }
+  .glow-panel { padding: .75rem; border-radius: 26px; }
+  .center-head { margin-bottom: 2rem; }
+  .subjects { padding: 1.1rem .9rem; border-radius: 22px; margin-top: 1rem; }
+  .subjects-head h3 { font-size: 1.55rem; }
+  .sem-tabs { width: 100%; }
+  .sem-tab { flex: 1; text-align: center; }
+  .subject { grid-template-columns: 44px 1fr; gap: .8rem; padding: .95rem; border-radius: 18px; }
+  .s-icon { width: 44px; height: 44px; border-radius: 13px; }
+  .s-icon .material-symbols-outlined { font-size: 22px; }
+  .s-arrow { display: none; }
+  .s-name { font-size: 16px; }
+  .s-topic { font-size: 12px; padding: .25rem .55rem; }
+  .sync-card { padding: 1.4rem; border-radius: 24px; }
+  .role-card { border-radius: 22px; }
+  .statement { padding: 3rem 1.25rem 3.5rem; }
+  .words { font-size: 1.9rem; }
+  .wordmark { font-size: 4.6rem; }
+  .play-btn { right: 1rem; bottom: 1rem; width: 42px; height: 42px; }
+}

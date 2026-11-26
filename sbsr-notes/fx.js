@@ -41,7 +41,7 @@
   const heroLetters = [...document.querySelectorAll(".float-head .ch")];
   const hero = $(".hero");
   let mx = -9999, my = -9999, raf = 0;
-  if (!reduce) {
+  if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     hero.addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(lift); });
     hero.addEventListener("pointerleave", () => { mx = my = -9999; if (!raf) raf = requestAnimationFrame(lift); });
   }
