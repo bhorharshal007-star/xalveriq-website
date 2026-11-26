@@ -5,273 +5,277 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>UR-Notes · SBSR Bioengineering notes, PYQs and lab stuff</title>
   <meta name="description" content="UR-Notes, an unofficial student-run notes hub for the SBSR department (Bioengineering). First Year and Second Year notes, PYQs and lab material, sorted by subject." />
-  <meta name="theme-color" content="#fdfbf7" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- shared hand-drawn SVG bits -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <path id="squiggle" d="M4 14c14-12 26-12 40 0s26 12 40 0 26-12 40 0 26 12 40 0 26-12 40 0"/>
-    </defs>
-  </svg>
+  <!-- ================= ANNOUNCEMENT ================= -->
+  <div class="announce" id="announce">
+    <span class="new-pill"><span class="material-symbols-outlined">auto_awesome</span>NEW</span>
+    <span class="announce-text">Second Year notes and topic lists are now live in UR-Notes</span>
+    <a href="#hub" class="announce-link">See subjects <span aria-hidden="true">→</span></a>
+    <button class="announce-x" aria-label="Dismiss" id="announce-x"><span class="material-symbols-outlined">close</span></button>
+  </div>
 
   <!-- ================= NAV ================= -->
-  <header class="nav">
+  <header class="nav" id="nav">
     <a href="#top" class="brand" aria-label="UR-Notes home">
-      <span class="brand-tile" aria-hidden="true">UR</span>
-      <span class="brand-word"><span class="brand-name">UR-Notes</span><small class="brand-sub">SBSR · Bioengineering</small></span>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="bm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+        <path d="M7 5v12a9 9 0 0 0 18 0V5" fill="none" stroke="url(#bm)" stroke-width="4.2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">UR-Notes</span>
     </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#years">Years</a>
-      <a href="#doodles">Topics</a>
+    <div class="nav-right">
+      <a href="#community" class="pill-btn outline">Join WhatsApp <span class="material-symbols-outlined">north_east</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button>
+    </div>
+  </header>
+
+  <!-- full-screen menu -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Main">
+      <a href="#hub">Notes hub</a>
+      <a href="#subjects-showcase">Subjects</a>
+      <a href="#students">For students</a>
+      <a href="#lab">From the lab</a>
       <a href="#community">Community</a>
       <a href="#credits">Credits</a>
     </nav>
-    <a href="#years" class="btn btn-sm">Get notes</a>
-  </header>
+  </div>
 
   <main id="top">
     <!-- ================= HERO ================= -->
     <section class="hero">
-      <!-- drifting background doodles -->
-      <div class="bg-doodles" aria-hidden="true">
-        <img src="img/stickers/microbe.png" alt="" style="--x:3%;--y:62%;--s:110px;--d:16s;--r:-8deg" />
-        <img src="img/stickers/atom_symbol.png" alt="" style="--x:44%;--y:4%;--s:80px;--d:13s;--r:10deg" />
-        <img src="img/stickers/brain.png" alt="" style="--x:90%;--y:70%;--s:90px;--d:18s;--r:6deg" />
-        <img src="img/stickers/dna.png" alt="" style="--x:52%;--y:82%;--s:96px;--d:20s;--r:-12deg" />
+      <h1 class="type-head" data-type="Study smarter with the notes hub built for SBSR-BIOTECH">
+        <span class="typed"></span><span class="caret" aria-hidden="true"></span>
+      </h1>
+      <div class="hero-actions reveal">
+        <a href="#hub" class="pill-btn solid">Explore subjects</a>
+        <a href="#community" class="pill-btn outline">Join the community</a>
       </div>
-      <div class="sparks" aria-hidden="true">
-        <i style="--x:8%;--y:16%;--t:0s"></i><i style="--x:38%;--y:30%;--t:-.8s"></i><i style="--x:62%;--y:10%;--t:-1.6s"></i>
-        <i style="--x:96%;--y:30%;--t:-2.2s"></i><i style="--x:30%;--y:92%;--t:-1.1s"></i><i style="--x:74%;--y:94%;--t:-2.8s"></i>
-      </div>
+    </section>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="dept reveal">
-            <span class="tape"></span>
-            <span class="dept-icon"><img src="img/stickers/dna.png" alt="" /></span>
-            <span class="dept-text">
-              <small>Department</small>
-              <strong>SBSR-BIOTECH</strong>
-              <span class="dept-info"><em>Bioengineering</em><em>FY + SY</em><em>4 semesters</em><em>26 subjects</em></span>
+    <!-- ================= MEDIA CARD (particle helix) ================= -->
+    <section class="media-wrap">
+      <div class="media-card reveal">
+        <canvas id="helix" aria-label="Animated DNA helix made of coloured particles" role="img"></canvas>
+        <div class="media-caption">
+          <span class="dept-tag">Department</span>
+          <strong>SBSR-BIOTECH</strong>
+          <span>Bioengineering · FY + SY · 4 semesters · 26 subjects</span>
+        </div>
+        <button class="play-btn" id="helix-toggle" aria-label="Pause animation"><span class="material-symbols-outlined">pause</span></button>
+      </div>
+    </section>
+
+    <!-- ================= ICON ARC ================= -->
+    <section class="chips" aria-hidden="true">
+      <div class="chip-track">
+        <span class="chip"><span class="material-symbols-outlined">biotech</span></span>
+        <span class="chip"><span class="material-symbols-outlined">genetics</span></span>
+        <span class="chip"><span class="material-symbols-outlined">science</span></span>
+        <span class="chip"><span class="material-symbols-outlined">coronavirus</span></span>
+        <span class="chip"><span class="material-symbols-outlined">cardiology</span></span>
+        <span class="chip"><span class="material-symbols-outlined">experiment</span></span>
+        <span class="chip"><span class="material-symbols-outlined">immunology</span></span>
+        <span class="chip"><span class="material-symbols-outlined">labs</span></span>
+        <span class="chip"><span class="material-symbols-outlined">dataset</span></span>
+        <span class="chip dark"><span class="material-symbols-outlined">auto_awesome</span></span>
+        <span class="chip"><span class="material-symbols-outlined">biotech</span></span>
+        <span class="chip"><span class="material-symbols-outlined">genetics</span></span>
+        <span class="chip"><span class="material-symbols-outlined">science</span></span>
+        <span class="chip"><span class="material-symbols-outlined">coronavirus</span></span>
+        <span class="chip"><span class="material-symbols-outlined">cardiology</span></span>
+        <span class="chip"><span class="material-symbols-outlined">experiment</span></span>
+        <span class="chip"><span class="material-symbols-outlined">immunology</span></span>
+        <span class="chip"><span class="material-symbols-outlined">labs</span></span>
+        <span class="chip"><span class="material-symbols-outlined">dataset</span></span>
+        <span class="chip dark"><span class="material-symbols-outlined">auto_awesome</span></span>
+      </div>
+    </section>
+
+    <!-- ================= STATEMENT ================= -->
+    <section class="statement">
+      <p class="words" id="statement">UR-Notes is our student-run notes hub, bringing every First Year and Second Year subject of SBSR Bioengineering into one place, so anyone can open the right notes, PYQs and lab manuals in a single tap.</p>
+    </section>
+
+    <!-- ================= NOTES HUB ================= -->
+    <section class="hub" id="hub">
+      <div class="center-head reveal">
+        <h2>Notes Hub</h2>
+        <p>Your command center for every semester. Pick a year, choose a subject, and land straight in its Google Drive folder.</p>
+      </div>
+      <div class="glow-panel reveal">
+        <div class="year-grid">
+          <button class="year-card" data-year="fy" aria-controls="subjects">
+            <img src="img/photos/culture.jpg" alt="" loading="lazy" />
+            <span class="yc-shade"></span>
+            <span class="yc-body">
+              <span class="yc-tag">FY</span>
+              <span class="yc-title">First Year</span>
+              <span class="yc-meta">Semester 1 + 2 · 14 subjects</span>
+              <span class="yc-go">Open <span class="material-symbols-outlined">arrow_forward</span></span>
             </span>
-          </div>
-          <h1 class="hero-title reveal">
-            Study smarter.<br>Learn deeper.<br>
-            <span class="mark">Stay ahead<span class="bang">!</span>
-              <svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C60 6 120 20 180 10S270 8 296 14" /></svg>
+          </button>
+          <button class="year-card" data-year="sy" aria-controls="subjects">
+            <img src="img/photos/cells.jpg" alt="" loading="lazy" />
+            <span class="yc-shade"></span>
+            <span class="yc-body">
+              <span class="yc-tag">SY</span>
+              <span class="yc-title">Second Year</span>
+              <span class="yc-meta">Semester 3 + 4 · 12 subjects</span>
+              <span class="yc-go">Open <span class="material-symbols-outlined">arrow_forward</span></span>
             </span>
-          </h1>
-          <p class="lead reveal">Every FY and SY subject for SBSR Bioengineering in one place. Notes, PYQs, lab manuals and assignments, sorted by semester. Tap a subject and land straight in its Drive folder.</p>
-          <div class="cta-row reveal">
-            <a href="#years" class="btn btn-red">Explore subjects <span aria-hidden="true">→</span></a>
-            <a href="#community" class="btn btn-muted">Join the community</a>
-            <svg class="cta-arrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M110 8C70 6 40 20 34 52c-2 12 0 20 4 28" /><path d="M24 66l14 16 12-18" /></svg>
-            <span class="cta-note" aria-hidden="true">start here!</span>
-          </div>
-          <p class="trust reveal"><strong>26 subjects across 4 semesters</strong>, free forever. No login, no ads.</p>
+          </button>
+          <button class="year-card yc-locked" data-year="ty">
+            <img src="img/photos/microscope.jpg" alt="" loading="lazy" />
+            <span class="yc-shade"></span>
+            <span class="yc-body">
+              <span class="yc-tag">TY</span>
+              <span class="yc-title">Third Year</span>
+              <span class="yc-meta">Still in the incubator</span>
+              <span class="yc-go soon"><span class="material-symbols-outlined">lock</span> Coming soon</span>
+            </span>
+          </button>
         </div>
 
-        <!-- Sketchbook lab scene -->
-        <div class="scene reveal" aria-hidden="true">
-          <div class="lab-card">
-            <span class="tape tape-l"></span><span class="tape tape-r"></span>
-            <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-            <div class="chrome">
-              <span class="chrome-title">Lab bench · SBSR-BIOTECH</span>
-              <span class="rec"><i></i>live</span>
+        <!-- Subjects panel (filled by app.js) -->
+        <div class="subjects" id="subjects" hidden>
+          <div class="subjects-head">
+            <div>
+              <span class="small-tag" id="subjects-tag">FY</span>
+              <h3 id="subjects-title">First Year subjects</h3>
+              <p class="subjects-hint">Tap a subject to open its Google Drive folder.</p>
             </div>
-            <div class="bench">
-              <span class="window"></span>
-              <span class="table"></span>
-              <img class="bi b-micro" src="img/stickers/microscope.png" alt="" />
-              <div class="books">
-                <span class="book" style="--i:0;--h:132px;--c:#2d5da1">Bioengineering</span>
-                <span class="book" style="--i:1;--h:116px;--c:#ff4d4d">Physics</span>
-                <span class="book" style="--i:2;--h:126px;--c:#ffe066;--fc:#2d2d2d">Chemistry</span>
-                <span class="book" style="--i:3;--h:108px;--c:#fff9c4;--fc:#2d2d2d">Biostatistics</span>
-                <span class="book lean" style="--i:4;--h:120px;--c:#e5e0d8;--fc:#2d2d2d">Genetics</span>
-              </div>
-              <img class="bi b-flask" src="img/stickers/alembic.png" alt="" />
-              <img class="bi b-beaker" src="img/stickers/test_tube.png" alt="" />
-              <div class="open-book">
-                <span class="page left"></span><span class="page right"></span>
-                <span class="page flip"></span><span class="page flip f2"></span>
-              </div>
-            </div>
+            <div class="sem-tabs" role="tablist" id="sem-tabs"></div>
           </div>
-          <span class="tack"></span>
-          <img class="hero-dna" src="img/stickers/dna.png" alt="" />
-          <img class="hero-tubes" src="img/stickers/petri_dish.png" alt="" />
-          <img class="hero-prism photo-sticker" src="img/stickers/prism-photo.png" alt="" />
-          <span class="bounce-dot"></span>
+          <div class="subject-grid" id="subject-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= STRIP ================= -->
-    <section class="strip" id="inside" aria-label="What's inside">
-      <span class="strip-label">what's inside →</span>
-      <div class="marquee">
-        <div class="marquee-track">
-          <span>Class notes</span><i>✶</i><span>PYQs</span><i>✶</i><span>Lab manuals</span><i>✶</i><span>Assignments</span><i>✶</i><span>Practical write-ups</span><i>✶</i><span>Reference PDFs</span><i>✶</i>
-          <span>Class notes</span><i>✶</i><span>PYQs</span><i>✶</i><span>Lab manuals</span><i>✶</i><span>Assignments</span><i>✶</i><span>Practical write-ups</span><i>✶</i><span>Reference PDFs</span><i>✶</i>
-        </div>
+    <!-- ================= BUILT FOR ================= -->
+    <section class="built" id="subjects-showcase">
+      <div class="built-head reveal">
+        <h2>Built for bioengineers<br>for every semester</h2>
+        <p>UR-Notes is made by students, for students. Whether you are revising the night before, catching up after a missed lab, or reading ahead, the material is sorted and waiting.</p>
+      </div>
+      <div class="role-card reveal">
+        <img src="img/photos/pipetting.jpg" alt="Researcher pipetting a sample in a lab" loading="lazy" />
+        <span class="role-shade"></span>
+        <p class="role-text"><span class="typed-role" id="typed-role"></span><span class="caret light" aria-hidden="true"></span></p>
       </div>
     </section>
 
-    <!-- ================= HOW IT WORKS ================= -->
-    <section class="section how">
-      <div class="section-head">
-        <span class="sticky-tag">how it works</span>
-        <h2>Three taps to your notes.</h2>
+    <!-- ================= AVAILABLE ================= -->
+    <section class="avail" id="students">
+      <div class="avail-block reveal">
+        <span class="small-tag">Available at no charge</span>
+        <h2>For First Year<br><span class="muted">Start strong from day one</span></h2>
+        <a href="#hub" class="pill-btn solid" data-open="fy">Open FY notes</a>
       </div>
-      <div class="steps">
-        <svg class="steps-line" viewBox="0 0 900 60" preserveAspectRatio="none" aria-hidden="true"><path d="M10 30C90 0 150 60 230 30S370 0 450 30 590 60 670 30 810 0 890 30" /></svg>
-        <div class="step reveal" style="--rot:-2deg"><span class="step-num">1</span><img src="img/stickers/graduation_cap.png" alt="" /><h3>Pick your year</h3><p>First Year or Second Year. Third Year is still brewing.</p></div>
-        <div class="step reveal" style="--rot:1.5deg"><span class="step-num">2</span><img src="img/stickers/magnifying_glass_tilted_left.png" alt="" /><h3>Pick a subject</h3><p>Every subject card lists its key topics.</p></div>
-        <div class="step reveal" style="--rot:-1deg"><span class="step-num">3</span><img src="img/stickers/open_file_folder.png" alt="" /><h3>Open the Drive</h3><p>Notes, PYQs and lab manuals in one folder.</p></div>
-      </div>
-    </section>
-
-    <!-- ================= YEARS ================= -->
-    <section class="section years" id="years">
-      <div class="section-head">
-        <span class="sticky-tag">pick your year</span>
-        <h2>Choose your year. <span class="mark-blue">Grab your notes.</span></h2>
-      </div>
-
-      <div class="year-grid">
-        <button class="year-card yc-fy" data-year="fy" aria-controls="subjects">
-          <span class="tape"></span>
-          <span class="yc-badge">FY</span>
-          <span class="yc-title">First Year</span>
-          <span class="yc-meta">Semester 1 + 2 · 14 subjects</span>
-          <span class="yc-go">Open <span aria-hidden="true">→</span></span>
-          <img class="yc-img photo-sticker" src="img/stickers/prism-photo.png" alt="" />
-        </button>
-
-        <button class="year-card yc-sy" data-year="sy" aria-controls="subjects">
-          <span class="tack"></span>
-          <span class="yc-badge">SY</span>
-          <span class="yc-title">Second Year</span>
-          <span class="yc-meta">Semester 3 + 4 · 12 subjects</span>
-          <span class="yc-go">Open <span aria-hidden="true">→</span></span>
-          <img class="yc-img" src="img/stickers/dna.png" alt="" />
-        </button>
-
-        <button class="year-card yc-ty yc-locked" data-year="ty">
-          <span class="tape"></span>
-          <span class="yc-badge">TY</span>
-          <span class="yc-title">Third Year</span>
-          <span class="yc-meta">Still in the incubator</span>
-          <span class="yc-go yc-soon"><span class="soon-dot"></span>Coming soon</span>
-          <img class="yc-img" src="img/stickers/locked.png" alt="" />
-        </button>
-      </div>
-
-      <!-- Subjects panel (filled by app.js) -->
-      <div class="subjects" id="subjects" hidden>
-        <span class="tack"></span>
-        <div class="subjects-head">
-          <div>
-            <span class="sticky-tag" id="subjects-tag">FY</span>
-            <h3 id="subjects-title">First Year subjects</h3>
-            <p class="subjects-hint">Tap a subject to open its Google Drive folder.</p>
-          </div>
-          <div class="sem-tabs" role="tablist" id="sem-tabs"></div>
-        </div>
-        <div class="subject-grid" id="subject-grid"></div>
+      <div class="avail-block reveal">
+        <span class="small-tag">Now available!</span>
+        <h2>For Second Year<br><span class="muted">Level up your semester</span></h2>
+        <a href="#hub" class="pill-btn solid" data-open="sy">Open SY notes</a>
       </div>
     </section>
 
-    <!-- ================= DOODLE SLIDES ================= -->
-    <section class="section doodles" id="doodles">
-      <div class="section-head">
-        <span class="sticky-tag">bioengineering, topic by topic</span>
-        <h2>What you'll actually study.</h2>
+    <!-- ================= FROM THE LAB (carousel) ================= -->
+    <section class="lab" id="lab">
+      <div class="lab-head reveal">
+        <h2>From the lab</h2>
+        <div class="lab-ctrl">
+          <button class="round-btn" id="lab-prev" aria-label="Scroll left"><span class="material-symbols-outlined">arrow_back</span></button>
+          <button class="round-btn" id="lab-next" aria-label="Scroll right"><span class="material-symbols-outlined">arrow_forward</span></button>
+        </div>
       </div>
-      <div class="slider" id="slider">
-        <span class="tape tape-c"></span>
-        <div class="slides">
-          <article class="slide is-on"><img src="img/stickers/petri_dish.png" alt="Petri dish" /><div><span class="slide-tag">FY · Cell Biology</span><h3>The cell, the tiny factory.</h3><p>Organelles, membrane transport, the cell cycle and how cells talk to each other through signaling.</p></div></article>
-          <article class="slide"><img src="img/stickers/dna.png" alt="DNA" /><div><span class="slide-tag">FY · Genetics · SY · Molecular Biology</span><h3>DNA, the instruction manual.</h3><p>Mendel's laws, mutations, replication, transcription and translation, all the way to gene regulation.</p></div></article>
-          <article class="slide"><img src="img/stickers/microbe.png" alt="Microbe" /><div><span class="slide-tag">FY · Microbiology</span><h3>Microbes, friend and foe.</h3><p>Growth curves, staining, sterilization and the culture media that keep them happy on a plate.</p></div></article>
-          <article class="slide"><img src="img/stickers/key.png" alt="Key, for the lock-and-key model" /><div><span class="slide-tag">SY · Enzymology</span><h3>Enzymes, the lock and key.</h3><p>Kinetics, inhibition, catalysis and immobilization, with Michaelis and Menten watching.</p></div></article>
-          <article class="slide"><img src="img/stickers/anatomical_heart.png" alt="Anatomical heart" /><div><span class="slide-tag">SY · Mammalian Physiology</span><h3>The body as a machine.</h3><p>Heart, lungs, kidneys and nerves, explained as systems you can actually measure.</p></div></article>
-          <article class="slide"><img src="img/stickers/syringe.png" alt="Syringe" /><div><span class="slide-tag">SY · Immunology · Drug Design</span><h3>Vaccines and medicines.</h3><p>Antibodies, MHC, vaccines, then lead discovery, QSAR and docking for new drugs.</p></div></article>
-          <article class="slide"><img src="img/stickers/bar_chart.png" alt="Bar chart" /><div><span class="slide-tag">FY · Biostatistics · SY · Bioinformatics</span><h3>Data tells the story.</h3><p>Probability, hypothesis tests, sequence alignment and biological databases.</p></div></article>
-        </div>
-        <div class="slider-ui">
-          <button class="btn btn-sm" id="slide-prev" aria-label="Previous slide">←</button>
-          <div class="dots" id="slide-dots"></div>
-          <button class="btn btn-sm" id="slide-next" aria-label="Next slide">→</button>
-        </div>
+      <div class="lab-row" id="lab-row">
+        <article class="lab-card"><img src="img/photos/petri.jpg" alt="Bacterial culture streaked on a petri dish" loading="lazy" /><h3>Streak plates and culture media</h3><p>FY · Microbiology</p></article>
+        <article class="lab-card"><img src="img/photos/gel.jpg" alt="DNA agarose gel electrophoresis setup" loading="lazy" /><h3>Running a DNA gel, step by step</h3><p>SY · Genetic Engineering</p></article>
+        <article class="lab-card"><img src="img/photos/cells.jpg" alt="Fluorescence micrograph of cells" loading="lazy" /><h3>Inside the cell: organelles and signaling</h3><p>FY · Cell Biology</p></article>
+        <article class="lab-card"><img src="img/photos/antibodies.jpg" alt="Pipetting samples into a well plate" loading="lazy" /><h3>Antibodies, ELISA and well plates</h3><p>SY · Immunology</p></article>
+        <article class="lab-card"><img src="img/photos/dna-samples.jpg" alt="Scientist preparing DNA samples" loading="lazy" /><h3>Preparing DNA samples for analysis</h3><p>SY · Molecular Biology</p></article>
+        <article class="lab-card"><img src="img/photos/lab.jpg" alt="Researchers working at microscopes" loading="lazy" /><h3>Microscopy practicals made simple</h3><p>FY · Applied Physics</p></article>
       </div>
     </section>
 
     <!-- ================= COMMUNITY ================= -->
-    <section class="section" id="community">
-      <div class="section-head">
-        <span class="sticky-tag">the community</span>
-        <h2>Join your batch on <span class="wa-word">WhatsApp</span>.</h2>
-      </div>
-      <div class="wa-grid">
-        <a class="wa-card wa-fy" id="wa-fy" href="#" target="_blank" rel="noopener">
-          <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-          <span class="wa-text"><strong>FY-SBSR</strong><span>First Year · notes, PYQs & announcements</span></span>
-          <span class="wa-go">Join group →</span>
-        </a>
-        <a class="wa-card wa-sy" id="wa-sy" href="#" target="_blank" rel="noopener">
-          <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-          <span class="wa-text"><strong>SY-SBSR</strong><span>Second Year · notes, discussion & announcements</span></span>
-          <span class="wa-go">Join group →</span>
-        </a>
+    <section class="sync" id="community">
+      <div class="sync-card reveal">
+        <div>
+          <h2>Stay in sync with your batch</h2>
+          <p>Get new notes, PYQs and announcements the moment they land. Ask for material and we will add it.</p>
+        </div>
+        <div class="wa-row">
+          <a class="wa-btn" id="wa-fy" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span><strong>FY-SBSR</strong><small>First Year group</small></span>
+            <span class="material-symbols-outlined">north_east</span>
+          </a>
+          <a class="wa-btn" id="wa-sy" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span><strong>SY-SBSR</strong><small>Second Year group</small></span>
+            <span class="material-symbols-outlined">north_east</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- ================= CREDITS ================= -->
-    <section class="section credits-wrap" id="credits">
-      <div class="credits">
-        <span class="tack"></span>
-        <div>
-          <span class="sticky-tag red">credits & disclaimer</span>
-          <h2>All credit goes to our teachers.</h2>
-          <p class="happy">Happy learning!</p>
-        </div>
+    <section class="credits" id="credits">
+      <div class="credits-inner reveal">
+        <h2>All credit goes to our teachers.</h2>
         <ul>
-          <li>All notes and PDFs belong to their original authors. If a document carries a teacher's name, <strong>all credit goes to that teacher</strong>. We claim none.</li>
-          <li>This site and its WhatsApp groups are <strong>unofficial and for students only</strong>, with no link to any institution.</li>
+          <li>All notes and PDFs belong to their original authors. If a document carries a teacher's name, all credit goes to that teacher. We claim none.</li>
+          <li>This site and its WhatsApp groups are unofficial and for students only, with no link to any institution.</li>
           <li>Want something removed? Tell us in the WhatsApp group.</li>
         </ul>
+        <p class="happy">Happy learning!</p>
       </div>
     </section>
   </main>
 
+  <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <span class="brand footer-brand"><span class="brand-tile" aria-hidden="true">UR</span><span class="brand-name">UR-Notes</span></span>
-    <nav class="foot-links" aria-label="Footer"><a href="#years">Years</a><a href="#doodles">Topics</a><a href="#community">Community</a><a href="#credits">Credits</a></nav>
-    <span>Unofficial student project for the SBSR department · Bioengineering<br><small class="img-credit">3D stickers: Microsoft Fluent Emoji (MIT). Prism photo: Kelvinsong, CC0, Wikimedia Commons.</small></span>
+    <div class="foot-cols">
+      <div class="foot-lead">
+        <h3>Notes that actually get you through exams.</h3>
+        <a href="#hub" class="pill-btn solid">Explore subjects</a>
+      </div>
+      <nav aria-label="Product">
+        <a href="#hub">Notes hub</a><a href="#subjects-showcase">Subjects</a><a href="#students">For students</a><a href="#lab">From the lab</a>
+      </nav>
+      <nav aria-label="Community">
+        <a href="#community">WhatsApp groups</a><a href="#credits">Credits</a><a href="#credits">Disclaimer</a><a href="#top">Back to top</a>
+      </nav>
+    </div>
+    <div class="wordmark" aria-hidden="true">UR-Notes</div>
+    <div class="foot-bar">
+      <span>Unofficial student project · SBSR department · Bioengineering</span>
+      <small>Photos: NIH / NCI, FDA and CDC (public domain); gel photo by School of Natural Resources, Ann Arbor (CC BY 2.0), via Wikimedia Commons. Icons: Material Symbols (Apache 2.0).</small>
+    </div>
   </footer>
 
   <!-- ================= TY COMING SOON ================= -->
   <div class="modal" id="ty-modal" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ty-title">
-      <span class="tape tape-c"></span>
-      <button class="modal-x" data-close aria-label="Close">×</button>
-      <img class="modal-art" src="img/stickers/test_tube.png" alt="" />
-      <span class="sticky-tag">third year</span>
+      <button class="modal-x" data-close aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      <img class="modal-art" src="img/photos/researcher.jpg" alt="" />
+      <span class="small-tag">Third Year</span>
       <h3 id="ty-title">Still brewing in the lab.</h3>
       <p>TY notes are being cultured right now. Check back soon, or ask for them in the WhatsApp group so we know what to add first.</p>
       <div class="brew"><span></span></div>
-      <button class="btn btn-red" data-close>Got it</button>
+      <button class="pill-btn solid" data-close>Got it</button>
     </div>
   </div>
 
@@ -279,5 +283,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>

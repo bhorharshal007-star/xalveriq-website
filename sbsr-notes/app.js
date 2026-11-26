@@ -72,8 +72,8 @@
       }
       const color = COLORS[(i + semIndex * 2) % COLORS.length];
       const icon = ICONS[sub.icon] || ICONS.flask;
-      const art = sub.img
-        ? `<span class="s-icon has-img"><img src="${sub.img}" alt="" loading="lazy" /></span>`
+      const art = sub.ms
+        ? `<span class="s-icon ${color}"><span class="material-symbols-outlined" aria-hidden="true">${sub.ms}</span></span>`
         : `<span class="s-icon ${color}"><svg viewBox="0 0 32 32" aria-hidden="true">${icon}</svg></span>`;
       el.innerHTML = `
         ${art}
