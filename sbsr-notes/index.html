@@ -44,73 +44,32 @@
     <nav aria-label="Main">
       <a href="#hub">Notes hub</a>
       <a href="#subjects-showcase">Subjects</a>
-      <a href="#students">For students</a>
-      <a href="#lab">From the lab</a>
       <a href="#community">Community</a>
       <a href="#credits">Credits</a>
     </nav>
   </div>
 
   <main id="top">
-    <!-- ================= HERO ================= -->
+    <!-- ================= HERO (letters float in over a dotted helix) ================= -->
     <section class="hero">
-      <h1 class="type-head" data-type="Study smarter with the notes hub built for SBSR-BIOTECH">
-        <span class="typed"></span><span class="caret" aria-hidden="true"></span>
-      </h1>
-      <div class="hero-actions reveal">
-        <a href="#hub" class="pill-btn solid">Explore subjects</a>
-        <a href="#community" class="pill-btn outline">Join the community</a>
-      </div>
-    </section>
-
-    <!-- ================= MEDIA CARD (particle helix) ================= -->
-    <section class="media-wrap">
-      <div class="media-card reveal">
-        <canvas id="helix" aria-label="Animated DNA helix made of coloured particles" role="img"></canvas>
-        <div class="media-caption">
-          <span class="dept-tag">Department</span>
-          <strong>SBSR-BIOTECH</strong>
-          <span>Bioengineering · FY + SY · 4 semesters · 26 subjects</span>
+      <canvas id="helix" aria-hidden="true"></canvas>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <span class="small-tag hero-tag reveal">SBSR-BIOTECH · Bioengineering</span>
+        <h1 class="float-head" data-split="hero">Study smarter with the notes hub built for SBSR-BIOTECH</h1>
+        <p class="hero-sub" data-split="sub">Your place to learn SBSR Bioengineering, semester by semester.</p>
+        <div class="hero-actions reveal">
+          <a href="#hub" class="pill-btn solid">Explore subjects</a>
+          <a href="#community" class="pill-btn outline">Join the community</a>
         </div>
-        <button class="play-btn" id="helix-toggle" aria-label="Pause animation"><span class="material-symbols-outlined">pause</span></button>
       </div>
-    </section>
-
-    <!-- ================= ICON ARC ================= -->
-    <section class="chips" aria-hidden="true">
-      <div class="chip-track">
-        <span class="chip"><span class="material-symbols-outlined">biotech</span></span>
-        <span class="chip"><span class="material-symbols-outlined">genetics</span></span>
-        <span class="chip"><span class="material-symbols-outlined">science</span></span>
-        <span class="chip"><span class="material-symbols-outlined">coronavirus</span></span>
-        <span class="chip"><span class="material-symbols-outlined">cardiology</span></span>
-        <span class="chip"><span class="material-symbols-outlined">experiment</span></span>
-        <span class="chip"><span class="material-symbols-outlined">immunology</span></span>
-        <span class="chip"><span class="material-symbols-outlined">labs</span></span>
-        <span class="chip"><span class="material-symbols-outlined">dataset</span></span>
-        <span class="chip dark"><span class="material-symbols-outlined">auto_awesome</span></span>
-        <span class="chip"><span class="material-symbols-outlined">biotech</span></span>
-        <span class="chip"><span class="material-symbols-outlined">genetics</span></span>
-        <span class="chip"><span class="material-symbols-outlined">science</span></span>
-        <span class="chip"><span class="material-symbols-outlined">coronavirus</span></span>
-        <span class="chip"><span class="material-symbols-outlined">cardiology</span></span>
-        <span class="chip"><span class="material-symbols-outlined">experiment</span></span>
-        <span class="chip"><span class="material-symbols-outlined">immunology</span></span>
-        <span class="chip"><span class="material-symbols-outlined">labs</span></span>
-        <span class="chip"><span class="material-symbols-outlined">dataset</span></span>
-        <span class="chip dark"><span class="material-symbols-outlined">auto_awesome</span></span>
-      </div>
-    </section>
-
-    <!-- ================= STATEMENT ================= -->
-    <section class="statement">
-      <p class="words" id="statement">UR-Notes is our student-run notes hub, bringing every First Year and Second Year subject of SBSR Bioengineering into one place, so anyone can open the right notes, PYQs and lab manuals in a single tap.</p>
+      <button class="play-btn" id="helix-toggle" aria-label="Pause animation"><span class="material-symbols-outlined">pause</span></button>
     </section>
 
     <!-- ================= NOTES HUB ================= -->
     <section class="hub" id="hub">
       <div class="center-head reveal">
-        <h2>Notes Hub</h2>
+        <h2 data-split="h">Notes Hub</h2>
         <p>Your command center for every semester. Pick a year, choose a subject, and land straight in its Google Drive folder.</p>
       </div>
       <div class="glow-panel reveal">
@@ -162,58 +121,15 @@
       </div>
     </section>
 
-    <!-- ================= BUILT FOR ================= -->
-    <section class="built" id="subjects-showcase">
-      <div class="built-head reveal">
-        <h2>Built for bioengineers<br>for every semester</h2>
-        <p>UR-Notes is made by students, for students. Whether you are revising the night before, catching up after a missed lab, or reading ahead, the material is sorted and waiting.</p>
-      </div>
-      <div class="role-card reveal">
-        <img src="img/photos/pipetting.jpg" alt="Researcher pipetting a sample in a lab" loading="lazy" />
-        <span class="role-shade"></span>
-        <p class="role-text"><span class="typed-role" id="typed-role"></span><span class="caret light" aria-hidden="true"></span></p>
-      </div>
-    </section>
-
-    <!-- ================= AVAILABLE ================= -->
-    <section class="avail" id="students">
-      <div class="avail-block reveal">
-        <span class="small-tag">Available at no charge</span>
-        <h2>For First Year<br><span class="muted">Start strong from day one</span></h2>
-        <a href="#hub" class="pill-btn solid" data-open="fy">Open FY notes</a>
-      </div>
-      <div class="avail-block reveal">
-        <span class="small-tag">Now available!</span>
-        <h2>For Second Year<br><span class="muted">Level up your semester</span></h2>
-        <a href="#hub" class="pill-btn solid" data-open="sy">Open SY notes</a>
-      </div>
-    </section>
-
-    <!-- ================= FROM THE LAB (carousel) ================= -->
-    <section class="lab" id="lab">
-      <div class="lab-head reveal">
-        <h2>From the lab</h2>
-        <div class="lab-ctrl">
-          <button class="round-btn" id="lab-prev" aria-label="Scroll left"><span class="material-symbols-outlined">arrow_back</span></button>
-          <button class="round-btn" id="lab-next" aria-label="Scroll right"><span class="material-symbols-outlined">arrow_forward</span></button>
-        </div>
-      </div>
-      <div class="lab-row" id="lab-row">
-        <article class="lab-card"><img src="img/photos/petri.jpg" alt="Bacterial culture streaked on a petri dish" loading="lazy" /><h3>Streak plates and culture media</h3><p>FY · Microbiology</p></article>
-        <article class="lab-card"><img src="img/photos/gel.jpg" alt="DNA agarose gel electrophoresis setup" loading="lazy" /><h3>Running a DNA gel, step by step</h3><p>SY · Genetic Engineering</p></article>
-        <article class="lab-card"><img src="img/photos/cells.jpg" alt="Fluorescence micrograph of cells" loading="lazy" /><h3>Inside the cell: organelles and signaling</h3><p>FY · Cell Biology</p></article>
-        <article class="lab-card"><img src="img/photos/antibodies.jpg" alt="Pipetting samples into a well plate" loading="lazy" /><h3>Antibodies, ELISA and well plates</h3><p>SY · Immunology</p></article>
-        <article class="lab-card"><img src="img/photos/dna-samples.jpg" alt="Scientist preparing DNA samples" loading="lazy" /><h3>Preparing DNA samples for analysis</h3><p>SY · Molecular Biology</p></article>
-        <article class="lab-card"><img src="img/photos/lab.jpg" alt="Researchers working at microscopes" loading="lazy" /><h3>Microscopy practicals made simple</h3><p>FY · Applied Physics</p></article>
-      </div>
-    </section>
-
     <!-- ================= COMMUNITY ================= -->
     <section class="sync" id="community">
       <div class="sync-card reveal">
+        <div class="sync-lead">
+          <span class="wa-big" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
         <div>
-          <h2>Stay in sync with your batch</h2>
+          <h2 data-split="h">Stay in sync with your batch</h2>
           <p>Get new notes, PYQs and announcements the moment they land. Ask for material and we will add it.</p>
+        </div>
         </div>
         <div class="wa-row">
           <a class="wa-btn" id="wa-fy" href="#" target="_blank" rel="noopener">
@@ -230,10 +146,54 @@
       </div>
     </section>
 
+    <!-- ================= ICON ARC ================= -->
+    <section class="chips" aria-hidden="true">
+      <div class="chip-track">
+        <span class="chip"><span class="material-symbols-outlined">biotech</span></span>
+        <span class="chip"><span class="material-symbols-outlined">genetics</span></span>
+        <span class="chip"><span class="material-symbols-outlined">science</span></span>
+        <span class="chip"><span class="material-symbols-outlined">coronavirus</span></span>
+        <span class="chip"><span class="material-symbols-outlined">cardiology</span></span>
+        <span class="chip"><span class="material-symbols-outlined">experiment</span></span>
+        <span class="chip"><span class="material-symbols-outlined">immunology</span></span>
+        <span class="chip"><span class="material-symbols-outlined">labs</span></span>
+        <span class="chip"><span class="material-symbols-outlined">dataset</span></span>
+        <span class="chip dark"><span class="material-symbols-outlined">auto_awesome</span></span>
+        <span class="chip"><span class="material-symbols-outlined">biotech</span></span>
+        <span class="chip"><span class="material-symbols-outlined">genetics</span></span>
+        <span class="chip"><span class="material-symbols-outlined">science</span></span>
+        <span class="chip"><span class="material-symbols-outlined">coronavirus</span></span>
+        <span class="chip"><span class="material-symbols-outlined">cardiology</span></span>
+        <span class="chip"><span class="material-symbols-outlined">experiment</span></span>
+        <span class="chip"><span class="material-symbols-outlined">immunology</span></span>
+        <span class="chip"><span class="material-symbols-outlined">labs</span></span>
+        <span class="chip"><span class="material-symbols-outlined">dataset</span></span>
+        <span class="chip dark"><span class="material-symbols-outlined">auto_awesome</span></span>
+      </div>
+    </section>
+
+    <!-- ================= STATEMENT ================= -->
+    <section class="statement">
+      <p class="words" id="statement">Student-run and free. Every FY and SY subject of SBSR Bioengineering, one tap away.</p>
+    </section>
+
+    <!-- ================= BUILT FOR ================= -->
+    <section class="built" id="subjects-showcase">
+      <div class="built-head reveal">
+        <h2 data-split="h">Built for bioengineers for every semester</h2>
+        <p>UR-Notes is made by students, for students. Whether you are revising the night before, catching up after a missed lab, or reading ahead, the material is sorted and waiting.</p>
+      </div>
+      <div class="role-card reveal">
+        <img src="img/photos/pipetting.jpg" alt="Researcher pipetting a sample in a lab" loading="lazy" />
+        <span class="role-shade"></span>
+        <p class="role-text"><span class="typed-role" id="typed-role"></span><span class="caret light" aria-hidden="true"></span></p>
+      </div>
+    </section>
+
     <!-- ================= CREDITS ================= -->
     <section class="credits" id="credits">
       <div class="credits-inner reveal">
-        <h2>All credit goes to our teachers.</h2>
+        <h2 data-split="h">All credit goes to our teachers.</h2>
         <ul>
           <li>All notes and PDFs belong to their original authors. If a document carries a teacher's name, all credit goes to that teacher. We claim none.</li>
           <li>This site and its WhatsApp groups are unofficial and for students only, with no link to any institution.</li>
@@ -252,13 +212,13 @@
         <a href="#hub" class="pill-btn solid">Explore subjects</a>
       </div>
       <nav aria-label="Product">
-        <a href="#hub">Notes hub</a><a href="#subjects-showcase">Subjects</a><a href="#students">For students</a><a href="#lab">From the lab</a>
+        <a href="#hub">Notes hub</a><a href="#subjects-showcase">Subjects</a><a href="#community">Community</a>
       </nav>
       <nav aria-label="Community">
         <a href="#community">WhatsApp groups</a><a href="#credits">Credits</a><a href="#credits">Disclaimer</a><a href="#top">Back to top</a>
       </nav>
     </div>
-    <div class="wordmark" aria-hidden="true">UR-Notes</div>
+    <div class="wordmark" data-split="mark" aria-hidden="true">UR-Notes</div>
     <div class="foot-bar">
       <span>Unofficial student project · SBSR department · Bioengineering</span>
       <small>Photos: NIH / NCI, FDA and CDC (public domain); gel photo by School of Natural Resources, Ann Arbor (CC BY 2.0), via Wikimedia Commons. Icons: Material Symbols (Apache 2.0).</small>
