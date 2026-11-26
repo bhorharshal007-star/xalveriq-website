@@ -1,67 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <defs>
-    <radialGradient id="padlock-shadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#0C1B48" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="padlock-shackle" gradientUnits="userSpaceOnUse" x1="121" y1="0" x2="279" y2="0">
-      <stop offset="0" stop-color="#5d6772"/>
-      <stop offset="0.18" stop-color="#eef2f6"/>
-      <stop offset="0.36" stop-color="#8c96a0"/>
-      <stop offset="0.52" stop-color="#ffffff"/>
-      <stop offset="0.72" stop-color="#9aa4ae"/>
-      <stop offset="1" stop-color="#5d6772"/>
-    </linearGradient>
-    <linearGradient id="padlock-body" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#5d6772"/>
-      <stop offset="0.2" stop-color="#c9d1d9"/>
-      <stop offset="0.38" stop-color="#ffffff"/>
-      <stop offset="0.6" stop-color="#8c96a0"/>
-      <stop offset="0.8" stop-color="#d7dde3"/>
-      <stop offset="1" stop-color="#5d6772"/>
-    </linearGradient>
-    <linearGradient id="padlock-sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="padlock-navy" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1d2f6b"/>
-      <stop offset="1" stop-color="#0C1B48"/>
-    </linearGradient>
-    <radialGradient id="padlock-rivet" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.7" stop-color="#8c96a0"/>
-      <stop offset="1" stop-color="#5d6772"/>
-    </radialGradient>
-  </defs>
-
-  <!-- soft contact shadow -->
-  <ellipse cx="200" cy="376" rx="130" ry="12" fill="url(#padlock-shadow)"/>
-
-  <!-- shackle depth shadow -->
-  <path d="M135,200 V140 A65,65 0 0 1 265,140 V200" fill="none" stroke="#0C1B48" stroke-opacity="0.18" stroke-width="28" transform="translate(4 5)"/>
-
-  <!-- polished chrome shackle -->
-  <path d="M135,200 V140 A65,65 0 0 1 265,140 V200" fill="none" stroke="url(#padlock-shackle)" stroke-width="28"/>
-  <path d="M135,140 A65,65 0 0 1 200,75" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round"/>
-
-  <!-- chrome body -->
-  <rect x="95" y="190" width="210" height="170" rx="26" fill="url(#padlock-body)"/>
-  <rect x="103" y="196" width="194" height="16" rx="8" fill="url(#padlock-sheen)"/>
-  <rect x="95" y="190" width="210" height="170" rx="26" fill="none" stroke="#5d6772" stroke-opacity="0.5" stroke-width="1.5"/>
-
-  <!-- navy band accent with lemon highlight edge -->
-  <rect x="95" y="262" width="210" height="38" fill="url(#padlock-navy)"/>
-  <rect x="95" y="262" width="210" height="3" fill="#F3EA1E"/>
-  <rect x="100" y="268" width="200" height="1.5" fill="#ffffff" opacity="0.25"/>
-
-  <!-- keyhole with lemon highlight ring -->
-  <circle cx="200" cy="226" r="19" fill="none" stroke="#F3EA1E" stroke-width="2" opacity="0.9"/>
-  <circle cx="200" cy="226" r="15" fill="#0b1117"/>
-  <path d="M193,234 H207 L211,256 H189 Z" fill="#0b1117"/>
-  <path d="M190,220 Q196,212 204,214" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
-
-  <!-- rivets on the lower chrome -->
-  <circle cx="116" cy="330" r="6" fill="url(#padlock-rivet)" stroke="#5d6772" stroke-width="0.8"/>
-  <circle cx="284" cy="330" r="6" fill="url(#padlock-rivet)" stroke="#5d6772" stroke-width="0.8"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M146 186 Q140 104 200 100 Q260 104 254 186" fill="none" stroke="#2d2d2d" stroke-width="24"/>
+<path d="M146 186 Q140 104 200 100 Q260 104 254 186" fill="none" stroke="#e5e0d8" stroke-width="12"/>
+<path d="M118 182 Q200 176 282 184 Q290 246 284 318 Q200 330 116 318 Q110 250 118 182 Z" fill="#e5e0d8" transform="translate(4 4)"/>
+<path d="M118 182 Q200 176 282 184 Q290 246 284 318 Q200 330 116 318 Q110 250 118 182 Z" fill="none" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M117 214 Q200 208 285 216 Q286 232 284 246 Q200 240 117 248 Q116 230 117 214 Z" fill="#ff4d4d" stroke="#2d2d2d" stroke-width="4"/>
+<path d="M194 224 Q200 214 206 224 Q210 234 203 240 L208 262 Q200 268 192 262 L197 240 Q190 234 194 224 Z" fill="#2d2d2d"/>
+<path d="M130 290 Q200 286 270 292" fill="none" stroke="#2d2d2d" stroke-width="2" opacity=".5"/>
+<path d="M262 268 Q268 260 272 252 M266 286 Q272 278 276 270 M262 304 Q268 296 272 288" fill="none" stroke="#2d2d2d" stroke-width="2"/>
+<path d="M60 150 Q70 142 80 148 M330 130 Q340 124 350 134 M330 300 Q340 306 350 298" fill="none" stroke="#2d2d2d" stroke-width="4"/>
+</g>
 </svg>

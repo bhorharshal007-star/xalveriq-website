@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<path id="a1" d="M52 42C64.1 42 74 51.9 74 64C74 76.1 64.1 86 52 86C39.9 86 30 76.1 30 64C30 51.9 39.9 42 52 42Z"/>
+<path id="a2" d="M100 23C109.35 23 117 30.65 117 40C117 49.35 109.35 57 100 57C90.65 57 83 49.35 83 40C83 30.65 90.65 23 100 23Z"/>
+<path id="a3" d="M148 45C160.1 45 170 54.9 170 67C170 79.1 160.1 89 148 89C135.9 89 126 79.1 126 67C126 54.9 135.9 45 148 45Z"/>
+<path id="a4" d="M146 112C155.35 112 163 119.65 163 129C163 138.35 155.35 146 146 146C136.65 146 129 138.35 129 129C129 119.65 136.65 112 146 112Z"/>
+<path id="a5" d="M98 134C110.1 134 120 143.9 120 156C120 168.1 110.1 178 98 178C85.9 178 76 168.1 76 156C76 143.9 85.9 134 98 134Z"/>
+<path id="a6" d="M50 117C59.35 117 67 124.65 67 134C67 143.35 59.35 151 50 151C40.65 151 33 143.35 33 134C33 124.65 40.65 117 50 117Z"/>
+</defs>
+<path d="M52 64Q76 50 100 40M100 40Q124 52 148 67M148 67Q148 98 146 129M146 129Q122 142 98 156M98 156Q74 145 50 134M50 134Q51 98 52 64" fill="none" stroke="#2d2d2d" stroke-width="6" stroke-linecap="round"/>
+<use href="#a1" transform="translate(3,2)" fill="#ffe066"/>
+<use href="#a3" transform="translate(3,2)" fill="#ff4d4d"/>
+<use href="#a5" transform="translate(3,2)" fill="#2d5da1"/>
+<g fill="none" stroke="#2d2d2d" stroke-width="4.5" stroke-linejoin="round">
+<use href="#a1"/>
+<use href="#a2"/>
+<use href="#a3"/>
+<use href="#a4"/>
+<use href="#a5"/>
+<use href="#a6"/>
+</g>
+<use href="#a3" transform="translate(2,2)" fill="none" stroke="#2d2d2d" stroke-width="1.5" opacity=".45"/>
+<path d="M138 58l5 7M142 52l5 7M40 58q3-5 8-4" fill="none" stroke="#2d2d2d" stroke-width="2" stroke-linecap="round"/>
+</svg>

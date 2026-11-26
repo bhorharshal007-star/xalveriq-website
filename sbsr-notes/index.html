@@ -5,62 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>UR-Notes · SBSR Bioengineering notes, PYQs and lab stuff</title>
   <meta name="description" content="UR-Notes, an unofficial student-run notes hub for the SBSR department (Bioengineering). First Year and Second Year notes, PYQs and lab material, sorted by subject." />
-  <meta name="theme-color" content="#0C1B48" />
+  <meta name="theme-color" content="#fdfbf7" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
+  <!-- shared hand-drawn SVG bits -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="squiggle" d="M4 14c14-12 26-12 40 0s26 12 40 0 26-12 40 0 26 12 40 0 26-12 40 0"/>
+    </defs>
+  </svg>
+
   <!-- ================= NAV ================= -->
   <header class="nav">
     <a href="#top" class="brand" aria-label="UR-Notes home">
-      <img class="brand-logo" src="img/logo-mark.svg" alt="" width="46" height="46" />
-      <span class="brand-word"><span class="brand-name">UR-Notes</span><small class="brand-sub">SBSR<i class="brand-dot"></i>Bioengineering</small></span>
+      <img class="brand-logo" src="img/logo-mark.svg" alt="" width="52" height="52" />
+      <span class="brand-word"><span class="brand-name">UR-Notes</span><small class="brand-sub">SBSR · Bioengineering</small></span>
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#years">Years</a>
-      <a href="#inside">What's inside</a>
+      <a href="#doodles">Doodles</a>
       <a href="#community">Community</a>
       <a href="#credits">Credits</a>
     </nav>
-    <a href="#years" class="btn btn-navy btn-sm">Get notes</a>
+    <a href="#years" class="btn btn-sm">Get notes</a>
   </header>
 
   <main id="top">
-    <!-- ================= HERO (animated lab backdrop) ================= -->
+    <!-- ================= HERO ================= -->
     <section class="hero">
-      <div class="lab-bg" aria-hidden="true">
-        <div class="layer back"><span></span><span></span><span></span></div>
-        <div class="layer mid">
-          <svg class="hex" style="--x:4%;--y:14%;--d:26s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M88 28l10-6M12 72 2 78" stroke="currentColor" stroke-width="3"/></svg>
-          <svg class="hex" style="--x:52%;--y:6%;--d:32s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="currentColor"/></svg>
-          <svg class="hex" style="--x:44%;--y:76%;--d:22s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-          <svg class="hex" style="--x:12%;--y:80%;--d:28s" viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 6v-6M50 94v6" stroke="currentColor" stroke-width="3"/></svg>
-          <svg class="helix-line" viewBox="0 0 60 400"><path d="M10 0c0 50 40 50 40 100s-40 50-40 100 40 50 40 100-40 50-40 100M50 0c0 50-40 50-40 100s40 50 40 100-40 50-40 100 40 50 40 100" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-        </div>
-        <div class="layer front">
-          <i style="--x:5%;--d:9s;--w:10px"></i><i style="--x:15%;--d:13s;--w:6px"></i><i style="--x:28%;--d:11s;--w:14px"></i>
-          <i style="--x:41%;--d:15s;--w:8px"></i><i style="--x:55%;--d:10s;--w:12px"></i><i style="--x:66%;--d:14s;--w:6px"></i>
-          <i style="--x:78%;--d:12s;--w:10px"></i><i style="--x:90%;--d:16s;--w:8px"></i><i style="--x:97%;--d:9s;--w:6px"></i>
-        </div>
+      <!-- drifting background doodles -->
+      <div class="bg-doodles" aria-hidden="true">
+        <img src="img/doodles/cell.svg" alt="" style="--x:3%;--y:62%;--s:110px;--d:16s;--r:-8deg" />
+        <img src="img/doodles/bacteria.svg" alt="" style="--x:44%;--y:4%;--s:80px;--d:13s;--r:10deg" />
+        <img src="img/doodles/molecule.svg" alt="" style="--x:90%;--y:70%;--s:90px;--d:18s;--r:6deg" />
+        <img src="img/doodles/neuron.svg" alt="" style="--x:52%;--y:82%;--s:96px;--d:20s;--r:-12deg" />
       </div>
-
-      <!-- festive confetti + sparkles -->
-      <div class="festive" aria-hidden="true">
-        <b style="--x:6%;--d:9s;--t:0s;--c:#F3EA1E"></b><b style="--x:14%;--d:11s;--t:-3s;--c:#62A7EA"></b><b style="--x:23%;--d:8s;--t:-6s;--c:#fff"></b>
-        <b style="--x:31%;--d:12s;--t:-1s;--c:#F3EA1E"></b><b style="--x:39%;--d:10s;--t:-7s;--c:#a9d0f5"></b><b style="--x:47%;--d:9s;--t:-4s;--c:#fff"></b>
-        <b style="--x:56%;--d:13s;--t:-2s;--c:#F3EA1E"></b><b style="--x:64%;--d:8s;--t:-5s;--c:#62A7EA"></b><b style="--x:72%;--d:11s;--t:-8s;--c:#fff"></b>
-        <b style="--x:80%;--d:10s;--t:-3s;--c:#F3EA1E"></b><b style="--x:88%;--d:12s;--t:-6s;--c:#a9d0f5"></b><b style="--x:95%;--d:9s;--t:-1s;--c:#F3EA1E"></b>
-        <s style="--x:9%;--y:22%;--t:0s"></s><s style="--x:44%;--y:12%;--t:-1.2s"></s><s style="--x:36%;--y:88%;--t:-.6s"></s>
-        <s style="--x:92%;--y:18%;--t:-1.8s"></s><s style="--x:58%;--y:92%;--t:-2.4s"></s><s style="--x:3%;--y:58%;--t:-3s"></s>
+      <div class="sparks" aria-hidden="true">
+        <i style="--x:8%;--y:16%;--t:0s"></i><i style="--x:38%;--y:30%;--t:-.8s"></i><i style="--x:62%;--y:10%;--t:-1.6s"></i>
+        <i style="--x:96%;--y:30%;--t:-2.2s"></i><i style="--x:30%;--y:92%;--t:-1.1s"></i><i style="--x:74%;--y:94%;--t:-2.8s"></i>
       </div>
 
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="dept reveal">
+            <span class="tape"></span>
             <span class="dept-icon"><img src="img/dna.svg" alt="" /></span>
             <span class="dept-text">
               <small>Department</small>
@@ -68,36 +62,41 @@
               <span class="dept-info"><em>Bioengineering</em><em>FY + SY</em><em>4 semesters</em><em>26 subjects</em></span>
             </span>
           </div>
-          <span class="pill pill-lemon reveal"><i class="pill-dot"></i>Unofficial · Made by students</span>
           <h1 class="hero-title reveal">
-            Study smarter.<br>Learn deeper.<br><span class="mark">Stay ahead.</span>
+            Study smarter.<br>Learn deeper.<br>
+            <span class="mark">Stay ahead<span class="bang">!</span>
+              <svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C60 6 120 20 180 10S270 8 296 14" /></svg>
+            </span>
           </h1>
           <p class="lead reveal">Every FY and SY subject for SBSR Bioengineering in one place. Notes, PYQs, lab manuals and assignments, sorted by semester. Tap a subject and land straight in its Drive folder.</p>
           <div class="cta-row reveal">
-            <a href="#years" class="btn btn-lemon">Explore subjects <span aria-hidden="true">→</span></a>
-            <a href="#community" class="btn btn-ghost">Join the community</a>
+            <a href="#years" class="btn btn-red">Explore subjects <span aria-hidden="true">→</span></a>
+            <a href="#community" class="btn btn-muted">Join the community</a>
+            <svg class="cta-arrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M110 8C70 6 40 20 34 52c-2 12 0 20 4 28" /><path d="M24 66l14 16 12-18" /></svg>
+            <span class="cta-note" aria-hidden="true">start here!</span>
           </div>
           <p class="trust reveal"><strong>26 subjects across 4 semesters</strong>, free forever. No login, no ads.</p>
         </div>
 
-        <!-- Lab scene: all vector, sharp at any size -->
+        <!-- Sketchbook lab scene -->
         <div class="scene reveal" aria-hidden="true">
           <div class="lab-card">
+            <span class="tape tape-l"></span><span class="tape tape-r"></span>
+            <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
             <div class="chrome">
-              <span class="tl tl-red"></span><span class="tl tl-yellow"></span><span class="tl tl-green"></span>
               <span class="chrome-title">Lab bench · SBSR-BIOTECH</span>
-              <span class="rec"><i></i>LIVE</span>
+              <span class="rec"><i></i>live</span>
             </div>
             <div class="bench">
               <span class="window"></span>
               <span class="table"></span>
               <img class="bi b-micro" src="img/microscope.svg" alt="" />
               <div class="books">
-                <span class="book" style="--i:0;--h:132px;--c:#0C1B48">Bioengineering</span>
-                <span class="book" style="--i:1;--h:118px;--c:#62A7EA">Physics</span>
-                <span class="book" style="--i:2;--h:126px;--c:#F3EA1E;--fc:#0C1B48">Chemistry</span>
-                <span class="book" style="--i:3;--h:110px;--c:#2f6fb0">Biostatistics</span>
-                <span class="book lean" style="--i:4;--h:122px;--c:#1d2f6b">Genetics</span>
+                <span class="book" style="--i:0;--h:132px;--c:#2d5da1">Bioengineering</span>
+                <span class="book" style="--i:1;--h:116px;--c:#ff4d4d">Physics</span>
+                <span class="book" style="--i:2;--h:126px;--c:#ffe066;--fc:#2d2d2d">Chemistry</span>
+                <span class="book" style="--i:3;--h:108px;--c:#fff9c4;--fc:#2d2d2d">Biostatistics</span>
+                <span class="book lean" style="--i:4;--h:120px;--c:#e5e0d8;--fc:#2d2d2d">Genetics</span>
               </div>
               <img class="bi b-flask" src="img/flask.svg" alt="" />
               <img class="bi b-beaker" src="img/beaker.svg" alt="" />
@@ -105,77 +104,52 @@
                 <span class="page left"></span><span class="page right"></span>
                 <span class="page flip"></span><span class="page flip f2"></span>
               </div>
-              <span class="scan"></span>
             </div>
           </div>
-
-          <!-- 3D rotating DNA -->
-          <div class="dna3d">
-            <div class="rung" style="--i:0"></div><div class="rung" style="--i:1"></div><div class="rung" style="--i:2"></div>
-            <div class="rung" style="--i:3"></div><div class="rung" style="--i:4"></div><div class="rung" style="--i:5"></div>
-            <div class="rung" style="--i:6"></div><div class="rung" style="--i:7"></div><div class="rung" style="--i:8"></div>
-            <div class="rung" style="--i:9"></div><div class="rung" style="--i:10"></div><div class="rung" style="--i:11"></div>
-            <div class="rung" style="--i:12"></div><div class="rung" style="--i:13"></div><div class="rung" style="--i:14"></div>
-            <div class="rung" style="--i:15"></div>
-          </div>
-
-          <!-- glass test tubes -->
-          <svg class="tubes" viewBox="0 0 220 230">
-            <defs>
-              <linearGradient id="glass" x1="0" x2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
-                <stop offset=".25" stop-color="#fff" stop-opacity=".25"/>
-                <stop offset=".7" stop-color="#fff" stop-opacity=".1"/>
-                <stop offset="1" stop-color="#fff" stop-opacity=".7"/>
-              </linearGradient>
-              <linearGradient id="lq-red" x1="0" x2="1"><stop offset="0" stop-color="#a9d0f5"/><stop offset=".5" stop-color="#62A7EA"/><stop offset="1" stop-color="#2f6fb0"/></linearGradient>
-              <linearGradient id="lq-green" x1="0" x2="1"><stop offset="0" stop-color="#4a64b0"/><stop offset=".5" stop-color="#1d2f6b"/><stop offset="1" stop-color="#0C1B48"/></linearGradient>
-              <linearGradient id="lq-yellow" x1="0" x2="1"><stop offset="0" stop-color="#fbf59a"/><stop offset=".5" stop-color="#F3EA1E"/><stop offset="1" stop-color="#b8ad00"/></linearGradient>
-              <clipPath id="tb1"><path d="M30 30h32v140a16 16 0 0 1-32 0Z"/></clipPath>
-              <clipPath id="tb2"><path d="M94 30h32v140a16 16 0 0 1-32 0Z"/></clipPath>
-              <clipPath id="tb3"><path d="M158 30h32v140a16 16 0 0 1-32 0Z"/></clipPath>
-            </defs>
-            <g clip-path="url(#tb1)"><path class="wave w1" d="M-40 90q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0V200H-40Z" fill="url(#lq-red)"/><circle class="bub b1" cx="40" cy="176" r="3.5" fill="#fff"/><circle class="bub b2" cx="52" cy="176" r="2.5" fill="#fff"/></g>
-            <g clip-path="url(#tb2)"><path class="wave w2" d="M24 70q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0V200H24Z" fill="url(#lq-green)"/><circle class="bub b3" cx="104" cy="176" r="3.5" fill="#fff"/><circle class="bub b1" cx="116" cy="176" r="2.5" fill="#fff"/></g>
-            <g clip-path="url(#tb3)"><path class="wave w3" d="M88 110q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0V200H88Z" fill="url(#lq-yellow)"/><circle class="bub b2" cx="168" cy="176" r="3.5" fill="#fff"/><circle class="bub b3" cx="180" cy="176" r="2.5" fill="#fff"/></g>
-            <g>
-              <path d="M30 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#0C1B48" stroke-opacity=".55" stroke-width="2.5"/>
-              <path d="M94 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#0C1B48" stroke-opacity=".55" stroke-width="2.5"/>
-              <path d="M158 30h32v140a16 16 0 0 1-32 0Z" fill="url(#glass)" stroke="#0C1B48" stroke-opacity=".55" stroke-width="2.5"/>
-              <path d="M36 40v120M100 40v120M164 40v120" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-              <path d="M25 30h42M89 30h42M153 30h42" stroke="#0C1B48" stroke-width="4" stroke-linecap="round"/>
-            </g>
-            <rect x="10" y="120" width="200" height="18" rx="6" fill="#F3EA1E" stroke="#0C1B48" stroke-width="2.5"/>
-            <rect x="12" y="122" width="196" height="5" rx="3" fill="#fff" opacity=".5"/>
-            <path d="M22 138v80M198 138v80" stroke="#0C1B48" stroke-width="7" stroke-linecap="round"/>
-            <rect x="6" y="212" width="208" height="12" rx="6" fill="#0C1B48"/>
-          </svg>
-
-          <img class="float-obj fo-prism" src="img/prism.svg" alt="" />
+          <span class="tack"></span>
+          <img class="hero-dna" src="img/dna.svg" alt="" />
+          <img class="hero-tubes" src="img/testtubes.svg" alt="" />
+          <img class="hero-prism" src="img/prism.svg" alt="" />
+          <span class="bounce-dot"></span>
         </div>
       </div>
     </section>
 
     <!-- ================= STRIP ================= -->
     <section class="strip" id="inside" aria-label="What's inside">
-      <span class="strip-label">WHAT'S INSIDE</span>
+      <span class="strip-label">what's inside →</span>
       <div class="marquee">
         <div class="marquee-track">
-          <span>Class notes</span><i>✦</i><span>PYQs</span><i>✦</i><span>Lab manuals</span><i>✦</i><span>Assignments</span><i>✦</i><span>Practical write-ups</span><i>✦</i><span>Reference PDFs</span><i>✦</i>
-          <span>Class notes</span><i>✦</i><span>PYQs</span><i>✦</i><span>Lab manuals</span><i>✦</i><span>Assignments</span><i>✦</i><span>Practical write-ups</span><i>✦</i><span>Reference PDFs</span><i>✦</i>
+          <span>Class notes</span><i>✶</i><span>PYQs</span><i>✶</i><span>Lab manuals</span><i>✶</i><span>Assignments</span><i>✶</i><span>Practical write-ups</span><i>✶</i><span>Reference PDFs</span><i>✶</i>
+          <span>Class notes</span><i>✶</i><span>PYQs</span><i>✶</i><span>Lab manuals</span><i>✶</i><span>Assignments</span><i>✶</i><span>Practical write-ups</span><i>✶</i><span>Reference PDFs</span><i>✶</i>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section how">
+      <div class="section-head">
+        <span class="sticky-tag">how it works</span>
+        <h2>Three taps to your notes.</h2>
+      </div>
+      <div class="steps">
+        <svg class="steps-line" viewBox="0 0 900 60" preserveAspectRatio="none" aria-hidden="true"><path d="M10 30C90 0 150 60 230 30S370 0 450 30 590 60 670 30 810 0 890 30" /></svg>
+        <div class="step reveal" style="--rot:-2deg"><span class="step-num">1</span><img src="img/doodles/petri.svg" alt="" /><h3>Pick your year</h3><p>First Year or Second Year. Third Year is still brewing.</p></div>
+        <div class="step reveal" style="--rot:1.5deg"><span class="step-num">2</span><img src="img/doodles/molecule.svg" alt="" /><h3>Pick a subject</h3><p>Every subject card lists its key topics.</p></div>
+        <div class="step reveal" style="--rot:-1deg"><span class="step-num">3</span><img src="img/doodles/syringe.svg" alt="" /><h3>Open the Drive</h3><p>Notes, PYQs and lab manuals in one folder.</p></div>
       </div>
     </section>
 
     <!-- ================= YEARS ================= -->
     <section class="section years" id="years">
       <div class="section-head">
-        <span class="pill pill-navy"><i class="pill-dot"></i>PICK YOUR YEAR</span>
+        <span class="sticky-tag">pick your year</span>
         <h2>Choose your year. <span class="mark-blue">Grab your notes.</span></h2>
       </div>
 
       <div class="year-grid">
         <button class="year-card yc-fy" data-year="fy" aria-controls="subjects">
+          <span class="tape"></span>
           <span class="yc-badge">FY</span>
           <span class="yc-title">First Year</span>
           <span class="yc-meta">Semester 1 + 2 · 14 subjects</span>
@@ -184,6 +158,7 @@
         </button>
 
         <button class="year-card yc-sy" data-year="sy" aria-controls="subjects">
+          <span class="tack"></span>
           <span class="yc-badge">SY</span>
           <span class="yc-title">Second Year</span>
           <span class="yc-meta">Semester 3 + 4 · 12 subjects</span>
@@ -192,6 +167,7 @@
         </button>
 
         <button class="year-card yc-ty yc-locked" data-year="ty">
+          <span class="tape"></span>
           <span class="yc-badge">TY</span>
           <span class="yc-title">Third Year</span>
           <span class="yc-meta">Still in the incubator</span>
@@ -202,9 +178,10 @@
 
       <!-- Subjects panel (filled by app.js) -->
       <div class="subjects" id="subjects" hidden>
+        <span class="tack"></span>
         <div class="subjects-head">
           <div>
-            <span class="pill pill-dark" id="subjects-tag">FY</span>
+            <span class="sticky-tag" id="subjects-tag">FY</span>
             <h3 id="subjects-title">First Year subjects</h3>
             <p class="subjects-hint">Tap a subject to open its Google Drive folder.</p>
           </div>
@@ -214,20 +191,45 @@
       </div>
     </section>
 
+    <!-- ================= DOODLE SLIDES ================= -->
+    <section class="section doodles" id="doodles">
+      <div class="section-head">
+        <span class="sticky-tag">bioengineering in doodles</span>
+        <h2>What you'll actually study.</h2>
+      </div>
+      <div class="slider" id="slider">
+        <span class="tape tape-c"></span>
+        <div class="slides">
+          <article class="slide is-on"><img src="img/doodles/cell.svg" alt="Cell doodle" /><div><span class="slide-tag">FY · Cell Biology</span><h3>The cell, the tiny factory.</h3><p>Organelles, membrane transport, the cell cycle and how cells talk to each other through signaling.</p></div></article>
+          <article class="slide"><img src="img/dna.svg" alt="DNA doodle" /><div><span class="slide-tag">FY · Genetics · SY · Molecular Biology</span><h3>DNA, the instruction manual.</h3><p>Mendel's laws, mutations, replication, transcription and translation, all the way to gene regulation.</p></div></article>
+          <article class="slide"><img src="img/doodles/bacteria.svg" alt="Bacteria doodle" /><div><span class="slide-tag">FY · Microbiology</span><h3>Microbes, friend and foe.</h3><p>Growth curves, staining, sterilization and the culture media that keep them happy on a plate.</p></div></article>
+          <article class="slide"><img src="img/doodles/enzyme.svg" alt="Enzyme doodle" /><div><span class="slide-tag">SY · Enzymology</span><h3>Enzymes, the lock and key.</h3><p>Kinetics, inhibition, catalysis and immobilization, with Michaelis and Menten watching.</p></div></article>
+          <article class="slide"><img src="img/doodles/ecg.svg" alt="Heart and ECG doodle" /><div><span class="slide-tag">SY · Mammalian Physiology</span><h3>The body as a machine.</h3><p>Heart, lungs, kidneys and nerves, explained as systems you can actually measure.</p></div></article>
+          <article class="slide"><img src="img/doodles/syringe.svg" alt="Syringe doodle" /><div><span class="slide-tag">SY · Immunology · Drug Design</span><h3>Vaccines and medicines.</h3><p>Antibodies, MHC, vaccines, then lead discovery, QSAR and docking for new drugs.</p></div></article>
+          <article class="slide"><img src="img/chart.svg" alt="Chart doodle" /><div><span class="slide-tag">FY · Biostatistics · SY · Bioinformatics</span><h3>Data tells the story.</h3><p>Probability, hypothesis tests, sequence alignment and biological databases.</p></div></article>
+        </div>
+        <div class="slider-ui">
+          <button class="btn btn-sm" id="slide-prev" aria-label="Previous slide">←</button>
+          <div class="dots" id="slide-dots"></div>
+          <button class="btn btn-sm" id="slide-next" aria-label="Next slide">→</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= COMMUNITY ================= -->
     <section class="section" id="community">
       <div class="section-head">
-        <span class="pill pill-navy"><i class="pill-dot"></i>THE COMMUNITY</span>
+        <span class="sticky-tag">the community</span>
         <h2>Join your batch on <span class="wa-word">WhatsApp</span>.</h2>
       </div>
       <div class="wa-grid">
         <a class="wa-card wa-fy" id="wa-fy" href="#" target="_blank" rel="noopener">
-          <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.450 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
           <span class="wa-text"><strong>FY-SBSR</strong><span>First Year · notes, PYQs & announcements</span></span>
           <span class="wa-go">Join group →</span>
         </a>
         <a class="wa-card wa-sy" id="wa-sy" href="#" target="_blank" rel="noopener">
-          <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.450 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
           <span class="wa-text"><strong>SY-SBSR</strong><span>Second Year · notes, discussion & announcements</span></span>
           <span class="wa-go">Join group →</span>
         </a>
@@ -237,8 +239,9 @@
     <!-- ================= CREDITS ================= -->
     <section class="section credits-wrap" id="credits">
       <div class="credits">
+        <span class="tack"></span>
         <div>
-          <span class="pill pill-lemon">CREDITS & DISCLAIMER</span>
+          <span class="sticky-tag red">credits & disclaimer</span>
           <h2>All credit goes to our teachers.</h2>
           <p class="happy">Happy learning!</p>
         </div>
@@ -252,7 +255,8 @@
   </main>
 
   <footer class="footer">
-    <span class="brand footer-brand"><img class="brand-logo" src="img/logo-mark.svg" alt="" width="46" height="46" /><span class="brand-name">UR-Notes</span></span>
+    <span class="brand footer-brand"><img class="brand-logo" src="img/logo-mark.svg" alt="" width="40" height="40" /><span class="brand-name">UR-Notes</span></span>
+    <nav class="foot-links" aria-label="Footer"><a href="#years">Years</a><a href="#doodles">Doodles</a><a href="#community">Community</a><a href="#credits">Credits</a></nav>
     <span>Unofficial student project for the SBSR department · Bioengineering</span>
   </footer>
 
@@ -260,23 +264,14 @@
   <div class="modal" id="ty-modal" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ty-title">
+      <span class="tape tape-c"></span>
       <button class="modal-x" data-close aria-label="Close">×</button>
-      <svg class="beaker" viewBox="0 0 140 160" aria-hidden="true">
-        <defs><clipPath id="bk"><path d="M30 20h80v112a14 14 0 0 1-14 14H44a14 14 0 0 1-14-14Z"/></clipPath></defs>
-        <g clip-path="url(#bk)">
-          <g class="beaker-wave"><path d="M-80 80q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0V170H-80Z" fill="url(#lq-green)"/></g>
-          <circle class="bub b1" cx="56" cy="140" r="5" fill="#fff"/><circle class="bub b2" cx="76" cy="140" r="4" fill="#fff"/><circle class="bub b3" cx="92" cy="140" r="6" fill="#fff"/>
-        </g>
-        <path d="M30 20h80v112a14 14 0 0 1-14 14H44a14 14 0 0 1-14-14Z" fill="none" stroke="#3b0d10" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M22 20h96" stroke="#3b0d10" stroke-width="4" stroke-linecap="round"/>
-        <path d="M110 50h-14M110 75h-10M110 100h-14" stroke="#3b0d10" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
-      <span class="pill pill-navy"><i class="pill-dot"></i>THIRD YEAR</span>
+      <img class="modal-art" src="img/beaker.svg" alt="" />
+      <span class="sticky-tag">third year</span>
       <h3 id="ty-title">Still brewing in the lab.</h3>
       <p>TY notes are being cultured right now. Check back soon, or ask for them in the WhatsApp group so we know what to add first.</p>
       <div class="brew"><span></span></div>
-      <button class="btn btn-navy" data-close>Got it</button>
+      <button class="btn btn-red" data-close>Got it</button>
     </div>
   </div>
 

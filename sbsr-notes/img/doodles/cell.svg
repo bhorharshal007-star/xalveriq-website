@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<path id="body" d="M100 28C135 26 170 52 172 96C174 140 146 172 100 172C58 174 28 146 28 100C27 56 60 30 100 28Z"/>
+<path id="nuc" d="M84 74C100 66 120 70 124 86C128 102 120 124 100 124C80 126 70 110 72 96C73 84 76 78 84 74Z"/>
+<path id="m1" d="M42 58C52 46 74 50 70 64C67 74 48 72 42 58Z"/>
+<path id="m2" d="M128 130C140 120 160 126 154 140C150 152 130 146 128 130Z"/>
+<path id="m3" d="M50 128C58 118 74 122 70 134C66 144 50 140 50 128Z"/>
+<path id="nl" d="M96 90C102 86 108 92 104 98C100 103 92 99 96 90Z"/>
+</defs>
+<use href="#body" transform="translate(3,2)" fill="#fff9c4"/>
+<use href="#nuc" transform="translate(3,2)" fill="#ffe066"/>
+<use href="#m1" transform="translate(2,2)" fill="#ff4d4d"/>
+<use href="#m2" transform="translate(2,2)" fill="#ff4d4d"/>
+<use href="#m3" transform="translate(2,2)" fill="#ff4d4d"/>
+<use href="#nl" transform="translate(2,2)" fill="#ff4d4d"/>
+<g fill="none" stroke="#2d2d2d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<use href="#body"/>
+<use href="#nuc"/>
+<use href="#m1"/>
+<use href="#m2"/>
+<use href="#m3"/>
+</g>
+<use href="#body" transform="translate(2,2)" fill="none" stroke="#2d2d2d" stroke-width="1.5" opacity=".45"/>
+<g fill="none" stroke="#2d5da1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M36 92q5-7 10 0t10 0t10 0"/>
+<path d="M120 52q5-7 10 0t10 0t10 0t10 0"/>
+<path d="M128 104q5-7 10 0t10 0t10 0"/>
+</g>
+<path d="M50 60q8-4 14 2M136 138q8-4 14 0" fill="none" stroke="#2d2d2d" stroke-width="2" stroke-linecap="round"/>
+<path d="M36 124l6-8M40 134l6-8M150 150l6-6M156 156l5-6" fill="none" stroke="#2d2d2d" stroke-width="2" stroke-linecap="round"/>
+</svg>

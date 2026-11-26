@@ -1,102 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <defs>
-    <radialGradient id="microscope-shadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#0C1B48" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="microscope-white" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#cfd8e0"/>
-      <stop offset="0.3" stop-color="#ffffff"/>
-      <stop offset="0.55" stop-color="#ffffff"/>
-      <stop offset="0.85" stop-color="#d9e2ea"/>
-      <stop offset="1" stop-color="#a9b6c2"/>
-    </linearGradient>
-    <linearGradient id="microscope-base" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.6" stop-color="#f1f5f9"/>
-      <stop offset="1" stop-color="#cfd8e0"/>
-    </linearGradient>
-    <linearGradient id="microscope-navy" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#1d2f6b"/>
-      <stop offset="0.5" stop-color="#0C1B48"/>
-      <stop offset="1" stop-color="#1d2f6b"/>
-    </linearGradient>
-    <linearGradient id="microscope-silver" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.35" stop-color="#cfd6dd"/>
-      <stop offset="0.75" stop-color="#8c96a0"/>
-      <stop offset="1" stop-color="#e6ebf0"/>
-    </linearGradient>
-    <radialGradient id="microscope-knob" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="#62A7EA"/>
-      <stop offset="0.4" stop-color="#1d2f6b"/>
-      <stop offset="1" stop-color="#0C1B48"/>
-    </radialGradient>
-    <radialGradient id="microscope-lemon" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.3" stop-color="#fbf6a8"/>
-      <stop offset="0.7" stop-color="#F3EA1E"/>
-      <stop offset="1" stop-color="#c9bf0e"/>
-    </radialGradient>
-  </defs>
-
-  <!-- soft contact shadow -->
-  <ellipse cx="200" cy="360" rx="150" ry="12" fill="url(#microscope-shadow)"/>
-
-  <!-- heavy base with navy foot -->
-  <rect x="90" y="318" width="220" height="34" rx="16" fill="url(#microscope-base)" stroke="#a9c4d4" stroke-width="1.2"/>
-  <rect x="98" y="346" width="204" height="10" rx="5" fill="#0C1B48"/>
-  <line x1="106" y1="323" x2="296" y2="323" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-
-  <!-- curved arm -->
-  <path d="M232,318 C280,300 300,240 292,176 C288,140 274,114 244,98 L222,106 C248,122 258,150 260,182 C262,228 252,270 220,292 Z" fill="url(#microscope-white)" stroke="#a9c4d4" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M268,190 C270,230 262,262 240,286" fill="none" stroke="#1d2f6b" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
-  <path d="M282,186 C280,150 268,124 250,108" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
-
-  <!-- coarse focus knob on the arm -->
-  <circle cx="286" cy="176" r="26" fill="url(#microscope-knob)" stroke="#0C1B48" stroke-width="1"/>
-  <circle cx="286" cy="176" r="26" fill="none" stroke="#a9d0f5" stroke-width="3" stroke-dasharray="3 4" opacity="0.6"/>
-  <ellipse cx="278" cy="166" rx="7" ry="3.5" fill="#ffffff" opacity="0.6"/>
-
-  <!-- fine focus knob, lemon accent -->
-  <circle cx="270" cy="226" r="13" fill="url(#microscope-lemon)" stroke="#c9bf0e" stroke-width="1"/>
-
-  <!-- head joint -->
-  <rect x="200" y="96" width="56" height="30" rx="10" fill="url(#microscope-navy)"/>
-  <line x1="208" y1="101" x2="248" y2="101" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
-
-  <!-- body tube -->
-  <rect x="176" y="48" width="46" height="130" rx="16" fill="url(#microscope-white)" stroke="#a9c4d4" stroke-width="1.2"/>
-  <line x1="186" y1="66" x2="186" y2="160" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
-
-  <!-- eyepiece -->
-  <ellipse cx="199" cy="18" rx="20" ry="6" fill="#1d2f6b"/>
-  <rect x="182" y="18" width="34" height="40" rx="8" fill="url(#microscope-navy)"/>
-  <line x1="190" y1="26" x2="190" y2="50" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
-
-  <!-- objective turret -->
-  <ellipse cx="196" cy="186" rx="46" ry="10" fill="url(#microscope-navy)" stroke="#0C1B48" stroke-width="1"/>
-  <line x1="162" y1="184" x2="230" y2="184" stroke="#ffffff" stroke-width="1.2" opacity="0.4"/>
-
-  <!-- three silver objective lenses -->
-  <rect x="154" y="192" width="16" height="36" rx="4" fill="url(#microscope-silver)" stroke="#8c96a0" stroke-width="1"/>
-  <rect x="189" y="192" width="16" height="44" rx="4" fill="url(#microscope-silver)" stroke="#8c96a0" stroke-width="1"/>
-  <rect x="224" y="192" width="14" height="26" rx="4" fill="url(#microscope-silver)" stroke="#8c96a0" stroke-width="1"/>
-  <ellipse cx="162" cy="228" rx="6" ry="2.5" fill="#1d2f6b"/>
-  <ellipse cx="197" cy="236" rx="7" ry="2.5" fill="#1d2f6b"/>
-  <ellipse cx="231" cy="218" rx="5.5" ry="2" fill="#1d2f6b"/>
-  <ellipse cx="160" cy="227" rx="2.5" ry="1" fill="#a9d0f5"/>
-  <ellipse cx="195" cy="235" rx="3" ry="1.2" fill="#a9d0f5"/>
-
-  <!-- stage with hole and clips -->
-  <rect x="118" y="240" width="150" height="14" rx="4" fill="url(#microscope-navy)" stroke="#0C1B48" stroke-width="1"/>
-  <line x1="124" y1="242" x2="262" y2="242" stroke="#ffffff" stroke-width="1.2" opacity="0.45"/>
-  <ellipse cx="193" cy="247" rx="12" ry="3.5" fill="#0C1B48"/>
-  <rect x="136" y="232" width="12" height="8" rx="2" fill="url(#microscope-silver)"/>
-  <rect x="222" y="232" width="12" height="8" rx="2" fill="url(#microscope-silver)"/>
-
-  <!-- stage bracket and condenser -->
-  <rect x="232" y="254" width="26" height="40" rx="5" fill="url(#microscope-navy)"/>
-  <rect x="172" y="262" width="34" height="52" rx="8" fill="url(#microscope-navy)"/>
-  <line x1="180" y1="270" x2="180" y2="304" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M94 334 Q200 322 302 334 Q308 348 294 352 Q200 358 102 352 Q88 348 94 334 Z" fill="#e5e0d8" transform="translate(4 4)"/>
+<path d="M94 334 Q200 322 302 334 Q308 348 294 352 Q200 358 102 352 Q88 348 94 334 Z" fill="none" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M226 190 Q282 220 276 280 Q270 318 232 326" fill="none" stroke="#2d2d2d" stroke-width="22"/>
+<path d="M226 190 Q282 220 276 280 Q270 318 232 326" fill="none" stroke="#ffe066" stroke-width="10"/>
+<path d="M206 78 Q224 70 250 66 Q270 66 272 80 Q254 150 232 186 Q220 196 206 186 Q198 150 206 78 Z" fill="#ff4d4d" transform="translate(4 4)"/>
+<path d="M206 78 Q224 70 250 66 Q270 66 272 80 Q254 150 232 186 Q220 196 206 186 Q198 150 206 78 Z" fill="none" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M212 62 Q236 54 262 58 Q268 64 262 70 Q236 72 214 74 Q206 70 212 62 Z" fill="#ffffff" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M208 186 Q206 214 210 240" fill="none" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M120 240 Q170 232 230 244 Q236 252 228 258 Q170 252 118 260 Q112 250 120 240 Z" fill="#ffffff" transform="translate(4 4)"/>
+<path d="M120 240 Q170 232 230 244 Q236 252 228 258 Q170 252 118 260 Q112 250 120 240 Z" fill="none" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M160 262 Q166 290 160 318 M180 262 Q186 290 180 318" fill="none" stroke="#2d2d2d" stroke-width="3"/>
+<circle cx="262" cy="172" r="0" fill="none"/>
+<path d="M262 160 Q274 162 276 174 Q272 186 262 184 Q254 176 262 160 Z" fill="#ffffff" stroke="#2d2d2d" stroke-width="4"/>
+<path d="M150 280 Q256 292 262 300 M140 300 L150 300" fill="none" stroke="#2d2d2d" stroke-width="2" opacity=".5"/>
+<path d="M240 300 Q246 290 252 282 M246 310 Q252 302 258 294 M252 320 Q258 312 264 304" fill="none" stroke="#2d2d2d" stroke-width="2"/>
+<path d="M60 150 Q70 142 80 148 M330 120 Q340 114 350 124 M330 340 Q342 344 352 334" fill="none" stroke="#2d2d2d" stroke-width="4"/>
+</g>
 </svg>

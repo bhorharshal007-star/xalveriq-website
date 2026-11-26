@@ -166,3 +166,44 @@
   setTimeout(() =>
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in")), 2500);
 })();
+
+// ---------- doodle slideshow ----------
+(function () {
+  "use strict";
+  const slider = document.getElementById("slider");
+  if (!slider) return;
+  const slides = [...slider.querySelectorAll(".slide")];
+  const dots = document.getElementById("slide-dots");
+  let i = 0, timer;
+
+  slides.forEach((_, k) => {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", `Slide ${k + 1}`);
+    d.addEventListener("click", () => { go(k); restart(); });
+    dots.appendChild(d);
+  });
+
+  function go(n) {
+    const next = (n + slides.length) % slides.length;
+    if (next === i && slides[i].classList.contains("is-on")) { paint(); return; }
+    slides[i].classList.remove("is-on");
+    slides[i].classList.add("is-off");
+    const prev = slides[i];
+    setTimeout(() => prev.classList.remove("is-off"), 500);
+    i = next;
+    slides[i].classList.add("is-on");
+    paint();
+  }
+  function paint() {
+    [...dots.children].forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+  }
+  function restart() { clearInterval(timer); timer = setInterval(() => go(i + 1), 4500); }
+
+  document.getElementById("slide-prev").addEventListener("click", () => { go(i - 1); restart(); });
+  document.getElementById("slide-next").addEventListener("click", () => { go(i + 1); restart(); });
+  slider.addEventListener("mouseenter", () => clearInterval(timer));
+  slider.addEventListener("mouseleave", restart);
+  paint();
+  restart();
+})();

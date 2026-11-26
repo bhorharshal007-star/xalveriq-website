@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<path id="heart" d="M100 170C60 140 28 116 30 84C32 56 62 44 84 52C92 55 98 62 100 70C104 60 116 48 138 46C162 46 174 68 170 92C166 122 136 146 100 170Z"/>
+</defs>
+<use href="#heart" transform="translate(3,2)" fill="#ff4d4d"/>
+<g fill="none" stroke="#2d2d2d" stroke-width="4.5" stroke-linejoin="round">
+<use href="#heart"/>
+</g>
+<use href="#heart" transform="translate(2,2)" fill="none" stroke="#2d2d2d" stroke-width="1.5" opacity=".45"/>
+<path d="M12 104L56 104L64 96L72 114L84 58L96 146L106 104L132 104L138 94L146 104L188 104" fill="none" stroke="#2d5da1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 130l-6 8M158 122l-6 8" fill="none" stroke="#2d2d2d" stroke-width="2" stroke-linecap="round"/>
+</svg>

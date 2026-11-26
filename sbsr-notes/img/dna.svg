@@ -1,100 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <defs>
-    <radialGradient id="dna-shadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#0C1B48" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="dna-ga-f" gradientUnits="userSpaceOnUse" x1="115" y1="0" x2="285" y2="0">
-      <stop offset="0" stop-color="#a9d0f5"/>
-      <stop offset="0.5" stop-color="#62A7EA"/>
-      <stop offset="1" stop-color="#2f6fb0"/>
-    </linearGradient>
-    <linearGradient id="dna-gb-f" gradientUnits="userSpaceOnUse" x1="115" y1="0" x2="285" y2="0">
-      <stop offset="0" stop-color="#1d2f6b"/>
-      <stop offset="0.5" stop-color="#0C1B48"/>
-      <stop offset="1" stop-color="#1d2f6b"/>
-    </linearGradient>
-    <linearGradient id="dna-rung" gradientUnits="userSpaceOnUse" x1="115" y1="0" x2="285" y2="0">
-      <stop offset="0" stop-color="#fbf6a8"/>
-      <stop offset="0.5" stop-color="#F3EA1E"/>
-      <stop offset="1" stop-color="#c9bf0e"/>
-    </linearGradient>
-    <radialGradient id="dna-sphere-a" cx="0.35" cy="0.3" r="0.75">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.22" stop-color="#a9d0f5"/>
-      <stop offset="0.55" stop-color="#62A7EA"/>
-      <stop offset="1" stop-color="#2f6fb0"/>
-    </radialGradient>
-    <radialGradient id="dna-sphere-b" cx="0.35" cy="0.3" r="0.75">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.18" stop-color="#62A7EA"/>
-      <stop offset="0.55" stop-color="#1d2f6b"/>
-      <stop offset="1" stop-color="#0C1B48"/>
-    </radialGradient>
-  </defs>
-
-  <!-- soft contact shadow -->
-  <ellipse cx="200" cy="376" rx="110" ry="11" fill="url(#dna-shadow)"/>
-
-  <!-- back segments: darker, recede behind the rungs -->
-  <g fill="none" stroke-width="14" stroke-linecap="round">
-    <path d="M115,120 C115,160 285,160 285,200" stroke="#2f6fb0"/>
-    <path d="M115,280 C115,320 285,320 285,360" stroke="#2f6fb0"/>
-    <path d="M115,40 C115,80 285,80 285,120" stroke="#0C1B48"/>
-    <path d="M115,200 C115,240 285,240 285,280" stroke="#0C1B48"/>
-  </g>
-
-  <!-- base-pair rungs, lemon -->
-  <g stroke="url(#dna-rung)" stroke-width="6" stroke-linecap="round">
-    <line x1="131" y1="56" x2="269" y2="56"/>
-    <line x1="226" y1="88" x2="174" y2="88"/>
-    <line x1="285" y1="120" x2="115" y2="120"/>
-    <line x1="226" y1="152" x2="174" y2="152"/>
-    <line x1="131" y1="184" x2="269" y2="184"/>
-    <line x1="131" y1="216" x2="269" y2="216"/>
-    <line x1="226" y1="248" x2="174" y2="248"/>
-    <line x1="285" y1="280" x2="115" y2="280"/>
-    <line x1="226" y1="312" x2="174" y2="312"/>
-    <line x1="131" y1="344" x2="269" y2="344"/>
-  </g>
-
-  <!-- front segments: brighter -->
-  <g fill="none" stroke-width="14" stroke-linecap="round">
-    <path d="M285,40 C285,80 115,80 115,120" stroke="url(#dna-ga-f)"/>
-    <path d="M285,200 C285,240 115,240 115,280" stroke="url(#dna-ga-f)"/>
-    <path d="M285,120 C285,160 115,160 115,200" stroke="url(#dna-gb-f)"/>
-    <path d="M285,280 C285,320 115,320 115,360" stroke="url(#dna-gb-f)"/>
-  </g>
-
-  <!-- specular highlights on the front ribbons -->
-  <g fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round" transform="translate(-3 0)">
-    <path d="M285,40 C285,80 115,80 115,120"/>
-    <path d="M285,200 C285,240 115,240 115,280"/>
-    <path d="M285,120 C285,160 115,160 115,200"/>
-    <path d="M285,280 C285,320 115,320 115,360"/>
-  </g>
-
-  <!-- glossy spheres at rung ends: glacier on strand A, navy on strand B -->
-  <g>
-    <circle cx="269" cy="56" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="174" cy="88" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="115" cy="120" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="174" cy="152" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="269" cy="184" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="269" cy="216" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="174" cy="248" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="115" cy="280" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="174" cy="312" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="269" cy="344" r="9" fill="url(#dna-sphere-a)"/>
-    <circle cx="131" cy="56" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="226" cy="88" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="285" cy="120" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="226" cy="152" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="131" cy="184" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="131" cy="216" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="226" cy="248" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="285" cy="280" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="226" cy="312" r="9" fill="url(#dna-sphere-b)"/>
-    <circle cx="131" cy="344" r="9" fill="url(#dna-sphere-b)"/>
-  </g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M160 88 Q200 84 240 88 M160 138 Q200 134 240 138 M152 188 Q200 184 248 188 M160 238 Q200 234 240 238 M160 288 Q200 284 240 288 M160 338 Q200 334 240 338" fill="none" stroke="#2d2d2d" stroke-width="5"/>
+<path d="M130 50 C230 75 270 100 270 125 C270 150 130 175 130 200 C130 225 270 250 270 275 C270 300 130 325 130 350" fill="none" stroke="#2d2d2d" stroke-width="22"/>
+<path d="M270 50 C170 75 130 100 130 125 C130 150 270 175 270 200 C270 225 130 250 130 275 C130 300 270 325 270 350" fill="none" stroke="#2d2d2d" stroke-width="22"/>
+<path d="M130 50 C230 75 270 100 270 125 C270 150 130 175 130 200 C130 225 270 250 270 275 C270 300 130 325 130 350" fill="none" stroke="#ff4d4d" stroke-width="12"/>
+<path d="M270 50 C170 75 130 100 130 125 C130 150 270 175 270 200 C270 225 130 250 130 275 C130 300 270 325 270 350" fill="none" stroke="#2d5da1" stroke-width="12"/>
+<path d="M140 62 C220 86 252 104 254 124" fill="none" stroke="#2d2d2d" stroke-width="2" opacity=".5"/>
+<path d="M176 108 Q178 112 182 108 M224 150 Q226 154 230 150 M200 300 Q202 304 206 300" fill="none" stroke="#2d2d2d" stroke-width="2"/>
+<path d="M70 120 Q80 112 90 118 M322 180 Q332 174 340 182 M60 300 Q72 296 80 304 M322 320 Q334 316 342 324" fill="none" stroke="#2d2d2d" stroke-width="4"/>
+</g>
 </svg>

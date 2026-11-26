@@ -1,85 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <defs>
-    <radialGradient id="testtubes-shadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#0C1B48" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#0C1B48" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="testtubes-glass" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
-      <stop offset="0.25" stop-color="#e6f1fc" stop-opacity="0.35"/>
-      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.25"/>
-      <stop offset="1" stop-color="#a9d0f5" stop-opacity="0.5"/>
-    </linearGradient>
-    <linearGradient id="testtubes-glacier" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a9d0f5"/>
-      <stop offset="0.5" stop-color="#62A7EA"/>
-      <stop offset="1" stop-color="#2f6fb0"/>
-    </linearGradient>
-    <linearGradient id="testtubes-navyliq" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#1d2f6b"/>
-      <stop offset="0.5" stop-color="#1d2f6b"/>
-      <stop offset="1" stop-color="#0C1B48"/>
-    </linearGradient>
-    <linearGradient id="testtubes-lemon" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fbf6a8"/>
-      <stop offset="0.5" stop-color="#F3EA1E"/>
-      <stop offset="1" stop-color="#c9bf0e"/>
-    </linearGradient>
-    <linearGradient id="testtubes-navy" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1d2f6b"/>
-      <stop offset="1" stop-color="#0C1B48"/>
-    </linearGradient>
-  </defs>
-
-  <!-- soft contact shadow -->
-  <ellipse cx="200" cy="350" rx="150" ry="12" fill="url(#testtubes-shadow)"/>
-
-  <!-- rack posts and base -->
-  <rect x="84" y="240" width="14" height="80" rx="5" fill="#0C1B48"/>
-  <rect x="302" y="240" width="14" height="80" rx="5" fill="#0C1B48"/>
-  <rect x="64" y="318" width="272" height="24" rx="10" fill="url(#testtubes-navy)"/>
-  <rect x="74" y="320" width="252" height="3" rx="1.5" fill="#ffffff" opacity="0.3"/>
-
-  <!-- tube 1: glacier liquid (x 135) -->
-  <path d="M115,50 V270 A20,20 0 0 0 155,270 V50 Z" fill="url(#testtubes-glass)"/>
-  <path d="M117,122 H153 V270 A18,18 0 0 1 117,270 Z" fill="url(#testtubes-glacier)"/>
-  <ellipse cx="135" cy="122" rx="18" ry="3.5" fill="#e6f1fc" stroke="#2f6fb0" stroke-opacity="0.5" stroke-width="1"/>
-
-  <!-- tube 2: navy liquid (x 200) -->
-  <path d="M180,50 V270 A20,20 0 0 0 220,270 V50 Z" fill="url(#testtubes-glass)"/>
-  <path d="M182,150 H218 V270 A18,18 0 0 1 182,270 Z" fill="url(#testtubes-navyliq)"/>
-  <ellipse cx="200" cy="150" rx="18" ry="3.5" fill="#62A7EA" fill-opacity="0.45" stroke="#1d2f6b" stroke-opacity="0.6" stroke-width="1"/>
-
-  <!-- tube 3: lemon liquid (x 265) -->
-  <path d="M245,50 V270 A20,20 0 0 0 285,270 V50 Z" fill="url(#testtubes-glass)"/>
-  <path d="M247,108 H283 V270 A18,18 0 0 1 247,270 Z" fill="url(#testtubes-lemon)"/>
-  <ellipse cx="265" cy="108" rx="18" ry="3.5" fill="#fbf6a8" stroke="#c9bf0e" stroke-opacity="0.6" stroke-width="1"/>
-
-  <!-- glass outlines -->
-  <g fill="none" stroke="#7ea6c0" stroke-width="2.2" stroke-linejoin="round">
-    <path d="M115,50 V270 A20,20 0 0 0 155,270 V50"/>
-    <path d="M180,50 V270 A20,20 0 0 0 220,270 V50"/>
-    <path d="M245,50 V270 A20,20 0 0 0 285,270 V50"/>
-  </g>
-
-  <!-- rims -->
-  <g fill="#ffffff" stroke="#7ea6c0" stroke-width="1.5">
-    <rect x="112" y="44" width="46" height="8" rx="3"/>
-    <rect x="177" y="44" width="46" height="8" rx="3"/>
-    <rect x="242" y="44" width="46" height="8" rx="3"/>
-  </g>
-
-  <!-- glossy highlights -->
-  <g fill="none" stroke="#ffffff" stroke-linecap="round">
-    <path d="M124,64 V214" stroke-opacity="0.85" stroke-width="4"/>
-    <path d="M189,64 V142" stroke-opacity="0.85" stroke-width="4"/>
-    <path d="M254,64 V100" stroke-opacity="0.85" stroke-width="4"/>
-    <path d="M141,70 V96" stroke-opacity="0.6" stroke-width="2"/>
-    <path d="M206,70 V96" stroke-opacity="0.6" stroke-width="2"/>
-    <path d="M271,70 V96" stroke-opacity="0.6" stroke-width="2"/>
-  </g>
-
-  <!-- front rack plate that the tubes pass through -->
-  <rect x="76" y="226" width="248" height="16" rx="6" fill="url(#testtubes-navy)"/>
-  <rect x="82" y="228" width="236" height="2.5" rx="1.25" fill="#ffffff" opacity="0.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M96 80 Q120 74 144 80 Q142 180 140 240 Q136 286 120 286 Q104 286 100 240 Q98 180 96 80 Z M176 80 Q200 74 224 80 Q222 180 220 240 Q216 286 200 286 Q184 286 180 240 Q178 180 176 80 Z M256 80 Q280 74 304 80 Q302 180 300 240 Q296 286 280 286 Q264 286 260 240 Q258 180 256 80 Z" fill="#ffffff" transform="translate(4 4)"/>
+<path d="M100 168 Q120 162 140 168 Q142 220 140 240 Q136 284 120 284 Q104 284 100 240 Q98 220 100 168 Z" fill="#ff4d4d" transform="translate(3 3)"/>
+<path d="M180 168 Q200 162 220 168 Q222 220 220 240 Q216 284 200 284 Q184 284 180 240 Q178 220 180 168 Z" fill="#2d5da1" transform="translate(3 3)"/>
+<path d="M260 168 Q280 162 300 168 Q302 220 300 240 Q296 284 280 284 Q264 284 260 240 Q258 220 260 168 Z" fill="#ffe066" transform="translate(3 3)"/>
+<path d="M96 80 Q98 180 100 240 Q104 286 120 286 Q136 286 140 240 Q142 180 144 80" fill="none" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M176 80 Q178 180 180 240 Q184 286 200 286 Q216 286 220 240 Q222 180 224 80" fill="none" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M256 80 Q258 180 260 240 Q264 286 280 286 Q296 286 300 240 Q302 180 304 80" fill="none" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M96 80 Q120 74 144 80 M176 80 Q200 74 224 80 M256 80 Q280 74 304 80" fill="none" stroke="#2d2d2d" stroke-width="5"/>
+<path d="M132 120 Q134 112 136 104 M212 120 Q214 112 216 104 M292 120 Q294 112 296 104" fill="none" stroke="#2d2d2d" stroke-width="2"/>
+<path d="M64 286 Q200 280 336 288 Q344 300 336 314 Q200 322 64 314 Q56 300 64 286 Z" fill="#e5e0d8" stroke="#2d2d2d" stroke-width="6"/>
+<path d="M90 300 Q120 298 150 302 M250 302 Q280 300 310 304" fill="none" stroke="#2d2d2d" stroke-width="2" opacity=".5"/>
+<path d="M60 120 Q70 112 80 118 M330 100 Q340 92 350 100 M340 200 Q352 196 358 206" fill="none" stroke="#2d2d2d" stroke-width="4"/>
+</g>
 </svg>
