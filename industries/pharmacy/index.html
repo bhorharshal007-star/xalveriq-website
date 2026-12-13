@@ -51,6 +51,27 @@
 .gal-th span{display:block;padding:5px 4px;font:500 10px var(--mono);color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pub{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .pub li{display:flex;gap:12px;align-items:center;padding:16px;border-radius:14px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.8);font-size:14.5px}
+/* Motion: feature tiles, gallery, publishing cards */
+.feat div{position:relative;overflow:hidden;cursor:default}
+.feat div::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+.feat.in div::after{animation:feat-sheen 1.1s calc(.35s + var(--i,0)*.06s) ease-out both}
+.feat .ic{transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .25s}
+.feat.in .ic{animation:feat-pop .6s calc(.2s + var(--i,0)*.06s) cubic-bezier(.3,1.6,.5,1) both}
+.feat div:hover,.pub li:hover{transform:translateY(-4px);background:rgba(255,255,255,.88);border-color:#fff;box-shadow:0 18px 34px -20px rgba(18,120,110,.55)}
+.feat div:hover::after{animation:feat-sheen .9s ease-out}
+.feat div:hover .ic{stroke:var(--teal);transform:scale(1.15) rotate(-6deg)}
+.pub li{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.gal-main{position:relative}
+.gal-main img.swap{animation:gal-in .55s cubic-bezier(.2,.8,.2,1)}
+.gal-th button{position:relative;transition:opacity .2s,border-color .2s,transform .25s,box-shadow .25s}
+.gal-th button:hover{transform:translateY(-3px);box-shadow:0 12px 22px -14px rgba(15,14,11,.45)}
+.gal-th button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--teal),#3aa0ff)}
+.gal-th.auto button[aria-pressed="true"]::after{animation:gal-prog 4.5s linear both}
+@keyframes feat-sheen{to{transform:translateX(110%)}}
+@keyframes feat-pop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@keyframes gal-in{from{opacity:.25;transform:scale(1.025)}to{opacity:1;transform:none}}
+@keyframes gal-prog{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.feat div::after{display:none}.feat.in .ic,.gal-main img.swap,.gal-th.auto button::after{animation:none}.feat div:hover,.pub li:hover,.gal-th button:hover{transform:none}}
 .pub b{display:block;font-family:var(--display);font-size:16px}
 .pub small{color:var(--muted);font-size:13px}
 .ph-price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -209,7 +230,15 @@ mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.hidden=tr
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal,.stagger,.head').forEach(el=>io.observe(el));
 const gi=document.getElementById('gal-img'),gc=document.getElementById('gal-cap'),gb=[...document.querySelectorAll('.gal-th button')];
-gb.forEach(b=>b.addEventListener('click',()=>{gi.src=b.dataset.src;gi.alt=b.dataset.cap;gc.textContent=b.dataset.cap+' · fictional demo store';gb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+document.querySelectorAll('.feat>div').forEach((d,i)=>d.style.setProperty('--i',i));
+const gt=document.querySelector('.gal-th'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=b=>{gi.src=b.dataset.src;gi.alt=b.dataset.cap;gc.textContent=b.dataset.cap+' · fictional demo store';gb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(!still){gi.classList.remove('swap');void gi.offsetWidth;gi.classList.add('swap')}};
+let gTimer=null,gSeen=false;
+const gStop=()=>{clearInterval(gTimer);gTimer=null;gt.classList.remove('auto')};
+let gPre=false;
+const gStart=()=>{if(!gPre){gPre=true;gb.forEach(b=>{const im=new Image();im.src=b.dataset.src})}if(still||gTimer)return;gt.classList.add('auto');gTimer=setInterval(()=>{const i=gb.findIndex(x=>x.getAttribute('aria-pressed')==='true');show(gb[(i+1)%gb.length])},4500)};
+gb.forEach(b=>b.addEventListener('click',()=>{gSeen=true;gStop();show(b)}));
+new IntersectionObserver(es=>es.forEach(e=>{if(gSeen)return;e.isIntersecting?gStart():gStop()}),{threshold:.4}).observe(document.querySelector('.gal-main'));
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 </body>
