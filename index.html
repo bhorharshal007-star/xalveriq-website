@@ -664,10 +664,10 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
       <div class="engine-card">
         <div class="engine-top">
           <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
-          <span style="margin-left:8px">xalveriq /</span><span class="demo-sw" role="tablist" aria-label="Product demo"><button type="button" role="tab" id="sw-lead" aria-selected="true" aria-controls="eng-lead">lead-engine</button><button type="button" role="tab" id="sw-ph" aria-selected="false" aria-controls="eng-ph" tabindex="-1">pharmacy-discovery</button></span>
+          <span style="margin-left:8px">xalveriq /</span><span class="demo-sw" role="tablist" aria-label="Product demo"><button type="button" role="tab" id="sw-ph" aria-selected="true" aria-controls="eng-ph">pharmacy-discovery</button><button type="button" role="tab" id="sw-lead" aria-selected="false" aria-controls="eng-lead" tabindex="-1">lead-engine</button></span>
           <span class="status"><span class="live-dot"></span>running</span>
         </div>
-        <div class="engine" id="eng-lead" role="tabpanel" aria-labelledby="sw-lead">
+        <div class="engine" id="eng-lead" role="tabpanel" aria-labelledby="sw-lead" hidden>
           <svg viewBox="0 0 560 440" role="img" aria-label="Animated diagram: leads from Meta ads, Google ads, Instagram, the website and missed calls flow into the Xalveriq engine, which sends WhatsApp replies, saves to Google Sheets, alerts the team by Gmail, books in Google Calendar and sends the owner a report.">
             <defs>
               <path id="i1" d="M150,48 C200,48 196,220 222,220"/>
@@ -719,7 +719,7 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
             <text x="280" y="322" class="hub-label">XALVERIQ ENGINE</text>
           </svg>
         </div>
-        <div class="engine" id="eng-ph" role="tabpanel" aria-labelledby="sw-ph" hidden>
+        <div class="engine" id="eng-ph" role="tabpanel" aria-labelledby="sw-ph">
           <svg viewBox="0 0 560 440" role="img" aria-label="Workflow illustration: a billing software export, Excel or CSV stock file is uploaded to Xalveriq Pharmacy Discovery, validated, approved by the owner and published to the pharmacy website, where customers search medicines and scan the QR poster.">
             <defs>
               <path id="pi1" d="M150,134 C196,134 196,220 222,220"/><path id="pi2" d="M150,220 L222,220"/><path id="pi3" d="M150,306 C196,306 196,220 222,220"/>
@@ -744,13 +744,13 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
         </div>
         <ul class="log" id="log" aria-label="Sample automation activity log"></ul>
       </div>
-      <div class="ph-phone" id="ph-phone" aria-hidden="true" hidden><img src="/assets/pharmacy-solutions/pharmacy-mobile.jpg" alt="" width="390" height="844" loading="lazy" decoding="async" /></div>
-      <div class="chat" aria-hidden="true">
+      <div class="ph-phone" id="ph-phone" aria-hidden="true"><img src="/assets/pharmacy-solutions/pharmacy-mobile.jpg" alt="" width="390" height="844" decoding="async" /></div>
+      <div class="chat" aria-hidden="true" hidden>
         <div class="chat-h"><svg class="lg"><use href="#waw"/></svg>Your Institute<small>online</small></div>
         <div class="chat-b" id="chat"></div>
       </div>
-      <div class="chip-float" id="chip-lead"><svg class="lg"><use href="#gcal"/></svg><div>Demo class booked<small>Sat, 10:00 am · reminder set</small></div></div>
-      <div class="chip-float" id="chip-ph" hidden><svg class="lg"><use href="#xlsx"/></svg><div>Stock list published<small>Fictional demo store · sample data</small></div></div>
+      <div class="chip-float" id="chip-lead" hidden><svg class="lg"><use href="#gcal"/></svg><div>Demo class booked<small>Sat, 10:00 am · reminder set</small></div></div>
+      <div class="chip-float" id="chip-ph"><svg class="lg"><use href="#xlsx"/></svg><div>Stock list published<small>Fictional demo store · sample data</small></div></div>
     </div>
   </div>
 </section>
@@ -793,6 +793,18 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
       <p>Fixed scope, fixed price, done for you. We set it up, train your team and hand over every account.</p>
     </div>
     <div class="svc-grid stagger">
+      <article class="svc svc-wide" style="--c:#12b3a4" id="pharmacy-discovery">
+        <div>
+          <div class="svc-ico"><svg viewBox="0 0 26 26" fill="none"><path d="M10 3h6v7h7v6h-7v7h-6v-7H3v-6h7z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+          <span class="for">Independent pharmacies and medical stores</span>
+          <h3>Pharmacy Discovery<span class="new">New</span></h3>
+          <p>Pharmacy websites, medicine availability and digital inventory management.</p>
+          <div class="chips"><span>Medicine search</span><span>Owner dashboard</span><span>Excel / CSV upload</span><span>Licence &amp; pharmacist</span><span>QR poster</span><span>हिंदी / English</span></div>
+          <div class="svc-foot"><span class="tools"><svg class="lg"><use href="#xlsx"/></svg></span><b>from ₹1,999/year</b></div>
+          <div class="acts"><a class="btn btn-ink btn-sm" href="/industries/pharmacy/">Explore Pharmacy Discovery <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-sm" href="https://xalveriq-pharmacy-demo.vercel.app/" target="_blank" rel="noopener">View Pharmacy Demo <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-sm" href="?industry=pharmacy&amp;need=demo#contact">Request Free Demo</a><a class="btn btn-sm" href="?industry=pharmacy&amp;need=quote#contact">Request Quotation</a></div>
+        </div>
+        <a class="shot" href="/industries/pharmacy/" aria-label="Pharmacy Discovery: fictional demo store homepage"><img src="/assets/pharmacy-solutions/pharmacy-home.jpg" alt="Fictional demo pharmacy website made with Pharmacy Discovery" width="1280" height="800" loading="lazy" decoding="async" /></a>
+      </article>
       <article class="svc" style="--c:#ffc531">
         <div class="svc-ico"><svg viewBox="0 0 26 26" fill="none"><path d="M3 10l10-5 10 5-10 5z" stroke="#17140d" stroke-width="2" stroke-linejoin="round"/><path d="M7 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" stroke="#17140d" stroke-width="2"/></svg></div>
         <span class="for">Coaching centres and training</span>
@@ -841,18 +853,6 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
         <ul><li>Services, reviews, maps and WhatsApp button</li><li>Online booking and enquiry forms</li><li>Local SEO, your domain, your code</li></ul>
         <div class="svc-foot"><span class="tools"><svg class="lg"><use href="#google"/></svg><svg class="lg"><use href="#wa"/></svg><svg class="lg"><use href="#cal"/></svg></span><b>from ₹7,000</b></div>
       </article>
-      <article class="svc svc-wide" style="--c:#12b3a4" id="pharmacy-discovery">
-        <div>
-          <div class="svc-ico"><svg viewBox="0 0 26 26" fill="none"><path d="M10 3h6v7h7v6h-7v7h-6v-7H3v-6h7z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
-          <span class="for">Independent pharmacies and medical stores</span>
-          <h3>Pharmacy Discovery<span class="new">New</span></h3>
-          <p>Pharmacy websites, medicine availability and digital inventory management.</p>
-          <div class="chips"><span>Medicine search</span><span>Owner dashboard</span><span>Excel / CSV upload</span><span>Licence &amp; pharmacist</span><span>QR poster</span><span>हिंदी / English</span></div>
-          <div class="svc-foot"><span class="tools"><svg class="lg"><use href="#xlsx"/></svg></span><b>from ₹1,999/year</b></div>
-          <div class="acts"><a class="btn btn-ink btn-sm" href="/industries/pharmacy/">Explore Pharmacy Discovery <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-sm" href="https://xalveriq-pharmacy-demo.vercel.app/" target="_blank" rel="noopener">View Pharmacy Demo <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-sm" href="?industry=pharmacy&amp;need=demo#contact">Request Free Demo</a><a class="btn btn-sm" href="?industry=pharmacy&amp;need=quote#contact">Request Quotation</a></div>
-        </div>
-        <a class="shot" href="/industries/pharmacy/" aria-label="Pharmacy Discovery: fictional demo store homepage"><img src="/assets/pharmacy-solutions/pharmacy-home.jpg" alt="Fictional demo pharmacy website made with Pharmacy Discovery" width="1280" height="800" loading="lazy" decoding="async" /></a>
-      </article>
     </div>
     <div class="channels reveal">
       <h4>One system for every lead source<small>Everything lands in one place, with one owner and one next step.</small></h4>
@@ -894,29 +894,16 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
     </div>
     <article class="work reveal">
       <div class="work-text">
-        <span class="tag">Coaching institute · Automation</span>
-        <h3>Admission enquiry automation</h3>
-        <p>Most institutes answer ad enquiries by hand, often hours later, after the parent has already messaged three other institutes. For a coaching institute, we built a system that answers every enquiry instantly, routes it to a counsellor and keeps following up until the student books a demo class.</p>
-        <ul class="ticks"><li>Meta lead forms, website and click-to-WhatsApp captured in one place</li><li>Round-robin counsellor assignment with alerts if nobody calls</li><li>Follow-ups over 10 days, demo reminders and an 8 pm owner report</li></ul>
-        <div class="stack"><span><svg class="lg"><use href="#n8n"/></svg>n8n</span><span><svg class="lg"><use href="#wa"/></svg>WhatsApp API</span><span><svg class="lg"><use href="#sheets"/></svg>Google Sheets</span><span><svg class="lg"><use href="#cal"/></svg>Cal.com</span></div>
+        <span class="tag">Pharmacies · Pharmacy Discovery</span>
+        <h3>Medicine availability website</h3>
+        <p>A branded pharmacy website with a searchable stock list, updated from an Excel or CSV export.</p>
+        <ul class="thumbs"><li><img src="/assets/pharmacy-solutions/pharmacy-mobile.jpg" alt="Mobile screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Mobile</small></li><li><img src="/assets/pharmacy-solutions/pharmacy-directory.jpg" alt="Medicine directory screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Medicine directory</small></li><li><img src="/assets/pharmacy-solutions/dashboard-overview.jpg" alt="Owner dashboard screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Owner dashboard</small></li><li><img src="/assets/pharmacy-solutions/dashboard-import-preview.jpg" alt="Excel upload screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Excel upload</small></li><li><img src="/assets/pharmacy-solutions/dashboard-history.jpg" alt="Publish history screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Publish history</small></li><li><img src="/assets/pharmacy-solutions/qr-poster.jpg" alt="QR poster screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>QR poster</small></li></ul>
+        <div class="stack"><span><svg class="lg"><use href="#xlsx"/></svg>Excel / CSV</span><span><svg class="lg gen" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h2v2h-2zM16 16h2v2h-2z"/></svg>QR</span><span>हिंदी / EN</span></div>
       </div>
-      <div class="board">
-        <div class="board-head"><svg class="lg"><use href="#sheets"/></svg><h4>Lead pipeline</h4><span>sample data</span></div>
-        <div class="cols">
-          <div class="col"><h6>New <span>4</span></h6>
-            <div class="lead-card moving"><b>Aarav S.</b>NEET Foundation<br><i><svg class="lg"><use href="#meta"/></svg>meta ads</i></div>
-            <div class="lead-card"><b>Meera K.</b>JEE Main 2027<br><i><svg class="lg"><use href="#google"/></svg>website</i></div>
-            <div class="lead-card"><b>Kabir P.</b>Class 10 batch<br><i><svg class="lg"><use href="#ig"/></svg>instagram</i></div>
-          </div>
-          <div class="col"><h6>Contacted <span>6</span></h6>
-            <div class="lead-card"><b>Ishita R.</b>NEET repeaters<br><i><svg class="lg"><use href="#wa"/></svg>counsellor 2</i></div>
-            <div class="lead-card"><b>Rohan M.</b>JEE Advanced<br><i><svg class="lg"><use href="#wa"/></svg>counsellor 1</i></div>
-          </div>
-          <div class="col"><h6>Demo booked <span>3</span></h6>
-            <div class="lead-card"><b>Ananya T.</b>Foundation 9th<br><i><svg class="lg"><use href="#gcal"/></svg>sat 10:00</i></div>
-          </div>
-        </div>
-        <p class="board-foot">Cards move automatically as leads progress</p>
+      <div class="browser">
+        <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>fictional demo store</span></div>
+        <img src="/assets/pharmacy-solutions/pharmacy-directory.jpg" alt="Medicine directory of the fictional demo store" width="1280" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" />
+        <p class="note">Real application · fictional store and sample data · <a href="https://xalveriq-pharmacy-demo.vercel.app/" target="_blank" rel="noopener">open live demo</a></p>
       </div>
     </article>
     <article class="work rev reveal">
@@ -946,16 +933,29 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
     </article>
     <article class="work reveal">
       <div class="work-text">
-        <span class="tag">Pharmacies · Pharmacy Discovery</span>
-        <h3>Medicine availability website</h3>
-        <p>A branded pharmacy website with a searchable stock list, updated from an Excel or CSV export.</p>
-        <ul class="thumbs"><li><img src="/assets/pharmacy-solutions/pharmacy-mobile.jpg" alt="Mobile screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Mobile</small></li><li><img src="/assets/pharmacy-solutions/pharmacy-directory.jpg" alt="Medicine directory screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Medicine directory</small></li><li><img src="/assets/pharmacy-solutions/dashboard-overview.jpg" alt="Owner dashboard screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Owner dashboard</small></li><li><img src="/assets/pharmacy-solutions/dashboard-import-preview.jpg" alt="Excel upload screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Excel upload</small></li><li><img src="/assets/pharmacy-solutions/dashboard-history.jpg" alt="Publish history screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>Publish history</small></li><li><img src="/assets/pharmacy-solutions/qr-poster.jpg" alt="QR poster screenshot, fictional demo store" loading="lazy" decoding="async" width="320" height="200" /><small>QR poster</small></li></ul>
-        <div class="stack"><span><svg class="lg"><use href="#xlsx"/></svg>Excel / CSV</span><span><svg class="lg gen" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h2v2h-2zM16 16h2v2h-2z"/></svg>QR</span><span>हिंदी / EN</span></div>
+        <span class="tag">Coaching institute · Automation</span>
+        <h3>Admission enquiry automation</h3>
+        <p>Most institutes answer ad enquiries by hand, often hours later, after the parent has already messaged three other institutes. For a coaching institute, we built a system that answers every enquiry instantly, routes it to a counsellor and keeps following up until the student books a demo class.</p>
+        <ul class="ticks"><li>Meta lead forms, website and click-to-WhatsApp captured in one place</li><li>Round-robin counsellor assignment with alerts if nobody calls</li><li>Follow-ups over 10 days, demo reminders and an 8 pm owner report</li></ul>
+        <div class="stack"><span><svg class="lg"><use href="#n8n"/></svg>n8n</span><span><svg class="lg"><use href="#wa"/></svg>WhatsApp API</span><span><svg class="lg"><use href="#sheets"/></svg>Google Sheets</span><span><svg class="lg"><use href="#cal"/></svg>Cal.com</span></div>
       </div>
-      <div class="browser">
-        <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>fictional demo store</span></div>
-        <img src="/assets/pharmacy-solutions/pharmacy-directory.jpg" alt="Medicine directory of the fictional demo store" width="1280" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" />
-        <p class="note">Real application · fictional store and sample data · <a href="https://xalveriq-pharmacy-demo.vercel.app/" target="_blank" rel="noopener">open live demo</a></p>
+      <div class="board">
+        <div class="board-head"><svg class="lg"><use href="#sheets"/></svg><h4>Lead pipeline</h4><span>sample data</span></div>
+        <div class="cols">
+          <div class="col"><h6>New <span>4</span></h6>
+            <div class="lead-card moving"><b>Aarav S.</b>NEET Foundation<br><i><svg class="lg"><use href="#meta"/></svg>meta ads</i></div>
+            <div class="lead-card"><b>Meera K.</b>JEE Main 2027<br><i><svg class="lg"><use href="#google"/></svg>website</i></div>
+            <div class="lead-card"><b>Kabir P.</b>Class 10 batch<br><i><svg class="lg"><use href="#ig"/></svg>instagram</i></div>
+          </div>
+          <div class="col"><h6>Contacted <span>6</span></h6>
+            <div class="lead-card"><b>Ishita R.</b>NEET repeaters<br><i><svg class="lg"><use href="#wa"/></svg>counsellor 2</i></div>
+            <div class="lead-card"><b>Rohan M.</b>JEE Advanced<br><i><svg class="lg"><use href="#wa"/></svg>counsellor 1</i></div>
+          </div>
+          <div class="col"><h6>Demo booked <span>3</span></h6>
+            <div class="lead-card"><b>Ananya T.</b>Foundation 9th<br><i><svg class="lg"><use href="#gcal"/></svg>sat 10:00</i></div>
+          </div>
+        </div>
+        <p class="board-foot">Cards move automatically as leads progress</p>
       </div>
     </article>
   </div>
@@ -1186,7 +1186,7 @@ const phEvents=[
   ['qr.poster','format=A4 printed'],
   ['reminder.scheduled','next_stock_update=7d'],
 ];
-let product='lead';
+let product='ph';
 let li=0;
 const ts=()=>new Date().toTimeString().slice(0,8);
 const addLog=()=>{const list=product==="ph"?phEvents:events;const [ev,meta]=list[li%list.length];li++;const el=document.createElement('li');el.innerHTML=`<span>${ts()}</span> <span class="ev">${ev.padEnd(19,' ').replace(/ /g,'&nbsp;')}</span>${meta}`;logEl.appendChild(el);while(logEl.children.length>6)logEl.firstElementChild.remove()};
