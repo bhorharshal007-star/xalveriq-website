@@ -66,3 +66,13 @@ test('pharmacy page: prices and honest claims', () => {
   assert.ok(!/guarantee|government approved|govt approved|100% compliant|unlimited/i.test(page + home));
   assert.ok(/fictional/i.test(page));
 });
+
+test('View Pharmacy Demo links point to the public demo and open in a new tab', () => {
+  const demo = 'https://xalveriq-pharmacy-demo.vercel.app/';
+  for (const [f, s] of [['index.html', home], ['industries/pharmacy/index.html', page]]) {
+    const links = [...s.matchAll(new RegExp(`<a [^>]*href="${demo.replace(/[.\/]/g, '\\$&')}"[^>]*>`, 'g'))].map((m) => m[0]);
+    assert.ok(links.length >= 2, `${f}: demo links`);
+    for (const l of links) assert.ok(l.includes('target="_blank"') && l.includes('rel="noopener"'), l);
+  }
+  assert.ok(home.includes('View Pharmacy Demo') && page.includes('View Pharmacy Demo'));
+});
