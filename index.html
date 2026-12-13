@@ -584,7 +584,35 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
 .thumbs small{display:block;margin-top:5px;font:500 10.5px var(--mono);color:var(--faint);letter-spacing:.04em}
 .price-free.ph{margin-top:12px;border-style:solid}
 .price-free .two{display:flex;gap:8px;flex-wrap:wrap}
-@media (max-width:920px){.svc-wide{grid-template-columns:1fr;gap:24px}.ph-phone{right:6px;width:140px}}
+/* Hero demo: tidy activity log, publish toast and phone */
+.log{height:auto;display:grid;gap:3px;padding:10px 12px 12px;line-height:1.5}
+.log li{display:grid;grid-template-columns:62px 148px minmax(0,1fr);align-items:center;column-gap:10px;padding:5px 10px;border-radius:9px;white-space:nowrap;animation:logDrop .5s cubic-bezier(.2,.8,.2,1) both;transition:opacity .4s}
+.log li>span{overflow:hidden;text-overflow:ellipsis}
+.log li .t{color:var(--faint);font-size:11px}
+.log li .ev{display:flex;align-items:center;gap:7px}
+.log li .ev::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line2);flex-shrink:0}
+.log li:first-child{background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.9),0 8px 18px -12px rgba(15,14,11,.35)}
+.log li:first-child .ev::before{background:var(--teal);box-shadow:0 0 0 3px rgba(18,179,164,.18)}
+.log li:nth-child(2){opacity:.8}.log li:nth-child(3){opacity:.55}.log li:nth-child(4){opacity:.32}
+@keyframes logDrop{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+.engine-card.is-ph .log{padding-right:94px}
+.demo-sw button{white-space:nowrap}
+@media (max-width:1180px){.engine-top>span:not(.demo-sw):not(.status){display:none}}
+@media (min-width:921px) and (max-width:1180px){.ph-phone{display:none}.engine-card.is-ph .log{padding-right:12px}}
+#chip-ph{top:74px;bottom:auto;left:-30px;background:rgba(255,255,255,.97);border-color:rgba(18,179,164,.35);padding:11px 16px 11px 12px;animation:bob 6.5s ease-in-out infinite;box-shadow:0 18px 36px -18px rgba(18,120,110,.55)}
+#chip-ph .lg{width:30px;height:30px}
+#chip-ph .tick{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 0 3px #fff}
+#chip-ph.pop{animation:chipPop .6s cubic-bezier(.3,1.5,.5,1),bob 6.5s .6s ease-in-out infinite}
+#chip-ph.pop .tick{animation:tickPing .9s ease-out}
+@keyframes chipPop{0%{transform:scale(.9);opacity:.4}100%{transform:none;opacity:1}}
+@keyframes tickPing{0%{box-shadow:0 0 0 3px #fff,0 0 0 3px rgba(18,179,164,.6)}100%{box-shadow:0 0 0 3px #fff,0 0 0 16px rgba(18,179,164,0)}}
+.chip-float:not(#chip-ph){background:rgba(255,255,255,.97)}
+.engine-card:not(.is-ph) .log{padding-bottom:46px}
+@media (min-width:601px){.engine-card:not(.is-ph) .log{padding-right:240px}.engine-card:not(.is-ph) .log li{grid-template-columns:62px minmax(0,1fr)}.engine-card:not(.is-ph) .log li .m{display:none}.hero .chat{bottom:-34px;right:-30px}}
+.ph-phone{right:-24px;bottom:-30px;width:112px;border-width:4px;border-radius:20px;box-shadow:0 26px 50px -22px rgba(15,14,11,.55)}
+.ph-phone img{height:176px}
+@media (max-width:920px){.svc-wide{grid-template-columns:1fr;gap:24px}.ph-phone{right:6px}#chip-ph{left:10px}}
+@media (max-width:600px){.engine-card.is-ph .log{padding-right:12px}.log li{grid-template-columns:56px 1fr;row-gap:0}.log li .m{grid-column:2}#chip-ph{display:none}.engine-top>i{display:none}}
 @media (max-width:600px){.ph-phone{display:none}.svc-wide .acts .btn{width:100%}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -661,7 +689,7 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
     </div>
 
     <div class="reveal" style="position:relative">
-      <div class="engine-card">
+      <div class="engine-card is-ph">
         <div class="engine-top">
           <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
           <span style="margin-left:8px">xalveriq /</span><span class="demo-sw" role="tablist" aria-label="Product demo"><button type="button" role="tab" id="sw-ph" aria-selected="true" aria-controls="eng-ph">pharmacy-discovery</button><button type="button" role="tab" id="sw-lead" aria-selected="false" aria-controls="eng-lead" tabindex="-1">lead-engine</button></span>
@@ -750,7 +778,7 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
         <div class="chat-b" id="chat"></div>
       </div>
       <div class="chip-float" id="chip-lead" hidden><svg class="lg"><use href="#gcal"/></svg><div>Demo class booked<small>Sat, 10:00 am · reminder set</small></div></div>
-      <div class="chip-float" id="chip-ph"><svg class="lg"><use href="#xlsx"/></svg><div>Stock list published<small>Fictional demo store · sample data</small></div></div>
+      <div class="chip-float" id="chip-ph"><span class="tick" aria-hidden="true">✓</span><svg class="lg"><use href="#xlsx"/></svg><div>Stock list published<small>Fictional demo store · sample data</small></div></div>
     </div>
   </div>
 </section>
@@ -1189,8 +1217,9 @@ const phEvents=[
 let product='ph';
 let li=0;
 const ts=()=>new Date().toTimeString().slice(0,8);
-const addLog=()=>{const list=product==="ph"?phEvents:events;const [ev,meta]=list[li%list.length];li++;const el=document.createElement('li');el.innerHTML=`<span>${ts()}</span> <span class="ev">${ev.padEnd(19,' ').replace(/ /g,'&nbsp;')}</span>${meta}`;logEl.appendChild(el);while(logEl.children.length>6)logEl.firstElementChild.remove()};
-for(let i=0;i<5;i++)addLog();setInterval(()=>{if(heroVisible&&!document.hidden)addLog()},1700);
+const chipPh=document.getElementById('chip-ph');
+const addLog=()=>{const list=product==="ph"?phEvents:events;const [ev,meta]=list[li%list.length];li++;const el=document.createElement('li');el.innerHTML=`<span class="t">${ts()}</span><span class="ev">${ev}</span><span class="m">${meta}</span>`;logEl.prepend(el);while(logEl.children.length>4)logEl.lastElementChild.remove();if(ev==='inventory.published'&&!chipPh.hidden){chipPh.classList.remove('pop');void chipPh.offsetWidth;chipPh.classList.add('pop')}};
+for(let i=0;i<4;i++)addLog();setInterval(()=>{if(heroVisible&&!document.hidden)addLog()},1700);
 
 /* product switch: Admission Engine / Pharmacy Discovery */
 {const sw=[document.getElementById('sw-lead'),document.getElementById('sw-ph')];
@@ -1198,8 +1227,8 @@ for(let i=0;i<5;i++)addLog();setInterval(()=>{if(heroVisible&&!document.hidden)a
  const ph=['eng-ph','chip-ph','ph-phone'].map(i=>document.getElementById(i));
  const pick=(p,focus)=>{product=p;const isPh=p==='ph';
    sw.forEach((b,i)=>{const on=(i===1)===isPh;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
-   lead.forEach(e=>e.hidden=isPh);ph.forEach(e=>e.hidden=!isPh);
-   logEl.innerHTML='';li=0;for(let i=0;i<5;i++)addLog()};
+   lead.forEach(e=>e.hidden=isPh);ph.forEach(e=>e.hidden=!isPh);document.querySelector('.engine-card').classList.toggle('is-ph',isPh);
+   logEl.innerHTML='';li=0;for(let i=0;i<4;i++)addLog()};
  sw.forEach((b,i)=>{b.addEventListener('click',()=>pick(i?'ph':'lead'));
    b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(i?'lead':'ph',true)}})});}
 
