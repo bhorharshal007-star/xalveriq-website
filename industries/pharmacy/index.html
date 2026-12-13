@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pharmacy websites for medical stores · Xalveriq Pharmacy Solutions</title>
+<meta name="description" content="Xalveriq Pharmacy Solutions: professional websites for independent pharmacies and medical stores, with a searchable medicine availability list, licence and pharmacist details, and a simple stock dashboard. Hindi and English." />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 132 112'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='-5' y='33' width='130' height='34' rx='17' transform='rotate(38 60 50)'/%3E%3Crect x='-5' y='33' width='130' height='34' rx='17' transform='rotate(-38 60 50)'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect x='-5' y='33' width='130' height='34' rx='17' transform='rotate(38 60 50)' fill='none' stroke='%2317140d' stroke-width='10'/%3E%3Crect x='-5' y='33' width='130' height='34' rx='17' transform='rotate(-38 60 50)' fill='none' stroke='%2317140d' stroke-width='10'/%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='60' height='50' fill='%2312b3a4'/%3E%3Crect x='60' width='60' height='50' fill='%23ffc531'/%3E%3Crect x='60' y='50' width='60' height='50' fill='%23ff5b57'/%3E%3Crect y='50' width='60' height='50' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/pharmacy-solutions/xalveriq-shared.css" />
+<style>
+/* page-only additions; all type, colour and component styles come from xalveriq-shared.css */
+.ph-hero{padding:150px 0 70px}
+.ph-hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:800;margin:18px 0 18px;max-width:16ch}
+.ph-hero .lead{font-size:19px;color:var(--muted);max-width:640px}
+.ph-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.ph-note{margin-top:18px;font-size:14px;color:var(--faint)}
+.ph-three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ph-three .pc h3{min-height:0}
+.ph-feat{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ph-feat .pc ul,.ph-price .pc ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;font-size:15px;color:var(--text)}
+.ph-feat .pc li,.ph-price .pc li{display:flex;gap:10px;align-items:flex-start}
+.ph-feat .pc li svg,.ph-price .pc li svg{width:18px;height:18px;flex-shrink:0;margin-top:3px;color:var(--teal)}
+.ph-tag{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-left:6px}
+.ph-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ph-shots figure{margin:0;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.8);border-radius:var(--r);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 22px 44px -24px rgba(15,14,11,.3)}
+.ph-shots img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.ph-shots figcaption{padding:12px 16px 14px;font-size:14px;color:var(--muted)}
+.ph-shots-note{margin-top:16px;font-size:14px;color:var(--muted)}
+.ph-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.ph-steps li{counter-increment:s}
+.ph-steps li::before{content:"0" counter(s);display:block;font:500 12px var(--mono);letter-spacing:.12em;color:var(--faint);margin-bottom:10px}
+.ph-steps h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.ph-steps p{font-size:14.5px;color:var(--muted)}
+.ph-price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ph-price .pc ul{margin-top:14px;font-size:14.5px}
+.ph-price .terms{margin-top:14px;font-size:13.5px;color:var(--muted)}
+.ph-small{margin-top:18px;font-size:14px;color:var(--muted);max-width:860px}
+.ph-limits{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ph-limits .pc p{font-size:15px}
+@media (max-width:1100px){.ph-three,.ph-shots,.ph-price{grid-template-columns:repeat(2,1fr)}.ph-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:920px){.ph-hero{padding:120px 0 50px}}
+@media (max-width:600px){.ph-three,.ph-feat,.ph-shots,.ph-price,.ph-steps,.ph-limits{grid-template-columns:1fr}.ph-cta .btn{width:100%}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFD600"/><stop offset=".5" stop-color="#FF0069"/><stop offset="1" stop-color="#7638FA"/></linearGradient><clipPath id="xclip"><rect x="-5" y="33" width="130" height="34" rx="17" transform="rotate(38 60 50)"/><rect x="-5" y="33" width="130" height="34" rx="17" transform="rotate(-38 60 50)"/></clipPath><g id="xlogo"><rect x="-5" y="33" width="130" height="34" rx="17" transform="rotate(38 60 50)" fill="none" stroke="#17140d" stroke-width="10"/><rect x="-5" y="33" width="130" height="34" rx="17" transform="rotate(-38 60 50)" fill="none" stroke="#17140d" stroke-width="10"/><g clip-path="url(#xclip)"><rect width="60" height="50" fill="#12b3a4"/><rect x="60" width="60" height="50" fill="#ffc531"/><rect x="60" y="50" width="60" height="50" fill="#ff5b57"/><rect y="50" width="60" height="50" fill="#fff"/></g><path d="M28 80 C42 80,44 52,60 50 S80 22,92 20" fill="none" stroke="#17140d" stroke-width="4"/><circle cx="28" cy="80" r="7" fill="#fff" stroke="#17140d" stroke-width="4"/><circle cx="60" cy="50" r="7" fill="#fff" stroke="#17140d" stroke-width="4"/><circle cx="92" cy="20" r="7" fill="#fff" stroke="#17140d" stroke-width="4"/></g></defs><symbol id="waw" viewBox="0 0 24 24"><title>WhatsApp</title><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="wa" viewBox="0 0 24 24"><title>WhatsApp</title><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="ig" viewBox="0 0 24 24"><title>Instagram</title><path fill="url(#igGrad)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="meta" viewBox="0 0 24 24"><title>Meta</title><path fill="#0467DF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></symbol><symbol id="gads" viewBox="0 0 24 24"><title>Google Ads</title><path fill="#4285F4" d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"/></symbol><symbol id="google" viewBox="0 0 24 24"><title>Google</title><path fill="#4285F4" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol><symbol id="sheets" viewBox="0 0 24 24"><title>Google Sheets</title><path fill="#34A853" d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></symbol><symbol id="gcal" viewBox="0 0 24 24"><title>Google Calendar</title><path fill="#4285F4" d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></symbol><symbol id="gmail" viewBox="0 0 24 24"><title>Gmail</title><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="n8n" viewBox="0 0 24 24"><title>n8n</title><path fill="#EA4B71" d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></symbol><symbol id="cal" viewBox="0 0 24 24"><title>Cal.com</title><path fill="#292929" d="M2.408 14.488C1.035 14.488 0 13.4 0 12.058c0-1.346.982-2.443 2.408-2.443.758 0 1.282.233 1.691.765l-.66.55a1.343 1.343 0 0 0-1.03-.442c-.93 0-1.44.711-1.44 1.57 0 .86.559 1.557 1.44 1.557.413 0 .765-.147 1.043-.443l.651.573c-.391.51-.929.743-1.695.743zM6.948 10.913h.89v3.49h-.89v-.51c-.185.362-.493.604-1.083.604-.943 0-1.695-.82-1.695-1.826 0-1.007.752-1.825 1.695-1.825.585 0 .898.241 1.083.604zm.026 1.758c0-.546-.374-.998-.964-.998-.568 0-.938.457-.938.998 0 .528.37.998.938.998.586 0 .964-.456.964-.998zM8.467 9.503h.89v4.895h-.89zM9.752 13.937a.53.53 0 0 1 .542-.528c.313 0 .533.242.533.528a.527.527 0 0 1-.533.537.534.534 0 0 1-.542-.537zM14.23 13.839c-.33.403-.832.658-1.426.658a1.806 1.806 0 0 1-1.84-1.826c0-1.007.778-1.825 1.84-1.825.572 0 1.07.241 1.4.622l-.687.577c-.172-.215-.396-.376-.713-.376-.568 0-.938.456-.938.998 0 .541.37.997.938.997.343 0 .58-.179.757-.42zM14.305 12.671c0-1.007.78-1.825 1.84-1.825 1.061 0 1.84.818 1.84 1.825 0 1.007-.779 1.826-1.84 1.826-1.06-.005-1.84-.82-1.84-1.826zm2.778 0c0-.546-.37-.998-.938-.998-.568-.004-.937.452-.937.998 0 .542.37.998.937.998.568 0 .938-.456.938-.998zM24 12.269v2.13h-.89v-1.911c0-.604-.281-.864-.704-.864-.396 0-.678.197-.678.864v1.91h-.89v-1.91c0-.604-.285-.864-.704-.864-.396 0-.744.197-.744.864v1.91h-.89v-3.49h.89v.484c.185-.376.52-.564 1.035-.564.489 0 .898.241 1.123.649.224-.417.554-.65 1.153-.65.731.005 1.299.56 1.299 1.442z"/></symbol></svg>
+<div class="aurora" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><span class="grid"></span><span class="noise"></span></div>
+<header class="nav-wrap" id="navwrap">
+  <nav class="nav container" aria-label="Main">
+    <a href="/" class="brand" aria-label="Xalveriq home">
+      <svg viewBox="-6 -6 132 112" aria-hidden="true"><use href="/#xlogo"/></svg>
+      <span class="wordmark">Xalveriq</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#industries">Industries</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#playbook">Playbook</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+    </ul>
+    <a href="/#contact" class="btn btn-ink btn-sm">Get free audit</a>
+    <button class="menu-btn" id="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mmenu" hidden>
+    <a href="/#services">Services</a><a href="/#industries">Industries</a><a href="/#work">Work</a><a href="/#playbook">Playbook</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a>
+    <a href="/#contact" class="btn btn-ink">Get free audit</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="ph-hero">
+  <div class="container">
+    <span class="eyebrow" style="--c:#12b3a4">Industries · Pharmacies &amp; medical stores</span>
+    <h1>Professional websites for pharmacies &amp; medical stores</h1>
+    <p class="lead">Xalveriq Pharmacy Solutions gives an independent medical store its own branded website, a searchable medicine availability list and a private owner dashboard, with assisted onboarding. We are starting with independent medical stores in Uttar Pradesh.</p>
+    <div class="ph-cta">
+      <a class="btn btn-ink" href="/?industry=pharmacy&amp;need=demo#contact">Book a Free Demo <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn" href="/?industry=pharmacy&amp;need=quote#contact">Request a Quotation</a>
+      <a class="btn btn-wa wa-link" href="/#contact"><svg class="lg"><use href="#waw"/></svg>Chat on WhatsApp</a>
+    </div>
+    <p class="ph-note">Demos run on a Google Meet call: we show the working pharmacy website and the owner dashboard by screen share. The demo uses a fictional store and sample data.</p>
+  </div>
+</section>
+
+<section class="section soft" id="what">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow" style="--c:#ffc531">What you get</span>
+      <h2>A website for your customers, <span class="hl">a dashboard for you.</span></h2>
+      <p>Each pharmacy gets its own separately branded website. Xalveriq branding stays in the background.</p>
+    </div>
+    <div class="ph-three stagger">
+      <article class="pc" style="--c:#12b3a4"><div class="k"><svg viewBox="0 0 20 20" fill="none"><path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>Your pharmacy website</h3><p>Your store name, logo, address, hours and contact details, a medicine availability list customers can search, and your licence and pharmacist details. English and Hindi, fast on any phone.</p></article>
+      <article class="pc" style="--c:#ffc531"><div class="k"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#17140d" stroke-width="1.8"/><path d="M3 8h14M8 8v9" stroke="#17140d" stroke-width="1.8"/></svg></div><h3>A private owner dashboard</h3><p>Update stock by uploading the Excel or CSV export from your billing software, review the changes privately, then publish. Separate logins for you and your staff.</p></article>
+      <article class="pc" style="--c:#3aa0ff"><div class="k"><svg viewBox="0 0 20 20" fill="none"><circle cx="8" cy="7" r="3" stroke="#fff" stroke-width="1.8"/><path d="M3 17c0-3 2-5 5-5s5 2 5 5M14 6l1.5 1.5L18 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Assisted onboarding</h3><p>We set up your branding, map your billing software’s export, upload your first stock list and train you and your staff. Domain and hosting are arranged as agreed in your package.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow" style="--c:#ff5b57">Features</span>
+      <h2>Everything listed here <span class="hl hl-teal">already works in the demo.</span></h2>
+      <p>Checked in the working application with automated and manual tests before being listed.</p>
+    </div>
+    <div class="ph-feat stagger">
+      <article class="pc" style="--c:#12b3a4"><h3>For your customers</h3><ul>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your branding, address, opening hours and contact details, with an open/closed status worked out from your hours</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Searchable medicine availability list with filters and the date your stock list was last published</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drug licence and registered pharmacist details, with photos you authorise</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>English and Hindi, mobile-friendly, works on slow connections</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clear notices: no online sales, prescriptions or medical advice</span></li>
+      </ul></article>
+      <article class="pc" style="--c:#ffc531"><h3>For you and your staff</h3><ul>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Secure owner and staff logins with separate permissions</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Add, edit and archive medicines</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CSV and Excel (.xlsx) uploads with column mapping, validation and a preview</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Private draft changes, one-click publish, version history and rollback</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>QR code downloads and a printable counter poster</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Store profile editing, disclosure checklist, stock-update reminders, reports and data export</span></li>
+      </ul></article>
+      <article class="pc" style="--c:#3aa0ff"><h3>Built to be set up for each store</h3><ul>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Each pharmacy has its own configuration and its own separate data</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your customers see your store’s name, not ours</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Works with generic CSV/Excel exports. No official integration with any billing software is claimed</span></li>
+      </ul></article>
+      <article class="pc" style="--c:#ff5b57"><h3>Services from Xalveriq <span class="ph-tag">arranged per project</span></h3><ul>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Domain setup and hosting, as agreed in your package</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Training for you and your staff</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical support within the limits of your package</span></li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="demo">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow" style="--c:#12b3a4">Working demo</span>
+      <h2>Screenshots from the <span class="hl">working application.</span></h2>
+      <p>Taken from the live demo with a fictional store, “Sharma Medical Store — Demo”, and sample stock. Book a free demo to see it working on a call.</p>
+    </div>
+    <div class="ph-shots stagger">
+      <figure><img src="/assets/pharmacy-solutions/pharmacy-home.jpg" alt="Public homepage: search, today’s hours, quick links and contact" width="1280" height="800" loading="lazy" decoding="async" /><figcaption>Public homepage: search, today’s hours, quick links and contact</figcaption></figure>
+      <figure><img src="/assets/pharmacy-solutions/pharmacy-directory.jpg" alt="Medicine directory with filters and the stock publication date" width="1280" height="800" loading="lazy" decoding="async" /><figcaption>Medicine directory with filters and the stock publication date</figcaption></figure>
+      <figure><img src="/assets/pharmacy-solutions/pharmacy-licence.jpg" alt="Drug licence and registered pharmacist details" width="1280" height="800" loading="lazy" decoding="async" /><figcaption>Drug licence and registered pharmacist details</figcaption></figure>
+      <figure><img src="/assets/pharmacy-solutions/dashboard-overview.jpg" alt="Owner dashboard overview, from the store’s own data" width="1280" height="800" loading="lazy" decoding="async" /><figcaption>Owner dashboard overview, from the store’s own data</figcaption></figure>
+      <figure><img src="/assets/pharmacy-solutions/dashboard-import-preview.jpg" alt="Excel/CSV upload with a preview before anything changes" width="1280" height="800" loading="lazy" decoding="async" /><figcaption>Excel/CSV upload with a preview before anything changes</figcaption></figure>
+      <figure><img src="/assets/pharmacy-solutions/dashboard-history.jpg" alt="Publication history with one-click rollback" width="1280" height="800" loading="lazy" decoding="async" /><figcaption>Publication history with one-click rollback</figcaption></figure>
+    </div>
+    <p class="ph-shots-note">The owner dashboard is shown only by screen share during a call. We never share logins or real customer data.</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow" style="--c:#ffc531">How it works</span>
+      <h2>From first call to <span class="hl">your own website.</span></h2>
+    </div>
+    <ol class="ph-steps stagger">
+      <li><h3>Book a free demo</h3><p>A short Google Meet call. We show the public website and the owner dashboard.</p></li>
+      <li><h3>Share your details</h3><p>Store details, licence and pharmacist information as you want them shown, and a sample stock export.</p></li>
+      <li><h3>Private preview</h3><p>We set up your branded website with your stock list for you to check before anything goes public.</p></li>
+      <li><h3>Launch and training</h3><p>After your approval we launch, print your QR poster and train you and your staff.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section soft" id="pricing">
+  <div class="container">
+    <div class="head center reveal">
+      <span class="eyebrow" style="--c:#ff5b57">Pharmacy packages</span>
+      <h2>Simple yearly packages <span class="hl">for medical stores.</span></h2>
+      <p>First-year prices. Your quotation confirms the exact scope before we start.</p>
+    </div>
+    <div class="ph-price stagger">
+      <article class="pc" style="--c:#ffc531"><div class="k"><svg viewBox="0 0 20 20" fill="none"><path d="M2 8l8-4 8 4-8 4z" stroke="#17140d" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>Starter</h3><div class="amt">₹1,999<small>first year</small></div><p>For stores that want a simple website and stock list.</p><ul>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pharmacy website and medicine availability list</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Owner dashboard and QR poster</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Limited support</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Custom domain charged extra</span></li>
+      </ul><p class="terms">Offered only where a suitable hosting and domain arrangement is available.</p><a href="/?industry=pharmacy&amp;need=quote#contact">Request a quotation <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+      <article class="pc hot" style="--c:#12b3a4"><span class="badge">Recommended</span><div class="k"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v14M3 10h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div><h3>Standard</h3><div class="amt">₹3,999<small>first year</small></div><p>Everything most medical stores need, set up for you.</p><ul>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Customised website and owner dashboard</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CSV/Excel imports, QR poster, English and Hindi</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One ordinary .in domain within the agreed budget</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suitable hosting within agreed limits</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Onboarding and basic support</span></li>
+      </ul><p class="terms">₹2,400 advance, ₹1,599 before public launch. Proposed renewal ₹2,499 per year.</p><a href="/?industry=pharmacy&amp;need=quote#contact">Request a quotation <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+      <article class="pc" style="--c:#17140d"><div class="k"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="#fff" stroke-width="1.8"/><path d="M10 6.5V10l2.5 2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Managed</h3><div class="amt">₹8,999<small>first year</small></div><p>For stores that want us to keep things updated.</p><ul>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything in Standard</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Assisted stock updates, as agreed</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Extended support within defined service limits</span></li>
+      </ul><a href="/?industry=pharmacy&amp;need=quote#contact">Request a quotation <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+    </div>
+    <p class="ph-small">Prices are proposed and are confirmed in your written quotation. Applicable taxes, if any, are added as per law. Anything outside the package, such as premium domains, extra storage or extra work, is quoted separately before we start. Hosting and support are not unlimited. No online payment is taken on this website.</p>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow" style="--c:#3aa0ff">Good to know</span>
+      <h2>What this service <span class="hl hl-teal">does not do.</span></h2>
+    </div>
+    <div class="ph-limits stagger">
+      <article class="pc"><h3>No medicine sales or medical advice</h3><p>The website shows stock availability and store information only. There are no online orders, prescription uploads, diagnoses, medical advice or patient records.</p></article>
+      <article class="pc"><h3>No government affiliation</h3><p>Xalveriq is an independent software provider. The website shows licence and pharmacist details as provided by the store. It is not a government website and does not certify legal compliance.</p></article>
+      <article class="pc"><h3>Regulations</h3><p>Recent Uttar Pradesh FSDA directions on displaying pharmacy information are part of our research. Requirements can change, so please confirm what applies to your store with official sources. The pharmacy remains responsible for compliance.</p></article>
+      <article class="pc"><h3>Your data stays yours</h3><p>Each store’s data is kept separate. You can download your stock lists and a full backup at any time.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="faq">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow" style="--c:#12b3a4">FAQ</span><h2>Questions pharmacy owners ask</h2></div>
+    <div class="faq stagger">
+      <details><summary>Do I need computer skills?<i></i></summary><p>No. If you can export a stock list from your billing software and upload a file, you can update the website. We train you and your staff during onboarding.</p></details>
+      <details><summary>Does it work with my billing software?<i></i></summary><p>It works with CSV and Excel exports, which most billing software can produce. During onboarding we map your export’s columns once. We do not claim an official integration with any billing software.</p></details>
+      <details><summary>Can customers buy medicines on the website?<i></i></summary><p>No. Customers can check availability and contact your store. There are no online sales, prescription uploads or medical advice.</p></details>
+      <details><summary>Will my stock quantities be public?<i></i></summary><p>No. Customers only see a status such as Available, Limited stock or Out of stock, and only after you publish. Changes stay private until then.</p></details>
+      <details><summary>Can I see the dashboard before I decide?<i></i></summary><p>Yes. Book a free demo and we will show the owner dashboard working by screen share on a Google Meet call.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="padding-top:0">
+  <div class="container">
+    <div class="cta-card reveal">
+      <div class="dots" aria-hidden="true"></div>
+      <div>
+        <span class="eyebrow" style="--c:#ffc531">Xalveriq Pharmacy Solutions</span>
+        <h2>See it working for your store.</h2>
+        <p class="lead">Book a free 30-minute demo on Google Meet, or ask for a quotation for your medical store.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <a class="btn btn-wa" href="/?industry=pharmacy&amp;need=demo#contact"><svg class="lg"><use href="#waw"/></svg>Book a Free Demo</a>
+        <a class="btn btn-ghost-d" href="/?industry=pharmacy&amp;need=quote#contact">Request a Quotation</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <a href="/" class="brand"><svg viewBox="-6 -6 132 112" aria-hidden="true"><use href="/#xlogo"/></svg><span class="wordmark" style="font-size:19px">Xalveriq</span></a>
+    <p>Business automation, WhatsApp CRM and websites. Remote-first, across India.</p>
+    <a href="/#services">Services</a><a href="/industries/pharmacy/">Pharmacy Solutions</a><a href="/#pricing">Pricing</a><a href="/#contact">Contact</a>
+    <span>&copy; <span id="yr">2026</span> Xalveriq</span>
+  </div>
+  <div class="container wm">buildxharshal</div>
+</footer>
+
+<script>
+// Same WhatsApp number as CONFIG in /index.html. Keep both in sync.
+const WHATSAPP = '919370461591';
+document.querySelectorAll('.wa-link').forEach(a=>{a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi Xalveriq, I would like a free demo of the pharmacy website.');a.target='_blank';a.rel='noopener'});
+const nav=document.getElementById('navwrap');
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>10);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const mb=document.getElementById('menubtn'),mm=document.getElementById('mmenu');
+mb.addEventListener('click',()=>{const o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',String(o))});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.hidden=true;mb.setAttribute('aria-expanded','false')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.stagger,.head').forEach(el=>io.observe(el));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

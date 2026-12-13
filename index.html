@@ -1014,12 +1014,12 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
         <label>Your WhatsApp number<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" /></label>
         <div class="row2">
           <label>Industry
-            <select name="type"><option>Coaching / training</option><option>Clinic / diagnostics</option><option>Dental clinic</option><option>Real estate</option><option>CA firm</option><option>Recruitment agency</option><option>Other business</option></select>
+            <select name="type"><option>Coaching / training</option><option>Clinic / diagnostics</option><option>Dental clinic</option><option>Real estate</option><option>CA firm</option><option>Recruitment agency</option><option>Pharmacy / medical store</option><option>Other business</option></select>
           </label>
           <label>City<input name="city" autocomplete="address-level2" /></label>
         </div>
         <label>I'm interested in
-          <select name="need"><option>Free Enquiry Leak Audit</option><option>Live demo</option><option>Automation setup</option><option>New website</option></select>
+          <select name="need"><option>Free Enquiry Leak Audit</option><option>Live demo</option><option>Automation setup</option><option>New website</option><option>Pharmacy website demo (Google Meet)</option><option>Pharmacy website quotation</option></select>
         </label>
         <button class="btn btn-wa" type="submit"><svg class="lg"><use href="#waw"/></svg>Send on WhatsApp</button>
         <p class="form-msg" id="formmsg" role="status" aria-live="polite"></p></div>
@@ -1130,6 +1130,11 @@ const IND=[
    pains:['Booking requests lost in DMs','No reminders, so last-minute no-shows','Bridal and package enquiries not followed up','No proper website or booking page'],
    flow:['Enquiry on WhatsApp, Instagram or website','Service and preferred slot captured','Saved to Google Sheets','Staff notified to confirm','Reminder before the appointment','Follow-up for packages and reviews'],
    out:'More bookings, <strong>less manual coordination.</strong>'},
+  {name:'Pharmacies and medical stores',c:'#12b3a4',price:'from ₹1,999',title:'Xalveriq Pharmacy Solutions',sub:'Professional pharmacy websites with medicine availability, digital business disclosures and a simple stock management dashboard.',
+   pains:['Customers call just to ask if a medicine is in stock','No simple website showing licence and pharmacist details','The stock list lives only in the billing software','Hard to keep an online list up to date'],
+   flow:['Your branded pharmacy website in English and Hindi','A medicine availability list customers can search','Licence and registered pharmacist details shown clearly','Stock uploaded from your billing software’s Excel or CSV export','Changes reviewed privately, then published','QR poster for your counter'],
+   out:'Customers check availability before they visit, and <strong>you control what is published.</strong>',
+   link:'/industries/pharmacy/',linkText:'See Pharmacy Solutions'},
 ];
 const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
 const show=i=>{
@@ -1138,7 +1143,7 @@ const show=i=>{
   panel.innerHTML=`<div class="panel-top"><div><h3>${d.title}</h3><p class="sub">${d.sub}</p></div><span class="pill-price">${d.price}</span></div>
   <div class="panel-cols"><div><h5>The problem</h5><ul class="pains">${d.pains.map(p=>`<li>${p}</li>`).join('')}</ul></div>
   <div><h5>What we automate</h5><ol class="flow" style="--c:${d.c}">${d.flow.map((f,k)=>`<li style="animation-delay:${k*.09}s"><b>0${k+1}</b>${f}</li>`).join('')}</ol></div></div>
-  <p class="outcome">${d.out}</p>`;
+  <p class="outcome">${d.out}</p>${d.link?`<a class="btn btn-ink btn-sm" style="margin-top:18px" href="${d.link}">${d.linkText} <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:''}`;
   requestAnimationFrame(()=>panel.querySelector('.flow').classList.add('play'));
 };
 IND.forEach((d,i)=>{const b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.style.setProperty('--c',d.c);b.innerHTML=`<i></i>${d.name}`;b.addEventListener('click',()=>show(i));tabs.appendChild(b)});
@@ -1150,6 +1155,7 @@ const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll('.wa-link').forEach(a=>{a.href=wa('Hi Xalveriq, I would like a free demo.');a.target='_blank';a.rel='noopener'});
 document.getElementById('call-direct').href='tel:'+CONFIG.phone;
 const form=document.getElementById('form'),msg=document.getElementById('formmsg');
+{const q=new URLSearchParams(location.search);if(q.get('industry')==='pharmacy'){form.elements.type.value='Pharmacy / medical store';const n={demo:'Pharmacy website demo (Google Meet)',quote:'Pharmacy website quotation'}[q.get('need')];if(n)form.elements.need.value=n}}
 form.addEventListener('submit',e=>{
   e.preventDefault();
   const d=Object.fromEntries(new FormData(form));
