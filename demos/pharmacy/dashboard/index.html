@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pharmacy dashboard demo · Xalveriq</title>
+<meta name="description" content="Demo owner dashboard for Xalveriq Pharmacy Solutions: upload weekly stock from Excel or CSV, preview, publish, history and printable QR code." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#075c38" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23075c38'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/assets/pharmacy/pharmacy.css" />
+<script type="module" src="/assets/pharmacy/dashboard.js"></script>
+</head>
+<body class="dash" data-tenant="/demos/pharmacy/data/tenant.json" data-seed="/demos/pharmacy/data/inventory.json">
+<header class="dash-head">
+  <div class="wrap">
+    <div>
+      <h1 data-i18n="dashTitle">Pharmacy dashboard</h1>
+      <p id="store-name"></p>
+    </div>
+    <div class="right">
+      <a class="btn sm" id="view-site" href="/demos/pharmacy" target="_blank" rel="noopener" data-i18n="viewSite">View website</a>
+      <button class="btn sm" id="lang-btn" type="button" lang="hi">हिंदी</button>
+    </div>
+  </div>
+</header>
+<div class="banner preview"><div class="wrap"><span data-i18n="dashDemo">Demo dashboard: no sign-in and data is saved only in this browser.</span><a href="/industries/pharmacy">Xalveriq Pharmacy Solutions</a></div></div>
+<div class="banner preview" id="storage-warn" hidden><div class="wrap">This browser blocks saving, so changes will be lost when you close the page.</div></div>
+
+<main class="wrap">
+  <p class="loading" id="loading" role="status">Loading…</p>
+  <noscript><p class="loading">This dashboard needs JavaScript.</p></noscript>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Dashboard sections">
+      <button role="tab" id="tab-overview" aria-controls="panel-overview" data-i18n="tabOverview">Overview</button>
+      <button role="tab" id="tab-medicines" aria-controls="panel-medicines" data-i18n="tabMedicines">Medicines</button>
+      <button role="tab" id="tab-upload" aria-controls="panel-upload" data-i18n="tabUpload">Upload stock</button>
+      <button role="tab" id="tab-publish" aria-controls="panel-publish" data-i18n="tabPublish">Publish</button>
+      <button role="tab" id="tab-history" aria-controls="panel-history" data-i18n="tabHistory">History</button>
+      <button role="tab" id="tab-qr" aria-controls="panel-qr" data-i18n="tabQr">QR code</button>
+      <button role="tab" id="tab-profile" aria-controls="panel-profile" data-i18n="tabProfile">Store profile</button>
+    </div>
+
+    <div class="panels">
+      <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <h2 data-i18n="tabOverview">Overview</h2>
+        <div class="stats" id="stats"></div>
+        <div class="card">
+          <p><b data-i18n="lastPublished">Website last updated</b>: <span id="fresh-date"></span></p>
+          <p class="note" id="fresh-note" style="margin-top:8px"></p>
+          <p id="pending" style="margin-top:10px"></p>
+          <div class="row-actions">
+            <button class="btn primary" id="go-publish" type="button" data-i18n="tabPublish">Publish</button>
+            <button class="btn" id="go-upload" type="button" data-i18n="tabUpload">Upload stock</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-medicines" role="tabpanel" aria-labelledby="tab-medicines" hidden>
+        <h2 data-i18n="tabMedicines">Medicines</h2>
+        <div class="toolbar">
+          <div class="field grow"><label for="m-q" data-i18n="searchLabel">Search</label><input id="m-q" type="search" maxlength="80" autocomplete="off" /></div>
+          <div class="field"><label for="m-status" data-i18n="filterStatus">Status</label><select id="m-status"></select></div>
+          <div class="field"><label for="m-cat" data-i18n="colCategory">Category</label><select id="m-cat"></select></div>
+          <button class="btn primary" id="add-btn" type="button" data-i18n="addMedicine">Add medicine</button>
+          <button class="btn" id="export-btn" type="button" data-i18n="exportCsv">Export CSV</button>
+        </div>
+        <p class="muted" id="m-count" role="status" aria-live="polite" style="font-size:14px;margin-bottom:8px"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th scope="col" data-i18n="colName">Medicine</th><th scope="col" data-i18n="colStrengthForm">Strength / form</th>
+              <th scope="col" data-i18n="colCategory">Category</th><th scope="col" class="num" data-i18n="colQty">Qty</th>
+              <th scope="col" data-i18n="colStatus">Status</th><th scope="col" data-i18n="colRx">Rx</th><th scope="col" data-i18n="colActions">Actions</th>
+            </tr></thead>
+            <tbody id="m-body"></tbody>
+          </table>
+        </div>
+        <p class="note" id="m-empty" hidden data-i18n="noResults">No match.</p>
+        <div class="pager" id="m-pager" hidden>
+          <button class="btn sm" id="m-prev" type="button" aria-label="Previous page">‹</button>
+          <span id="m-page"></span>
+          <button class="btn sm" id="m-next" type="button" aria-label="Next page">›</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" hidden>
+        <h2 data-i18n="upTitle">Upload your weekly stock list</h2>
+        <p class="lede" data-i18n="upNote">Applying an upload changes the draft only.</p>
+        <div class="card">
+          <p><b>1.</b> <span data-i18n="upStep1">Download the template, or export from your billing software.</span></p>
+          <div class="row-actions"><button class="btn" id="up-template" type="button" data-i18n="upTemplate">Download template (CSV)</button></div>
+        </div>
+        <div class="card">
+          <p><b>2.</b> <label for="up-file" data-i18n="upChoose">Choose Excel or CSV file</label></p>
+          <input id="up-file" type="file" accept=".xlsx,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" style="margin-top:10px;max-width:100%" />
+          <p class="note" id="up-status" role="status" aria-live="polite" style="margin-top:10px">.xlsx · .csv · max 5 MB</p>
+        </div>
+        <div class="card" id="up-result" hidden>
+          <p id="up-summary" role="status"></p>
+          <p class="muted" id="up-unknown" style="font-size:14px;margin-top:4px"></p>
+          <div id="up-problems-wrap"><h3 style="font-size:15px;margin-top:12px" data-i18n="upProblems">Rows that need fixing</h3><ul class="problems" id="up-problems"></ul></div>
+          <h3 style="font-size:15px;margin:14px 0 8px" data-i18n="upPreview">Preview (first 20 medicines)</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col" data-i18n="colName">Medicine</th><th scope="col" data-i18n="colStrengthForm">Strength / form</th><th scope="col" class="num" data-i18n="colQty">Qty</th><th scope="col" data-i18n="colStatus">Status</th></tr></thead>
+            <tbody id="up-preview"></tbody>
+          </table></div>
+          <fieldset class="mode">
+            <legend style="font-weight:600" data-i18n="upMode">How should this upload be applied?</legend>
+            <label><input type="radio" name="up-mode" value="merge" checked /> <span data-i18n="upMerge">Update and add</span></label>
+            <label><input type="radio" name="up-mode" value="replace" /> <span data-i18n="upReplace">Replace the whole list</span></label>
+          </fieldset>
+          <button class="btn primary" id="up-apply" type="button" data-i18n="upApply">Apply to draft</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-publish" role="tabpanel" aria-labelledby="tab-publish" hidden>
+        <h2 data-i18n="pubTitle">Publish to your website</h2>
+        <div class="card">
+          <p id="pub-diff" role="status"></p>
+          <p class="muted" id="pub-last" style="font-size:14px;margin-top:6px"></p>
+          <div class="row-actions">
+            <a class="btn" id="pub-preview" href="/demos/pharmacy?preview=draft" target="_blank" rel="noopener" data-i18n="pubPreview">Preview website</a>
+            <button class="btn primary" id="pub-now" type="button" data-i18n="pubNow">Publish now</button>
+            <button class="btn danger" id="pub-discard" type="button" data-i18n="pubDiscard">Discard draft changes</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <h2 data-i18n="histTitle">Update history</h2>
+        <p class="note" id="hist-empty" hidden data-i18n="histEmpty">No updates yet.</p>
+        <ol class="history" id="hist"></ol>
+      </section>
+
+      <section class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+        <h2 data-i18n="qrTitle">Printable QR code</h2>
+        <p class="lede" data-i18n="qrSub">Print and place it at the counter.</p>
+        <div class="qr-wrap">
+          <div class="poster">
+            <h3 id="qr-name"></h3>
+            <p class="hi" id="qr-name-hi" lang="hi"></p>
+            <div id="qr-box"></div>
+            <p class="scan">Scan to check medicine availability</p>
+            <p class="scan" lang="hi">दवा की उपलब्धता देखने के लिए स्कैन करें</p>
+            <small id="qr-url"></small>
+          </div>
+          <div>
+            <div class="row-actions">
+              <button class="btn primary" id="qr-print" type="button" data-i18n="qrPrint">Print poster</button>
+              <button class="btn" id="qr-download" type="button" data-i18n="qrDownload">Download SVG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+        <h2 data-i18n="profTitle">Store profile</h2>
+        <form id="prof-form" class="card" novalidate>
+          <div class="prof-grid">
+            <div class="field"><label for="p1">Store name (English)</label><input id="p1" name="name_en" maxlength="80" required /></div>
+            <div class="field"><label for="p2" lang="hi">दुकान का नाम (हिंदी)</label><input id="p2" name="name_hi" maxlength="80" lang="hi" /></div>
+            <div class="field"><label for="p3">Tagline (English)</label><input id="p3" name="tagline_en" maxlength="120" /></div>
+            <div class="field"><label for="p4" lang="hi">टैगलाइन (हिंदी)</label><input id="p4" name="tagline_hi" maxlength="120" lang="hi" /></div>
+            <div class="field"><label for="p5">Address (English)</label><textarea id="p5" name="address_en" maxlength="200"></textarea></div>
+            <div class="field"><label for="p6" lang="hi">पता (हिंदी)</label><textarea id="p6" name="address_hi" maxlength="200" lang="hi"></textarea></div>
+            <div class="field"><label for="p7">Opening hours (one per line)</label><textarea id="p7" name="hours_en"></textarea></div>
+            <div class="field"><label for="p8" lang="hi">खुलने का समय (हर लाइन में एक)</label><textarea id="p8" name="hours_hi" lang="hi"></textarea></div>
+            <div class="field"><label for="p9">Drug licence no. (Form 20)</label><input id="p9" name="lic1" maxlength="40" /></div>
+            <div class="field"><label for="p10">Drug licence no. (Form 21)</label><input id="p10" name="lic2" maxlength="40" /></div>
+            <div class="field"><label for="p11">Pharmacist name</label><input id="p11" name="ph_name" maxlength="80" /></div>
+            <div class="field"><label for="p12">Qualification</label><input id="p12" name="ph_qual" maxlength="40" /></div>
+            <div class="field"><label for="p13">Pharmacist registration no.</label><input id="p13" name="ph_reg" maxlength="40" /></div>
+            <div class="field"><label for="p14">Low stock below (units)</label><input id="p14" name="low" type="number" min="1" max="1000" inputmode="numeric" /></div>
+            <div class="field"><label for="p15">Phone</label><input id="p15" name="phone" type="tel" maxlength="16" inputmode="tel" /></div>
+            <div class="field"><label for="p16">WhatsApp number (with country code)</label><input id="p16" name="whatsapp" type="tel" maxlength="16" inputmode="tel" /></div>
+          </div>
+          <div class="row-actions">
+            <button class="btn primary" type="submit" data-i18n="profSave">Save profile</button>
+            <button class="btn danger" id="prof-reset" type="button" data-i18n="profReset">Reset demo data</button>
+          </div>
+          <p class="muted" style="font-size:13px;margin-top:10px">The pharmacy is responsible for the accuracy of licence and pharmacist details. Xalveriq displays what you provide and does not verify or certify licences.</p>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog id="edit-dlg" aria-labelledby="edit-title">
+  <form id="edit-form" novalidate>
+    <h2 id="edit-title" style="font-size:20px">Edit medicine</h2>
+    <div class="field"><label for="e-name" data-i18n="fName">Medicine name</label><input id="e-name" name="name" maxlength="120" required /></div>
+    <div class="field"><label for="e-hi" data-i18n="fNameHi">Name in Hindi (optional)</label><input id="e-hi" name="nameHi" maxlength="80" lang="hi" /></div>
+    <div class="grid2">
+      <div class="field"><label for="e-gen" data-i18n="fGeneric">Generic / salt</label><input id="e-gen" name="generic" maxlength="80" /></div>
+      <div class="field"><label for="e-str" data-i18n="fStrength">Strength</label><input id="e-str" name="strength" maxlength="40" /></div>
+      <div class="field"><label for="e-form" data-i18n="fForm">Form</label><input id="e-form" name="form" maxlength="40" list="form-list" /></div>
+      <div class="field"><label for="e-cat" data-i18n="fCategory">Category</label><input id="e-cat" name="category" maxlength="60" list="cat-list" /></div>
+      <div class="field"><label for="e-mfr" data-i18n="fManufacturer">Company</label><input id="e-mfr" name="manufacturer" maxlength="80" /></div>
+      <div class="field"><label for="e-pack" data-i18n="fPack">Pack</label><input id="e-pack" name="pack" maxlength="40" /></div>
+      <div class="field"><label for="e-qty" data-i18n="fQty">Quantity</label><input id="e-qty" name="qty" type="number" min="0" max="1000000" step="1" inputmode="numeric" /></div>
+      <div class="field"><label for="e-status" data-i18n="fStatus">Availability</label>
+        <select id="e-status" name="status">
+          <option value="" data-i18n="fStatusAuto">Work out from quantity</option>
+          <option value="in_stock" data-i18n="status_in_stock">In stock</option>
+          <option value="low" data-i18n="status_low">Low stock</option>
+          <option value="out_of_stock" data-i18n="status_out_of_stock">Out of stock</option>
+        </select></div>
+    </div>
+    <label class="check" style="margin:0"><input type="checkbox" name="rx" /> <span data-i18n="fRx">Prescription required</span></label>
+    <p class="err" id="edit-errors" role="alert"></p>
+    <div class="row-actions" style="margin:0">
+      <button class="btn primary" type="submit" data-i18n="save">Save</button>
+      <button class="btn" type="button" id="edit-cancel" data-i18n="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="cat-list"></datalist>
+<datalist id="form-list"><option value="Tablet"></option><option value="Capsule"></option><option value="Syrup"></option><option value="Injection"></option><option value="Drops"></option><option value="Cream"></option><option value="Ointment"></option><option value="Gel"></option><option value="Powder"></option><option value="Device"></option></datalist>
+</body>
+</html>

@@ -603,3 +603,14 @@ html.lenis,html.lenis-smooth{scroll-behavior:auto!important}
 @media (max-width:920px){.svc-wide{grid-template-columns:1fr;gap:24px}.ph-phone{right:6px}#chip-ph{left:10px}}
 @media (max-width:600px){.engine-card.is-ph .log{padding-right:12px}.log li{grid-template-columns:56px 1fr;row-gap:0}.log li .m{grid-column:2}#chip-ph{display:none}.engine-top>i{display:none}}
 @media (max-width:600px){.ph-phone{display:none}.svc-wide .acts .btn{width:100%}}
+/* Pharmacy path in the hero, plan line and optional field (Dec 2026) */
+.ph-path{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(18,179,164,.35);color:var(--text);text-decoration:none;font-size:14px;box-shadow:0 12px 28px -20px rgba(18,120,110,.6);transition:transform .25s,box-shadow .25s}
+.ph-path:hover{transform:translateY(-2px);box-shadow:0 16px 32px -18px rgba(18,120,110,.7)}
+.ph-path-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#12b3a4;flex-shrink:0}
+.ph-path-ico svg{width:20px;height:20px}
+.ph-path b{display:flex;align-items:center;gap:6px;color:#0d8f83;font-size:15px}
+.ph-path b .arr{width:16px;height:16px}
+.ph-path>span:last-child{display:grid;gap:1px}
+.ph-plans{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0}
+.ph-plans b{color:var(--text)}
+.form small.opt{font-weight:400;color:var(--faint)}

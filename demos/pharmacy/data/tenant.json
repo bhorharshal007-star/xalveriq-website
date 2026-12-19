@@ -1,0 +1,33 @@
+{
+  "slug": "aarogya-demo",
+  "isDemo": true,
+  "name": { "en": "Aarogya Demo Medical Store", "hi": "आरोग्य डेमो मेडिकल स्टोर" },
+  "tagline": { "en": "Your neighbourhood pharmacy, now online", "hi": "आपकी पड़ोस की फ़ार्मेसी, अब ऑनलाइन" },
+  "address": {
+    "en": "Shop 12, Sample Market, Demo Nagar, Lucknow, Uttar Pradesh (fictional address)",
+    "hi": "दुकान 12, सैंपल मार्केट, डेमो नगर, लखनऊ, उत्तर प्रदेश (काल्पनिक पता)"
+  },
+  "hours": [
+    { "en": "Monday to Saturday: 8:00 am to 10:00 pm", "hi": "सोमवार से शनिवार: सुबह 8 से रात 10 बजे" },
+    { "en": "Sunday: 9:00 am to 2:00 pm", "hi": "रविवार: सुबह 9 से दोपहर 2 बजे" }
+  ],
+  "licences": [
+    { "label": { "en": "Retail drug licence (Form 20)", "hi": "खुदरा ड्रग लाइसेंस (फ़ॉर्म 20)" }, "number": "UP-DEMO-20-000000" },
+    { "label": { "en": "Retail drug licence (Form 21)", "hi": "खुदरा ड्रग लाइसेंस (फ़ॉर्म 21)" }, "number": "UP-DEMO-21-000000" }
+  ],
+  "pharmacist": {
+    "name": "Demo Pharmacist",
+    "qualification": "B.Pharm",
+    "registration": "UPSPC-DEMO-0000"
+  },
+  "contact": {
+    "phone": "+919370461591",
+    "whatsapp": "919370461591",
+    "whatsappText": "Hi Xalveriq, I tried the pharmacy website demo and want one for my medical store.",
+    "mapUrl": ""
+  },
+  "publicPath": "/demos/pharmacy",
+  "dashboardPath": "/demos/pharmacy/dashboard",
+  "lowStockThreshold": 10,
+  "maxItems": 2000
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pharmacy website demo · Xalveriq Pharmacy Solutions</title>
+<meta name="description" content="Live demo of a pharmacy website by Xalveriq: searchable medicine availability, weekly stock updates, drug licence and pharmacist details, in English and Hindi. Fictional store and sample data." />
+<link rel="canonical" href="https://xalveriq.vercel.app/demos/pharmacy" />
+<meta name="theme-color" content="#0a7a4b" />
+<meta property="og:title" content="Pharmacy website demo · Xalveriq" />
+<meta property="og:description" content="Searchable medicine availability for independent medical stores. Fictional demo store." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://xalveriq.vercel.app/demos/pharmacy" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7a4b'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/assets/pharmacy/pharmacy.css" />
+<script type="module" src="/assets/pharmacy/site.js"></script>
+</head>
+<body data-tenant="/demos/pharmacy/data/tenant.json" data-seed="/demos/pharmacy/data/inventory.json">
+<a class="skip" href="#q" data-i18n="searchTitle">Check medicine availability</a>
+
+<div class="banner" id="demo-banner">
+  <div class="wrap">
+    <span data-i18n="demoBanner">Demonstration website: fictional pharmacy and sample stock. Built by Xalveriq.</span>
+    <a href="/industries/pharmacy" data-i18n="demoBannerLink">About Pharmacy Solutions</a>
+  </div>
+</div>
+<div class="banner preview" id="preview-banner" hidden>
+  <div class="wrap">
+    <span data-i18n="previewBanner">Preview of unpublished changes. Customers cannot see this yet.</span>
+    <a href="/demos/pharmacy/dashboard#publish" data-i18n="previewBack">Back to dashboard</a>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff"/></svg></span>
+    <div>
+      <h1 id="store-name">Aarogya Demo Medical Store</h1>
+      <p id="store-tagline"></p>
+    </div>
+    <button class="btn" id="lang-btn" type="button" lang="hi">हिंदी</button>
+  </div>
+</header>
+
+<main id="main">
+  <p class="wrap loading" id="status-msg" role="status" data-i18n="loading">Loading stock list…</p>
+  <noscript><p class="wrap loading">Please enable JavaScript to search the stock list, or call the store.</p></noscript>
+
+  <div id="app" hidden>
+    <section class="search" aria-labelledby="search-title">
+      <div class="wrap">
+        <h2 id="search-title" data-i18n="searchTitle">Check medicine availability</h2>
+        <p class="sub" data-i18n="searchSub">Search our stock list before you visit.</p>
+        <div class="search-row">
+          <div>
+            <label for="q" data-i18n="searchLabel">Medicine name, salt or category</label>
+            <input type="search" id="q" autocomplete="off" enterkeyhint="search" maxlength="80" data-i18n-placeholder="searchPlaceholder" />
+          </div>
+          <div>
+            <label for="cat" data-i18n="categoryLabel">Category</label>
+            <select id="cat"></select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="instock" /> <span data-i18n="inStockOnly">Show available only</span></label>
+        <div class="meta-row">
+          <span id="updated"></span>
+          <span class="note warn" id="stale" hidden data-i18n="stale">This list is more than 7 days old. Please call to confirm.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap results-wrap" aria-labelledby="count">
+      <h2 class="muted" id="count" role="status" aria-live="polite" style="font-size:15px;font-weight:600"></h2>
+      <ul class="results" id="results"></ul>
+      <p class="note" id="empty" hidden data-i18n="noResults">No match in our list. Please call us.</p>
+      <p style="text-align:center;margin-top:14px"><button class="btn" id="more" type="button" hidden data-i18n="showMore">Show more</button></p>
+
+      <div class="contact-bar">
+        <a class="btn primary" id="call-btn" href="#" data-i18n="call">Call to confirm</a>
+        <a class="btn" id="wa-btn" href="#" target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp</a>
+        <a class="btn" id="dir-btn" href="#" target="_blank" rel="noopener" hidden data-i18n="directions">Directions</a>
+      </div>
+      <p class="muted" id="demo-contact-note" style="font-size:13px" data-i18n="demoContactNote">Demo: these buttons open Xalveriq on WhatsApp.</p>
+    </section>
+
+    <div class="wrap info">
+      <section aria-labelledby="h-address"><h2 id="h-address" data-i18n="address">Address</h2><p id="address"></p></section>
+      <section aria-labelledby="h-hours"><h2 id="h-hours" data-i18n="hours">Opening hours</h2><ul id="hours"></ul></section>
+      <section aria-labelledby="h-lic"><h2 id="h-lic" data-i18n="licences">Drug licence</h2><ul id="licences"></ul></section>
+      <section aria-labelledby="h-ph"><h2 id="h-ph" data-i18n="pharmacist">Registered pharmacist</h2><p id="pharmacist"></p></section>
+    </div>
+    <p class="wrap disclaimer" data-i18n="disclaimer">Availability is updated by the store and can change during the day.</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="/industries/pharmacy" data-i18n="footerBy">Website by Xalveriq</a>
+    <a href="/demos/pharmacy/dashboard">Owner dashboard (demo)</a>
+  </div>
+</footer>
+</body>
+</html>

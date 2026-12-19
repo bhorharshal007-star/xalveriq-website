@@ -1,104 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pharmacy Discovery · Xalveriq</title>
-<meta name="description" content="Xalveriq Pharmacy Discovery: pharmacy websites, medicine availability and digital inventory management for independent medical stores. Hindi and English." />
-<meta name="theme-color" content="#ffffff" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy Discovery · Medicine search and inventory | Xalveriq</title>
+<link rel="canonical" href="https://xalveriq.vercel.app/industries/pharmacy/">
+<meta property="og:title" content="Pharmacy Discovery · Xalveriq">
+<meta property="og:url" content="https://xalveriq.vercel.app/industries/pharmacy/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://xalveriq.vercel.app/assets/pharmacy-solutions/pharmacy-directory.jpg">
+<meta property="og:image:alt" content="Search results in a fictional pharmacy">
+<!--xq:metadata--><meta name="description" content="Pharmacy Discovery. Searchable stock, owner review and a counter QR poster. From ₹1,000/month + ₹1,499 one-time setup on Basic. Hosting and domain extra.">
+<meta property="og:description" content="From ₹1,000/month + ₹1,499 one-time setup. Basic hosting and domain cost extra.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Pharmacy Discovery","provider":{"@type":"Organization","name":"Xalveriq"},"description":"From ₹1,000/month + ₹1,499 one-time setup. Basic hosting and domain cost extra.","offers":[{"@type":"Offer","name":"Basic","url":"https://xalveriq.vercel.app/industries/pharmacy/?plan=basic#pricing","priceSpecification":[{"@type":"UnitPriceSpecification","name":"One-time setup","priceCurrency":"INR","price":1499},{"@type":"UnitPriceSpecification","name":"Monthly subscription","priceCurrency":"INR","price":1000,"billingDuration":"P1M"}]},{"@type":"Offer","name":"Professional","url":"https://xalveriq.vercel.app/industries/pharmacy/?plan=professional#pricing","priceSpecification":[{"@type":"UnitPriceSpecification","name":"One-time setup","priceCurrency":"INR","price":2999},{"@type":"UnitPriceSpecification","name":"Monthly subscription","priceCurrency":"INR","price":2999,"billingDuration":"P1M"}]},{"@type":"Offer","name":"Enterprise","url":"https://xalveriq.vercel.app/industries/pharmacy/?plan=enterprise#pricing","priceSpecification":[{"@type":"UnitPriceSpecification","name":"One-time setup","priceCurrency":"INR","price":7999},{"@type":"UnitPriceSpecification","name":"Monthly subscription","priceCurrency":"INR","price":9999,"billingDuration":"P1M"}]}]}</script><!--/xq-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 132 112'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='-5' y='33' width='130' height='34' rx='17' transform='rotate(38 60 50)'/%3E%3Crect x='-5' y='33' width='130' height='34' rx='17' transform='rotate(-38 60 50)'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect x='-5' y='33' width='130' height='34' rx='17' transform='rotate(38 60 50)' fill='none' stroke='%2317140d' stroke-width='10'/%3E%3Crect x='-5' y='33' width='130' height='34' rx='17' transform='rotate(-38 60 50)' fill='none' stroke='%2317140d' stroke-width='10'/%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='60' height='50' fill='%2312b3a4'/%3E%3Crect x='60' width='60' height='50' fill='%23ffc531'/%3E%3Crect x='60' y='50' width='60' height='50' fill='%23ff5b57'/%3E%3Crect y='50' width='60' height='50' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/pharmacy-solutions/xalveriq-shared.css" />
-<style>
-/* page-only layout; type, colour and components come from xalveriq-shared.css */
-.ph-hero{padding:140px 0 60px}
-.ph-hero .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
-.ph-hero h1{font-size:clamp(36px,4.6vw,58px);font-weight:800;margin:18px 0 14px}
-.ph-hero .lead{font-size:18px;color:var(--muted)}
-.ph-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.ph-sub{margin-top:14px;font:500 11.5px var(--mono);letter-spacing:.06em;color:var(--faint)}
-.ic{width:22px;height:22px;fill:none;stroke:var(--text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.ic.brand{stroke:none}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;counter-reset:f}
-.flow li{position:relative;display:grid;justify-items:center;gap:10px;text-align:center;font-size:13.5px;font-weight:600;line-height:1.3}
-.flow li span.b{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 28px -18px rgba(15,14,11,.35)}
-.flow li:nth-child(3) span.b{background:#fff;outline:2px solid var(--teal);outline-offset:2px}
-.flow li:not(:last-child)::after{content:"";position:absolute;top:29px;left:calc(50% + 36px);right:calc(-50% + 36px);height:2px;background:repeating-linear-gradient(90deg,#c9c4b6 0 6px,transparent 6px 12px);background-size:24px 2px;animation:flow-dash 1.2s linear infinite}
-.flow li:not(:last-child)::before{content:"";position:absolute;z-index:1;top:26px;left:calc(50% + 36px);width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(18,179,164,.18),0 0 12px 2px rgba(18,179,164,.55);opacity:0;animation:flow-dot 4.2s cubic-bezier(.45,0,.55,1) infinite}
-.flow li span.b{animation:flow-glow 4.2s ease-out infinite}
-.flow li:nth-child(2)::before,.flow li:nth-child(2) span.b{animation-delay:.7s}
-.flow li:nth-child(3)::before,.flow li:nth-child(3) span.b{animation-delay:1.4s}
-.flow li:nth-child(4)::before,.flow li:nth-child(4) span.b{animation-delay:2.1s}
-.flow li:nth-child(5)::before,.flow li:nth-child(5) span.b{animation-delay:2.8s}
-.flow li:nth-child(6)::before,.flow li:nth-child(6) span.b{animation-delay:3.5s}
-.flow li:nth-child(7) span.b{animation-delay:4.2s}
-@keyframes flow-dash{to{background-position:24px 0}}
-@keyframes flow-dot{0%{left:calc(50% + 36px);opacity:0}2%{opacity:1}13%{opacity:1}15%{left:calc(150% - 44px);opacity:0}100%{left:calc(150% - 44px);opacity:0}}
-@keyframes flow-glow{0%,16%,100%{transform:none}5%{transform:translateY(-3px);box-shadow:0 0 0 4px rgba(18,179,164,.16),0 16px 30px -16px rgba(18,179,164,.6)}}
-@media (prefers-reduced-motion:reduce){.flow li::after,.flow li span.b{animation:none}.flow li::before{display:none}}
-.flow-note{margin-top:22px;text-align:center;font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--faint)}
-.feat{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.feat div{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;font-size:14px;font-weight:600;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 2px rgba(15,14,11,.05)}
-.gal-main{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -30px rgba(15,14,11,.4)}
-.gal-main img{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;background:#fff}
-.gal-main figcaption{padding:10px 16px;font:500 11.5px var(--mono);color:var(--faint);border-top:1px solid var(--line)}
-.gal-th{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:12px}
-.gal-th button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
-.gal-th button[aria-pressed="true"],.gal-th button:hover{opacity:1;border-color:var(--text)}
-.gal-th img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:top}
-.gal-th span{display:block;padding:5px 4px;font:500 10px var(--mono);color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pub{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.pub li{display:flex;gap:12px;align-items:center;padding:16px;border-radius:14px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.8);font-size:14.5px}
-/* Motion: feature tiles, gallery, publishing cards */
-.feat div{position:relative;overflow:hidden;cursor:default}
-.feat div::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
-.feat.in div::after{animation:feat-sheen 1.1s calc(.35s + var(--i,0)*.06s) ease-out both}
-.feat .ic{transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .25s}
-.feat.in .ic{animation:feat-pop .6s calc(.2s + var(--i,0)*.06s) cubic-bezier(.3,1.6,.5,1) both}
-.feat div:hover,.pub li:hover{transform:translateY(-4px);background:rgba(255,255,255,.88);border-color:#fff;box-shadow:0 18px 34px -20px rgba(18,120,110,.55)}
-.feat div:hover::after{animation:feat-sheen .9s ease-out}
-.feat div:hover .ic{stroke:var(--teal);transform:scale(1.15) rotate(-6deg)}
-.pub li{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
-.gal-main{position:relative}
-.gal-main img.swap{animation:gal-in .55s cubic-bezier(.2,.8,.2,1)}
-.gal-th button{position:relative;transition:opacity .2s,border-color .2s,transform .25s,box-shadow .25s}
-.gal-th button:hover{transform:translateY(-3px);box-shadow:0 12px 22px -14px rgba(15,14,11,.45)}
-.gal-th button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--teal),#3aa0ff)}
-.gal-th.auto button[aria-pressed="true"]::after{animation:gal-prog 4.5s linear both}
-@keyframes feat-sheen{to{transform:translateX(110%)}}
-@keyframes feat-pop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
-@keyframes gal-in{from{opacity:.25;transform:scale(1.025)}to{opacity:1;transform:none}}
-@keyframes gal-prog{to{width:100%}}
-@media (prefers-reduced-motion:reduce){.feat div::after{display:none}.feat.in .ic,.gal-main img.swap,.gal-th.auto button::after{animation:none}.feat div:hover,.pub li:hover,.gal-th button:hover{transform:none}}
-.pub b{display:block;font-family:var(--display);font-size:16px}
-.pub small{color:var(--muted);font-size:13px}
-.ph-price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ph-price .pc ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px}
-.ph-price .pc li{display:flex;gap:8px;align-items:flex-start}
-.ph-price .pc li svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;color:var(--teal)}
-.ph-price .terms{margin-top:12px;font:500 11.5px var(--mono);color:var(--muted);line-height:1.5}
-.resp{width:100%;margin-top:22px;border-collapse:separate;border-spacing:0;font-size:14px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.8);border-radius:14px;overflow:hidden}
-.resp th,.resp td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
-.resp tr:last-child>*{border-bottom:0}
-.resp thead th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.resp tbody th{font-weight:600}
-.fine{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
-.scroll-x{overflow-x:auto}
-@media (max-width:1100px){.feat{grid-template-columns:repeat(3,1fr)}.gal-th{grid-template-columns:repeat(4,1fr)}.pub{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(4,1fr);row-gap:26px}.flow li:not(:last-child)::after,.flow li:not(:last-child)::before{display:none}}
-@media (max-width:920px){.ph-hero{padding:112px 0 40px}.ph-hero .grid{grid-template-columns:1fr;gap:32px}.ph-price{grid-template-columns:1fr}}
-@media (max-width:600px){.feat{grid-template-columns:1fr 1fr}.feat div{font-size:13px;padding:12px}.flow{grid-template-columns:repeat(2,1fr)}.pub{grid-template-columns:1fr}.ph-cta .btn{width:100%}.resp{min-width:520px}}
-</style>
+<link rel="stylesheet" href="/assets/pharmacy-solutions/discovery.css">
 </head>
-<body>
-<script>document.documentElement.classList.add('js')</script>
+<body class="discovery">
+<script src="/assets/config/site.js"></script>
+<script src="/assets/config/pharmacy-pricing.js"></script>
+<script src="/assets/js/xq-common.js"></script>
 <svg class="sprite" aria-hidden="true" focusable="false"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFD600"/><stop offset=".5" stop-color="#FF0069"/><stop offset="1" stop-color="#7638FA"/></linearGradient><clipPath id="xclip"><rect x="-5" y="33" width="130" height="34" rx="17" transform="rotate(38 60 50)"/><rect x="-5" y="33" width="130" height="34" rx="17" transform="rotate(-38 60 50)"/></clipPath><g id="xlogo"><rect x="-5" y="33" width="130" height="34" rx="17" transform="rotate(38 60 50)" fill="none" stroke="#17140d" stroke-width="10"/><rect x="-5" y="33" width="130" height="34" rx="17" transform="rotate(-38 60 50)" fill="none" stroke="#17140d" stroke-width="10"/><g clip-path="url(#xclip)"><rect width="60" height="50" fill="#12b3a4"/><rect x="60" width="60" height="50" fill="#ffc531"/><rect x="60" y="50" width="60" height="50" fill="#ff5b57"/><rect y="50" width="60" height="50" fill="#fff"/></g><path d="M28 80 C42 80,44 52,60 50 S80 22,92 20" fill="none" stroke="#17140d" stroke-width="4"/><circle cx="28" cy="80" r="7" fill="#fff" stroke="#17140d" stroke-width="4"/><circle cx="60" cy="50" r="7" fill="#fff" stroke="#17140d" stroke-width="4"/><circle cx="92" cy="20" r="7" fill="#fff" stroke="#17140d" stroke-width="4"/></g></defs><symbol id="xlsx" viewBox="0 0 24 24"><path d="M8 2h12a2 2 0 0 1 2 2v3.5H8z" fill="#33C481"/><path d="M8 7.5h14V12H8z" fill="#21A366"/><path d="M8 12h14v4.5H8z" fill="#107C41"/><path d="M8 16.5h14V20a2 2 0 0 1-2 2H8z" fill="#185C37"/><rect x="2" y="6" width="12" height="12" rx="1.6" fill="#107C41"/><path d="M5.3 9l5.4 6m0-6-5.4 6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></symbol><symbol id="waw" viewBox="0 0 24 24"><title>WhatsApp</title><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="wa" viewBox="0 0 24 24"><title>WhatsApp</title><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="ig" viewBox="0 0 24 24"><title>Instagram</title><path fill="url(#igGrad)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="meta" viewBox="0 0 24 24"><title>Meta</title><path fill="#0467DF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></symbol><symbol id="gads" viewBox="0 0 24 24"><title>Google Ads</title><path fill="#4285F4" d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"/></symbol><symbol id="google" viewBox="0 0 24 24"><title>Google</title><path fill="#4285F4" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol><symbol id="sheets" viewBox="0 0 24 24"><title>Google Sheets</title><path fill="#34A853" d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></symbol><symbol id="gcal" viewBox="0 0 24 24"><title>Google Calendar</title><path fill="#4285F4" d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></symbol><symbol id="gmail" viewBox="0 0 24 24"><title>Gmail</title><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="n8n" viewBox="0 0 24 24"><title>n8n</title><path fill="#EA4B71" d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></symbol><symbol id="cal" viewBox="0 0 24 24"><title>Cal.com</title><path fill="#292929" d="M2.408 14.488C1.035 14.488 0 13.4 0 12.058c0-1.346.982-2.443 2.408-2.443.758 0 1.282.233 1.691.765l-.66.55a1.343 1.343 0 0 0-1.03-.442c-.93 0-1.44.711-1.44 1.57 0 .86.559 1.557 1.44 1.557.413 0 .765-.147 1.043-.443l.651.573c-.391.51-.929.743-1.695.743zM6.948 10.913h.89v3.49h-.89v-.51c-.185.362-.493.604-1.083.604-.943 0-1.695-.82-1.695-1.826 0-1.007.752-1.825 1.695-1.825.585 0 .898.241 1.083.604zm.026 1.758c0-.546-.374-.998-.964-.998-.568 0-.938.457-.938.998 0 .528.37.998.938.998.586 0 .964-.456.964-.998zM8.467 9.503h.89v4.895h-.89zM9.752 13.937a.53.53 0 0 1 .542-.528c.313 0 .533.242.533.528a.527.527 0 0 1-.533.537.534.534 0 0 1-.542-.537zM14.23 13.839c-.33.403-.832.658-1.426.658a1.806 1.806 0 0 1-1.84-1.826c0-1.007.778-1.825 1.84-1.825.572 0 1.07.241 1.4.622l-.687.577c-.172-.215-.396-.376-.713-.376-.568 0-.938.456-.938.998 0 .541.37.997.938.997.343 0 .58-.179.757-.42zM14.305 12.671c0-1.007.78-1.825 1.84-1.825 1.061 0 1.84.818 1.84 1.825 0 1.007-.779 1.826-1.84 1.826-1.06-.005-1.84-.82-1.84-1.826zm2.778 0c0-.546-.37-.998-.938-.998-.568-.004-.937.452-.937.998 0 .542.37.998.937.998.568 0 .938-.456.938-.998zM24 12.269v2.13h-.89v-1.911c0-.604-.281-.864-.704-.864-.396 0-.678.197-.678.864v1.91h-.89v-1.91c0-.604-.285-.864-.704-.864-.396 0-.744.197-.744.864v1.91h-.89v-3.49h.89v.484c.185-.376.52-.564 1.035-.564.489 0 .898.241 1.123.649.224-.417.554-.65 1.153-.65.731.005 1.299.56 1.299 1.442z"/></symbol></svg>
 <div class="aurora" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><span class="grid"></span><span class="noise"></span></div>
 <header class="nav-wrap" id="navwrap">
   <nav class="nav container" aria-label="Main">
     <a href="/" class="brand" aria-label="Xalveriq home">
-      <svg viewBox="-6 -6 132 112" aria-hidden="true"><use href="/#xlogo"/></svg>
+      <svg viewBox="-6 -6 132 112" aria-hidden="true"><use href="#xlogo"/></svg>
       <span class="wordmark">Xalveriq</span>
     </a>
     <ul class="nav-links">
@@ -106,140 +37,343 @@
       <li><a href="/#industries">Industries</a></li>
       <li><a href="/#work">Work</a></li>
       <li><a href="/#playbook">Playbook</a></li>
-      <li><a href="/#pricing">Pricing</a></li>
-      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="/#contact" class="btn btn-ink btn-sm">Get free audit</a>
+    <button type="button" class="language js-only" id="language" lang="hi" aria-label="हिंदी में जानकारी">हिंदी</button>
+    <a href="#contact" class="btn btn-ink btn-sm">Request a quote</a>
     <button class="menu-btn" id="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
   </nav>
   <div class="mobile-menu" id="mmenu" hidden>
-    <a href="/#services">Services</a><a href="/#industries">Industries</a><a href="/#work">Work</a><a href="/#playbook">Playbook</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a>
-    <a href="/#contact" class="btn btn-ink">Get free audit</a>
+    <a href="/#services">Services</a><a href="/#industries">Industries</a><a href="/#work">Work</a><a href="/#playbook">Playbook</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a href="#contact" class="btn btn-ink">Request a quote</a>
   </div>
 </header>
-
-<main id="top">
-<section class="ph-hero">
-  <div class="container grid">
+<main>
+  <aside class="news"><b>UP FSDA</b> · Pharmacy website and stock disclosures · <a href="#fsda">Read the guidance ↓</a></aside>
+  <section class="intro container">
     <div>
-      <span class="eyebrow" style="--c:#12b3a4">Pharmacy Discovery</span>
-      <h1>Professional websites for pharmacies &amp; medical stores</h1>
-      <p class="lead">Pharmacy websites, medicine availability and digital inventory management.</p>
-      <div class="ph-cta">
-        <a class="btn btn-ink" href="/?industry=pharmacy&amp;need=demo#contact">Request Free Demo <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn" href="/?industry=pharmacy&amp;need=quote#contact">Request Quotation</a>
-        <a class="btn" href="https://xalveriq-pharmacy-demo.vercel.app/" target="_blank" rel="noopener">View Pharmacy Demo <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <p class="ph-sub">For independent medical stores · from ₹1,999/year · demo on Google Meet</p>
+      <span class="eyebrow">Pharmacy Discovery</span>
+      <h1>Help customers check <em>medicine availability</em> before they visit.</h1>
+      <p class="sub">Upload a stock file, review changes and publish a searchable list on your pharmacy’s website.</p>
+      <div class="ph-rate"><b><!--xq:start-->From ₹1,000/month + ₹1,499 one-time setup<!--/xq--></b><small>Basic hosting and domain cost extra.</small></div>
+      <div class="ph-actions"><a class="btn btn-ink" href="https://xalveriq-pharmacy-demo.vercel.app/" target="_blank" rel="noopener noreferrer">Try the sample store <span aria-hidden="true">↗</span></a><a class="btn" href="#pricing">Compare plans <span aria-hidden="true">↓</span></a><a data-local-owner hidden>Owner sign in</a></div>
     </div>
-    <div class="browser"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>fictional demo store</span></div><img src="/assets/pharmacy-solutions/pharmacy-home.jpg" alt="Homepage of a fictional demo pharmacy made with Pharmacy Discovery" width="1280" height="800" style="display:block;width:100%;height:auto" /></div>
-  </div>
-</section>
-
-<section class="section soft" id="workflow">
-  <div class="container">
-    <div class="head center reveal"><span class="eyebrow" style="--c:#ffc531">How it works</span><h2>From your billing software <span class="hl">to your customers.</span></h2></div>
-    <ol class="flow stagger"><li><span class="b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v11H2zM7 18h6M10 14v4"/></svg></span>Billing software export</li><li><span class="b"><svg class="ic brand" viewBox="0 0 24 24" aria-hidden="true"><use href="#xlsx"/></svg></span>Excel / CSV upload</li><li><span class="b"><svg class="ic brand" viewBox="-6 -6 132 112" aria-hidden="true"><use href="#xlogo"/></svg></span>Pharmacy Discovery</li><li><span class="b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l4 4 10-10"/></svg></span>Inventory validation</li><li><span class="b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V5zM7 10l2 2 4-4"/></svg></span>Owner approves and publishes</li><li><span class="b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 10h16M10 2c3 3 3 13 0 16M10 2c-3 3-3 13 0 16"/></svg></span>Public pharmacy website</li><li><span class="b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h2v2h-2zM16 16h2v2h-2zM12 16h2M16 12h2"/></svg></span>Medicine search and QR</li></ol>
-    <p class="flow-note">Workflow illustration · you upload an exported file; no direct billing-software connection</p>
-  </div>
-</section>
-
-<section class="section" id="features">
-  <div class="container">
-    <div class="head center reveal"><span class="eyebrow" style="--c:#ff5b57">Features</span><h2>Everything a medical store needs online.</h2></div>
-    <div class="feat stagger"><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 10h16M10 2c3 3 3 13 0 16M10 2c-3 3-3 13 0 16"/></svg>Pharmacy website</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM12.5 12.5 18 18"/></svg>Medicine availability search</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10v9H5zM7 9V6a3 3 0 0 1 6 0v3"/></svg>Secure owner dashboard</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6l7-4 7 4v8l-7 4-7-4zM3 6l7 4 7-4M10 10v8"/></svg>Inventory management</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 11h5M8 14h5"/></svg>Excel / CSV imports</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>Draft, preview, publish</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16v12H2zM5 8h4M5 11h6M13 7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>Drug licence details</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM3 18c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg>Registered pharmacist</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h2v2h-2zM16 16h2v2h-2zM12 16h2M16 12h2"/></svg>Printable QR posters</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 14V9a5 5 0 0 1 10 0v5l1.5 2h-13zM8.5 18h3"/></svg>Stock update reminders</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10a7 7 0 1 0 2-5M3 3v3.5h3.5M10 6v4l3 2"/></svg>Publication history</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h9M6.5 2v2M4 4c.5 3 2.5 5.5 5 6.5M9 4c-.5 3-2.5 5.5-5 6.5M11 18l3.5-8 3.5 8M12.2 15.5h4.6"/></svg>Hindi and English</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M14 2l4 4-8 8-4-4zM6 10l-3 3c-1 1-1 3 0 4s3 1 4 0l3-3"/></svg>Your own branding</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v5H3zM3 12h14v5H3zM6 5.5h.01M6 14.5h.01"/></svg>Custom domain and hosting</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM7.5 7.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M10 14.5h.01"/></svg>Support and training</div></div>
-  </div>
-</section>
-
-<section class="section soft" id="screens">
-  <div class="container">
-    <div class="head center reveal"><span class="eyebrow" style="--c:#3aa0ff">Screens</span><h2>The real application.</h2><p>Fictional store, sample data. <a href="https://xalveriq-pharmacy-demo.vercel.app/" target="_blank" rel="noopener">Try the live demo</a></p></div>
-    <figure class="gal-main reveal"><img id="gal-img" src="/assets/pharmacy-solutions/pharmacy-home.jpg" alt="Website" width="1280" height="800" /><figcaption id="gal-cap">Website · fictional demo store</figcaption></figure>
-    <div class="gal-th" role="group" aria-label="Choose a screen"><button type="button" data-src="/assets/pharmacy-solutions/pharmacy-home.jpg" data-cap="Website" aria-pressed="true"><img src="/assets/pharmacy-solutions/pharmacy-home.jpg" alt="" loading="lazy" decoding="async" width="160" height="100" /><span>Website</span></button><button type="button" data-src="/assets/pharmacy-solutions/pharmacy-mobile.jpg" data-cap="Mobile" aria-pressed="false"><img src="/assets/pharmacy-solutions/pharmacy-mobile.jpg" alt="" loading="lazy" decoding="async" width="160" height="100" /><span>Mobile</span></button><button type="button" data-src="/assets/pharmacy-solutions/pharmacy-directory.jpg" data-cap="Medicine directory" aria-pressed="false"><img src="/assets/pharmacy-solutions/pharmacy-directory.jpg" alt="" loading="lazy" decoding="async" width="160" height="100" /><span>Medicine directory</span></button><button type="button" data-src="/assets/pharmacy-solutions/pharmacy-licence.jpg" data-cap="Licence and pharmacist" aria-pressed="false"><img src="/assets/pharmacy-solutions/pharmacy-licence.jpg" alt="" loading="lazy" decoding="async" width="160" height="100" /><span>Licence and pharmacist</span></button><button type="button" data-src="/assets/pharmacy-solutions/dashboard-overview.jpg" data-cap="Owner dashboard" aria-pressed="false"><img src="/assets/pharmacy-solutions/dashboard-overview.jpg" alt="" loading="lazy" decoding="async" width="160" height="100" /><span>Owner dashboard</span></button><button type="button" data-src="/assets/pharmacy-solutions/dashboard-import-preview.jpg" data-cap="Excel upload" aria-pressed="false"><img src="/assets/pharmacy-solutions/dashboard-import-preview.jpg" alt="" loading="lazy" decoding="async" width="160" height="100" /><span>Excel upload</span></button><button type="button" data-src="/assets/pharmacy-solutions/dashboard-history.jpg" data-cap="Publication history" aria-pressed="false"><img src="/assets/pharmacy-solutions/dashboard-history.jpg" alt="" loading="lazy" decoding="async" width="160" height="100" /><span>Publication history</span></button><button type="button" data-src="/assets/pharmacy-solutions/qr-poster.jpg" data-cap="QR poster" aria-pressed="false"><img src="/assets/pharmacy-solutions/qr-poster.jpg" alt="" loading="lazy" decoding="async" width="160" height="100" /><span>QR poster</span></button></div>
-  </div>
-</section>
-
-<section class="section" id="publishing">
-  <div class="container">
-    <div class="head center reveal"><span class="eyebrow" style="--c:#12b3a4">Publishing</span><h2>Nothing goes public <span class="hl hl-teal">until you approve it.</span></h2></div>
-    <ol class="pub stagger">
-      <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M3 13v4h14v-4"/></svg><div><b>Upload</b><small>Excel or CSV</small></div></li>
-      <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><div><b>Review</b><small>Private draft</small></div></li>
-      <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 10h16M10 2c3 3 3 13 0 16M10 2c-3 3-3 13 0 16"/></svg><div><b>Publish</b><small>One click</small></div></li>
-      <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10a7 7 0 1 0 2-5M3 3v3.5h3.5M10 6v4l3 2"/></svg><div><b>Roll back</b><small>Any earlier version</small></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section soft" id="pricing">
-  <div class="container">
-    <div class="head center reveal"><span class="eyebrow" style="--c:#ff5b57">Pricing</span><h2>Simple yearly plans.</h2></div>
-    <div class="ph-price stagger">
-      <article class="pc" style="--c:#ffc531"><h3>Starter</h3><div class="amt">₹1,999<small>per year</small></div><ul><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Website and medicine search</span></li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Owner dashboard and QR poster</span></li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Limited support</span></li></ul><p class="terms">Custom domain extra</p><a href="/?industry=pharmacy&amp;need=quote#contact">Request quotation <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-      <article class="pc hot" style="--c:#12b3a4"><span class="badge">Recommended</span><h3>Standard</h3><div class="amt">₹3,999<small>first year</small></div><ul><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything in Starter</span></li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One .in domain included</span></li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Onboarding and basic support</span></li></ul><p class="terms">₹2,400 advance + ₹1,599 before launch · renews at ₹2,499/year</p><a href="/?industry=pharmacy&amp;need=quote#contact">Request quotation <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-      <article class="pc" style="--c:#17140d"><h3>Managed</h3><div class="amt">₹8,999<small>per year</small></div><ul><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything in Standard</span></li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We help update your stock</span></li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Extended support</span></li></ul><p class="terms">Within agreed limits</p><a href="/?industry=pharmacy&amp;need=quote#contact">Request quotation <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-    </div>
-    <div class="scroll-x reveal"><table class="resp"><thead><tr><th scope="col">Who handles what</th><th scope="col">Starter</th><th scope="col">Standard</th><th scope="col">Managed</th></tr></thead><tbody><tr><th scope="row">Hosting</th><td>Included, within limits</td><td>Included, within limits</td><td>Included, within limits</td></tr><tr><th scope="row">Domain</th><td>Extra</td><td>One .in domain</td><td>One .in domain</td></tr><tr><th scope="row">Stock updates</th><td>You</td><td>You</td><td>You, with our help</td></tr><tr><th scope="row">Support</th><td>Limited</td><td>Basic</td><td>Extended</td></tr><tr><th scope="row">Training</th><td>Video call</td><td>Onboarding</td><td>Onboarding</td></tr></tbody></table></div>
-    <p class="fine">Taxes extra if applicable. Anything outside the plan is quoted before we start. No online payment on this website.</p>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="container">
-    <div class="head center reveal"><span class="eyebrow" style="--c:#12b3a4">FAQ</span><h2>Questions</h2></div>
-    <div class="faq stagger"><details><summary>Does it connect to my billing software?<i></i></summary><p>You export your stock as Excel or CSV and upload it. There is no direct billing-software connection.</p></details><details><summary>Can customers buy medicines?<i></i></summary><p>No. Customers check availability and contact your store. No orders, prescriptions or medical advice.</p></details><details><summary>Are quantities shown publicly?<i></i></summary><p>No. Customers see Available, Limited or Out of stock, and only after you publish.</p></details><details><summary>Does this make my store compliant?<i></i></summary><p>No. It shows the details you provide. Rules can change, so confirm what applies to your store. We are not affiliated with any government body.</p></details><details><summary>What does the audit check?<i></i></summary><p>Your current website, medicine availability, public store details, how you update stock, and mobile use. It is free.</p></details></div>
-  </div>
-</section>
-
-<section class="section" id="contact" style="padding-top:0">
-  <div class="container">
-    <div class="cta-card reveal">
+    <figure class="stage">
       <div class="dots" aria-hidden="true"></div>
-      <div><span class="eyebrow" style="--c:#ffc531">Free</span><h2>See it for your store.</h2><p class="lead">Free demo on Google Meet, or a free Pharmacy Website Audit.</p></div>
-      <div class="direct" style="margin-top:0">
-        <a class="btn btn-wa" href="/?industry=pharmacy&amp;need=demo#contact"><svg class="lg"><use href="#waw"/></svg>Request Free Demo</a>
-        <a class="btn btn-ghost-d" href="/?industry=pharmacy&amp;need=audit#contact">Free Pharmacy Audit</a>
-        <a class="btn btn-ghost-d" href="/?industry=pharmacy&amp;need=quote#contact">Request Quotation</a>
+      <div class="halo"></div>
+      <img class="poster" src="/assets/pharmacy-solutions/qr-poster.jpg" width="560" height="629" alt="Counter QR poster for Sharma Medical Store, a fictional pharmacy">
+      <img class="handset" src="/assets/pharmacy-solutions/example-search.jpg?v=2" width="780" height="1680" alt="Sample mobile results with stock status, active ingredient details, and prices" fetchpriority="high">
+      <figcaption>Fictional sample store · Demo data</figcaption>
+    </figure>
+  </section>
+  <section id="fsda" class="band container fsda-guide" aria-labelledby="fsda-title">
+    <div><span class="eyebrow">Uttar Pradesh · 24 November 2026</span>
+    <h2 id="fsda-title">UP FSDA pharmacy guidance</h2>
+    <p>The state’s press release explains the FSDA order of 1 October 2026. It covers public pharmacy information, weekly stock updates and additional price disclosures for certain hospital pharmacies.</p>
+    <a class="text-link" href="https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_3c9436ef-2fba-4503-9d72-81340ec9eba5.pdf#page=2" target="_blank" rel="noopener">Read the government update ↗</a></div>
+    <div><h3>At the pharmacy counter</h3><p>Publish licence and pharmacist details alongside the weekly stock list. Xalveriq gives your team an approval step and a printable QR poster that opens your public catalogue.</p>
+    <h3>For hospital pharmacies</h3><p>The release discusses PTR and PTC disclosure where inpatients have limited purchasing options. Configured Enterprise counters can publish approved prices with the pack or unit and effective date.</p></div>
+  </section>
+  <section class="soft band" id="type">
+    <div class="container split">
+      <div><h2>Choose your pharmacy type</h2>
+        <div class="switch js-only" role="tablist" aria-label="Pharmacy type">
+          <button type="button" id="retail" role="tab" aria-controls="retail-info" aria-selected="true">Retail Pharmacy</button>
+          <button type="button" id="hospital" role="tab" aria-controls="hospital-info" aria-selected="false" tabindex="-1">Hospital Pharmacy</button>
+        </div>
+      </div>
+      <div>
+        <div id="retail-info" role="tabpanel" aria-labelledby="retail" tabindex="0"><p>Retail customers scan your counter QR to search stock, check the last publication date and see your licence and pharmacist details.</p></div>
+        <div id="hospital-info" role="tabpanel" aria-labelledby="hospital" tabindex="0"><p>Hospital teams can discuss departmental counters and authorised price publication. Enterprise includes branch and PTR/PTC tools, subject to configuration.</p></div>
+        <label class="check js-only"><input type="checkbox" id="disclosure"> I need PTR/PTC publication tools (Enterprise only)</label>
+        <small>Changing pharmacy type never changes your price.</small>
+        <p class="review" role="status" id="review"></p>
       </div>
     </div>
-    <p class="fine">No medicine sales, prescriptions, medical advice or patient records. Xalveriq is an independent software provider, not affiliated with any government body.</p>
+  </section>
+  <section class="band container" id="workflow">
+    <span class="eyebrow">How it works</span>
+    <h2>From stock file to shop counter</h2>
+    <div class="three steps">
+      <article><h3>Upload Excel or CSV</h3><p>Export a file from your billing software and upload it. Direct sync needs a compatible integration.</p></article>
+      <article><h3>Review changes</h3><p>Check quantities and fix rejected rows. The owner decides which changes are ready.</p></article>
+      <article><h3>Publish and share</h3><p>Approve the list, publish it and display the QR poster at your counter.</p></article>
+    </div>
+    <div id="screens" class="three gallery">
+      <figure><a href="/assets/pharmacy-solutions/example-search.jpg?v=2"><img src="/assets/pharmacy-solutions/example-search.jpg?v=2" loading="lazy" decoding="async" width="780" height="1680" alt="Mobile search showing Albendazole results with active ingredient class, description, and pricing"></a><figcaption>Mobile search · Active-ingredient details</figcaption></figure>
+      <figure><a href="/assets/pharmacy-solutions/example-import.jpg"><img src="/assets/pharmacy-solutions/example-import.jpg" loading="lazy" decoding="async" width="1620" height="792" alt="Import preview with two invalid rows and three ready to apply"></a><figcaption>Import review · Two rows rejected</figcaption></figure>
+      <figure><a href="/assets/pharmacy-solutions/qr-poster.jpg"><img src="/assets/pharmacy-solutions/qr-poster.jpg" loading="lazy" decoding="async" width="560" height="629" alt="Printable demo poster with QR code and public address"></a><figcaption>Counter QR · Print preview</figcaption></figure>
+      <figure class="gallery-wide"><a href="/assets/pharmacy-solutions/example-storefront.jpg?v=2"><img src="/assets/pharmacy-solutions/example-storefront.jpg?v=2" loading="lazy" decoding="async" width="1600" height="1000" alt="Desktop preview of Sharma Medical Store — Demo on a crisp white glassy theme"></a><figcaption>Desktop storefront · Crisp white glassy theme (Sharma Medical Store — Demo)</figcaption></figure>
+    </div>
+    <dialog id="viewer" aria-labelledby="caption"><div><strong id="caption"></strong><button type="button" class="btn btn-sm" id="close" autofocus>Close</button></div><img id="large" alt=""><div><button id="prev" class="btn btn-sm">← Previous</button><button id="next" class="btn btn-sm">Next →</button></div></dialog>
+  </section>
+  <section id="pricing" class="band soft">
+    <div class="container">
+      <span class="eyebrow">For new enquiries</span>
+      <h2>Compare pharmacy plans</h2>
+      <p class="sub">Every plan includes your website, owner portal, inventory, medicine and composition search, QR poster and <strong>free custom logo design and integration.</strong></p>
+      <p id="legacy" class="notice" hidden>This plan link is outdated or invalid. Choose a current plan for a new estimate. Signed quotes and existing agreements stay unchanged.</p>
+      <div class="three tiers"><!--xq:cards--><article class="tier basic" data-tier="basic">
+  <h3>Basic</h3>
+  <p class="cost">₹1,000<small>/month</small></p>
+  <p>+ ₹1,499 one-time setup</p>
+  <ul><li>Hosting and domain extra</li><li>Template Excel upload</li><li>English</li></ul>
+  <button type="button" class="btn js-only" aria-pressed="false" data-plan="basic">Choose Basic</button>
+</article>
+<article class="tier professional" data-tier="professional">
+  <h3>Professional</h3><b class="recommend">Recommended</b>
+  <p class="cost">₹2,999<small>/month</small></p>
+  <p>+ ₹2,999 one-time setup</p>
+  <ul><li>Hosting and domain included</li><li>Advanced Excel upload</li><li>WhatsApp owner reminders</li><li>Hindi &amp; English</li><li>Basic analytics</li></ul>
+  <button type="button" class="btn js-only" aria-pressed="false" data-plan="professional">Choose Professional</button>
+</article>
+<article class="tier enterprise" data-tier="enterprise">
+  <h3>Enterprise</h3>
+  <p class="cost">₹9,999<small>/month</small></p>
+  <p>+ ₹7,999 one-time setup</p>
+  <ul><li>Hosting and domain included</li><li>Advanced Excel upload</li><li>WhatsApp owner reminders</li><li>Hindi &amp; English</li><li>Advanced analytics</li><li>PTR/PTC publication tools</li><li>Multiple branches</li></ul>
+  <button type="button" class="btn js-only" aria-pressed="false" data-plan="enterprise">Choose Enterprise</button>
+</article><!--/xq--></div>
+      <p class="fine js-only"><a class="jump" href="#estimate">See your estimate ↓</a> &nbsp; · &nbsp; <a href="#maintenance">Optional managed edits</a></p>
+      <div class="scroll-table" role="region" aria-label="Plan comparison. Scroll horizontally to see all plans." tabindex="0">
+        <table><caption>Compare included features</caption><!--xq:comparison--><thead><tr><th scope="col">Features</th><th scope="col">Basic</th>
+<th scope="col">Professional</th>
+<th scope="col">Enterprise</th></tr></thead><tbody><tr><th scope="row">Website, owner portal and inventory</th><td>Included</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Medicine and composition search</th><td>Included</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Counter QR poster</th><td>Included</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Licence, pharmacist details and map</th><td>Included</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Mobile layout, onboarding and standard support</th><td>Included</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Custom logo design and integration</th><td>Free</td><td>Free</td><td>Free</td></tr>
+<tr><th scope="row">Hosting</th><td>Extra</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">One standard custom domain</th><td>Extra</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Excel file upload</th><td>Template</td><td>Advanced</td><td>Advanced</td></tr>
+<tr><th scope="row">WhatsApp owner reminders</th><td>No</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Store languages</th><td>English</td><td>Hindi &amp; English</td><td>Hindi &amp; English</td></tr>
+<tr><th scope="row">Owner analytics</th><td>None</td><td>Basic</td><td>Advanced</td></tr>
+<tr><th scope="row">PTR/PTC publication tools</th><td>No</td><td>No</td><td>Included</td></tr>
+<tr><th scope="row">Multiple branches</th><td>No</td><td>No</td><td>Included</td></tr></tbody><!--/xq--></table>
+      </div>
+      <p class="fine">Included features describe your scope. We confirm readiness at onboarding. Reminders need provider setup and consent. Advanced imports, analytics, branch and publication tools require configuration and testing before use.</p>
+      <p class="fine">Xalveriq is an independent software provider. The pharmacy verifies its details, determines applicable disclosures and approves stock updates. A subscription does not guarantee regulatory approval.</p>
+      <div class="care" id="maintenance">
+        <label class="check"><input class="js-only" id="edits" type="checkbox"><strong>Optional managed edits · <!--xq:maintenance-->₹1,000/month<!--/xq--></strong></label>
+        <p>Update your own stock at no extra cost. Bug fixes and core support stay included. For help with minor edits and your inventory files, request up to four changes and two hours total per month, subject to written scope. You approve every publication. We don’t audit or automatically verify stock.</p>
+      </div>
+      <noscript><p><a href="#contact">Request a written quote</a> with your plan, pharmacy type and any extras.</p></noscript>
+    </div>
+  </section>
+  <section class="band container" id="custom">
+    <span class="eyebrow">Optional modules</span><h2>What else do you need?</h2>
+    <p class="sub">These are planned options for discussion. Requests go into your brief, with prices confirmed separately. Nothing here increases your estimate.</p>
+    <div class="filters js-only" role="group" aria-label="Filter planned modules"></div>
+    <div id="modules"><!--xq:catalogue--><section class="module-group" data-group="0"><h3>Stock</h3><div class="modules"><article><h4>Expiry and supplier returns</h4><p>Track batches nearing expiry and supplier credit notes.</p>
+    <button class="js-only" type="button" data-module="expiry" aria-pressed="false" aria-label="Discuss requirements for Expiry and supplier returns">Discuss requirements</button></article>
+<article><h4>Medicine rack locator</h4><p>Help staff find the right shelf.</p>
+    <button class="js-only" type="button" data-module="rack" aria-pressed="false" aria-label="Discuss requirements for Medicine rack locator">Discuss requirements</button></article>
+<article><h4>Replenishment</h4><p>Draft purchase suggestions from verified sales.</p>
+    <button class="js-only" type="button" data-module="replenishment" aria-pressed="false" aria-label="Discuss requirements for Replenishment">Discuss requirements</button></article>
+<article><h4>Barcode stock count</h4><p>Compare a physical count with recorded stock.</p>
+    <button class="js-only" type="button" data-module="barcode" aria-pressed="false" aria-label="Discuss requirements for Barcode stock count">Discuss requirements</button></article>
+<article><h4>Slow-moving stock</h4><p>Find idle stock using sales history.</p>
+    <button class="js-only" type="button" data-module="slow" aria-pressed="false" aria-label="Discuss requirements for Slow-moving stock">Discuss requirements</button></article>
+<article><h4>Branch stock optimisation</h4><p>Suggest transfers beyond included branch management.</p>
+    <button class="js-only" type="button" data-module="optimisation" aria-pressed="false" aria-label="Discuss requirements for Branch stock optimisation">Discuss requirements</button></article></div></section>
+<section class="module-group" data-group="1"><h3>Suppliers</h3><div class="modules"><article><h4>Supplier comparison</h4><p>Compare private purchase costs and supplier schemes.</p>
+    <button class="js-only" type="button" data-module="supplier" aria-pressed="false" aria-label="Discuss requirements for Supplier comparison">Discuss requirements</button></article>
+<article><h4>Batch safety notices</h4><p>Flag official notices for pharmacist review.</p>
+    <button class="js-only" type="button" data-module="safety" aria-pressed="false" aria-label="Discuss requirements for Batch safety notices">Discuss requirements</button></article>
+<article><h4>Invoice extraction</h4><p>Review supplier invoice imports before applying them. Usage costs may apply.</p>
+    <button class="js-only" type="button" data-module="invoice" aria-pressed="false" aria-label="Discuss requirements for Invoice extraction">Discuss requirements</button></article></div></section>
+<section class="module-group" data-group="2"><h3>Hospital</h3><div class="modules"><article><h4>Appointments</h4><p>Manage doctor schedules and booking slots.</p>
+    <button class="js-only" type="button" data-module="appointments" aria-pressed="false" aria-label="Discuss requirements for Appointments">Discuss requirements</button></article>
+<article><h4>Queue tokens</h4><p>Display anonymous tokens at the counter.</p>
+    <button class="js-only" type="button" data-module="queue" aria-pressed="false" aria-label="Discuss requirements for Queue tokens">Discuss requirements</button></article>
+<article><h4>Department inventory</h4><p>Keep separate inventories for pharmacy stores.</p>
+    <button class="js-only" type="button" data-module="department" aria-pressed="false" aria-label="Discuss requirements for Department inventory">Discuss requirements</button></article>
+<article><h4>Ward requests</h4><p>Record issues, returns and approvals.</p>
+    <button class="js-only" type="button" data-module="ward" aria-pressed="false" aria-label="Discuss requirements for Ward requests">Discuss requirements</button></article>
+<article><h4>Bed status</h4><p>Share hospital-approved bed updates.</p>
+    <button class="js-only" type="button" data-module="beds" aria-pressed="false" aria-label="Discuss requirements for Bed status">Discuss requirements</button></article>
+<article><h4>Ambulance requests</h4><p>Route requests to a staffed dispatch desk only.</p>
+    <button class="js-only" type="button" data-module="ambulance" aria-pressed="false" aria-label="Discuss requirements for Ambulance requests">Discuss requirements</button></article></div></section>
+<section class="module-group" data-group="3"><h3>Integrations</h3><div class="modules"><article><h4>Hospital system connector</h4><p>Review vendor access and security first.</p>
+    <button class="js-only" type="button" data-module="hospital-system" aria-pressed="false" aria-label="Discuss requirements for Hospital system connector">Discuss requirements</button></article>
+<article><h4>WhatsApp workflows</h4><p>Scope custom staff workflows, templates and integrations separately.</p>
+    <button class="js-only" type="button" data-module="whatsapp" aria-pressed="false" aria-label="Discuss requirements for WhatsApp workflows">Discuss requirements</button></article>
+<article><h4>Sheets or Excel Online</h4><p>Record callback enquiries with consent only.</p>
+    <button class="js-only" type="button" data-module="sheets" aria-pressed="false" aria-label="Discuss requirements for Sheets or Excel Online">Discuss requirements</button></article>
+<article><h4>Billing software connector</h4><p>Check vendor approval and compatibility for direct sync.</p>
+    <button class="js-only" type="button" data-module="billing" aria-pressed="false" aria-label="Discuss requirements for Billing software connector">Discuss requirements</button></article>
+<article><h4>Delivery tools</h4><p>Disabled pending operational and legal review.</p>
+    <button class="js-only" type="button" data-module="delivery" aria-pressed="false" aria-label="Discuss requirements for Delivery tools">Discuss requirements</button></article></div></section><!--/xq--></div>
+    <p class="fine">Managed WhatsApp is custom-quoted by workflow, users, provider, message category and volume. Client-funded usage is itemised separately. No patient or prescription workflows or restricted-goods promotions. Enterprise integrations require scope and security review.</p>
+    <a class="jump js-only" href="#estimate">View estimate ↓</a>
+  </section>
+  <section class="band soft js-only" id="estimate">
+    <div class="container">
+      <h2>Your estimate</h2>
+      <div id="choose" hidden><a href="#pricing">Choose a current plan to calculate a new estimate</a></div>
+      <div id="totals">
+        <div class="split quote">
+          <div><h3 id="selection"></h3><a href="#pricing">Change plan</a> · <a href="#type">Change pharmacy type</a>
+            <dl class="bill" id="amounts">
+              <div><dt>First month</dt><dd><span id="first-cost"></span><small>Includes setup</small></dd></div>
+              <div><dt>Then each month</dt><dd><span id="next-cost"></span><small id="care-note"></small></dd></div>
+            </dl>
+            <details><summary>View cost breakdown</summary>
+              <dl id="line-items"></dl>
+              <p class="fine">The 12-month example is for planning only. From month 13, the same monthly rate continues if your plan and rates stay unchanged.</p>
+            </details>
+          </div>
+          <div class="separate"><h3>Quoted separately</h3><ul id="pending"></ul><div id="remove"></div>
+            <p class="fine">We’ll confirm any extra costs in writing before you decide. No payment or automatic sign-up here.</p>
+            <details><summary>What the written quote covers</summary><p class="fine">Domain renewals, hosting limits, messaging allowances and overages. No tax has been added. Existing signed quotes stay unchanged.</p></details>
+          </div>
+        </div>
+        <div class="ph-actions">
+          <a class="btn btn-ink" id="request" href="/?industry=pharmacy&amp;need=quote#contact">Request written quote</a>
+          <a class="btn" id="meet" href="/?industry=pharmacy&amp;need=demo#contact">Book a Google Meet demo</a>
+          <button id="download" class="file-action" aria-describedby="format">Download estimate</button>
+          <button id="print" class="file-action">Print / Save PDF</button>
+        </div>
+        <small id="format">Download as HTML or save a PDF for your records. We’ll confirm demo times by reply.</small>
+      </div>
+    </div>
+  </section>
+  <section class="band container" id="faq">
+    <div class="faq"><h2>Common questions</h2>
+      <details><summary>What do I pay at setup?<i aria-hidden="true"></i></summary><p>Setup is a one-time charge. The initial subtotal includes setup and your first monthly payment. Subsequent months include only recurring items at unchanged rates. There is no 12-month commitment here.</p></details>
+      <details><summary>Can I update stock without maintenance?<i aria-hidden="true"></i></summary><p>Yes. Self-service edits, core support and bug fixes remain included. Optional managed edits cover staff time for minor changes and files you provide. You approve publication.</p></details>
+      <details><summary>How do hosting and renewals work?<i aria-hidden="true"></i></summary><p>Basic hosting and domain cost extra and are quoted before payment. Professional and Enterprise include hosting and one standard custom domain. Your written quote describes renewal arrangements, hosting limits, message allowances and overages.</p></details>
+      <details><summary>Does a billing export sync automatically?<i aria-hidden="true"></i></summary><p>No. Upload the exported Excel or CSV file each time. Direct sync requires a separately reviewed, vendor-approved integration.</p></details>
+      <details><summary>How current is the stock list?<i aria-hidden="true"></i></summary><p>It reflects the last approved publication. Stock may change between updates. Customers should confirm availability with the pharmacy.</p></details>
+      <details><summary>What about hospital disclosures?<i aria-hidden="true"></i></summary><p>The pharmacy decides which disclosures apply and authorises prices. Enterprise includes PTR/PTC publication and branch tools, subject to configuration. Department inventory is a separate request.</p></details>
+      <details><summary>What information stays private?<i aria-hidden="true"></i></summary><p>Keep supplier costs and internal files out of public fields. Review the public list before publishing. We ask for business details only. This service does not sell medicines online or collect prescriptions or patient records.</p></details>
+      <details><summary>What do we receive at onboarding?<i aria-hidden="true"></i></summary><p>We review your approved details, set up the website and portal, walk through the stock template and provide a QR poster. We document any pending configuration before launch.</p></details>
+      <details><summary>How do I cancel?<i aria-hidden="true"></i></summary><p>Contact Xalveriq in writing using the contact section below. The written agreement sets notice periods, refunds and service levels. Existing signed terms remain in effect.</p></details>
+    </div>
+  </section>
+  <section id="contact" class="container"><!--xq:contact--><div class="ph-contact">
+  <div><span class="eyebrow" style="--c:var(--teal)">Pharmacy Discovery</span>
+    <h2 id="ph-heading">Request a pharmacy quote</h2>
+    <p id="ph-summary" class="js-only"></p>
+    <a id="ph-edit" href="/industries/pharmacy/#pricing">Compare or change plans</a>
+    <p>Prepare a draft, then copy it into WhatsApp. Nothing is sent until you send it yourself.</p>
+    <div class="ph-actions"><a class="btn btn-sm" href="tel:+919370461591">Call Xalveriq</a>
+    <a class="btn btn-sm" href="https://wa.me/919370461591" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
   </div>
-</section>
+  <form id="ph-form" class="form js-only" novalidate>
+    <div class="form-body">
+      <label>I'm interested in<select name="need"><option value="quote">Request a pharmacy quote</option><option value="demo">Book a pharmacy demo</option></select></label>
+      <div class="row2"><label>Pharmacy name<input name="business" required autocomplete="organization" maxlength="100"></label>
+      <label>City (Uttar Pradesh)<select name="city" required autocomplete="address-level2">
+        <option value="">Select city / district</option>
+        <option value="Agra">Agra</option>
+        <option value="Aligarh">Aligarh</option>
+        <option value="Ambedkar Nagar">Ambedkar Nagar</option>
+        <option value="Amethi">Amethi</option>
+        <option value="Amroha">Amroha</option>
+        <option value="Auraiya">Auraiya</option>
+        <option value="Ayodhya (Faizabad)">Ayodhya (Faizabad)</option>
+        <option value="Azamgarh">Azamgarh</option>
+        <option value="Baghpat">Baghpat</option>
+        <option value="Bahraich">Bahraich</option>
+        <option value="Ballia">Ballia</option>
+        <option value="Balrampur">Balrampur</option>
+        <option value="Banda">Banda</option>
+        <option value="Barabanki">Barabanki</option>
+        <option value="Bareilly">Bareilly</option>
+        <option value="Basti">Basti</option>
+        <option value="Bhadohi (Sant Ravidas Nagar)">Bhadohi (Sant Ravidas Nagar)</option>
+        <option value="Bijnor">Bijnor</option>
+        <option value="Budaun">Budaun</option>
+        <option value="Bulandshahr">Bulandshahr</option>
+        <option value="Chandauli">Chandauli</option>
+        <option value="Chitrakoot">Chitrakoot</option>
+        <option value="Deoria">Deoria</option>
+        <option value="Etah">Etah</option>
+        <option value="Etawah">Etawah</option>
+        <option value="Farrukhabad">Farrukhabad</option>
+        <option value="Fatehpur">Fatehpur</option>
+        <option value="Firozabad">Firozabad</option>
+        <option value="Gautam Buddha Nagar (Noida)">Gautam Buddha Nagar (Noida)</option>
+        <option value="Ghaziabad">Ghaziabad</option>
+        <option value="Ghazipur">Ghazipur</option>
+        <option value="Gonda">Gonda</option>
+        <option value="Gorakhpur">Gorakhpur</option>
+        <option value="Hamirpur">Hamirpur</option>
+        <option value="Hapur">Hapur</option>
+        <option value="Hardoi">Hardoi</option>
+        <option value="Hathras">Hathras</option>
+        <option value="Jalaun">Jalaun</option>
+        <option value="Jaunpur">Jaunpur</option>
+        <option value="Jhansi">Jhansi</option>
+        <option value="Kannauj">Kannauj</option>
+        <option value="Kanpur Dehat">Kanpur Dehat</option>
+        <option value="Kanpur Nagar">Kanpur Nagar</option>
+        <option value="Kasganj">Kasganj</option>
+        <option value="Kaushambi">Kaushambi</option>
+        <option value="Kushinagar (Padrauna)">Kushinagar (Padrauna)</option>
+        <option value="Lakhimpur Kheri">Lakhimpur Kheri</option>
+        <option value="Lalitpur">Lalitpur</option>
+        <option value="Lucknow">Lucknow</option>
+        <option value="Maharajganj">Maharajganj</option>
+        <option value="Mahoba">Mahoba</option>
+        <option value="Mainpuri">Mainpuri</option>
+        <option value="Mathura">Mathura</option>
+        <option value="Mau">Mau</option>
+        <option value="Meerut">Meerut</option>
+        <option value="Mirzapur">Mirzapur</option>
+        <option value="Moradabad">Moradabad</option>
+        <option value="Muzaffarnagar">Muzaffarnagar</option>
+        <option value="Pilibhit">Pilibhit</option>
+        <option value="Pratapgarh">Pratapgarh</option>
+        <option value="Prayagraj (Allahabad)">Prayagraj (Allahabad)</option>
+        <option value="Raebareli">Raebareli</option>
+        <option value="Rampur">Rampur</option>
+        <option value="Saharanpur">Saharanpur</option>
+        <option value="Sambhal">Sambhal</option>
+        <option value="Sant Kabir Nagar">Sant Kabir Nagar</option>
+        <option value="Shahjahanpur">Shahjahanpur</option>
+        <option value="Shamli">Shamli</option>
+        <option value="Shravasti">Shravasti</option>
+        <option value="Siddharthnagar">Siddharthnagar</option>
+        <option value="Sitapur">Sitapur</option>
+        <option value="Sonbhadra">Sonbhadra</option>
+        <option value="Sultanpur">Sultanpur</option>
+        <option value="Unnao">Unnao</option>
+        <option value="Varanasi">Varanasi</option>
+      </select></label></div>
+      <div class="row2"><label>Contact person<input name="person" required autocomplete="name" maxlength="80"></label>
+      <label>Reply by<select name="method"><option>WhatsApp message</option><option>WhatsApp call</option></select></label></div>
+      <label>Business details (optional)<textarea name="notes" rows="2" maxlength="400" aria-describedby="private"></textarea></label>
+      <small id="private">Business information only. Leave out patient details, prescriptions and medicine records.</small>
+      <label class="check"><input name="consent" type="checkbox" required> I agree that Xalveriq may reply about this enquiry using the method above on the number I message from.</label>
+      <button type="submit" class="btn btn-ink">Prepare WhatsApp draft</button>
+      <div id="draft-result" hidden>
+        <label>Review your unsent draft<textarea id="draft-text" readonly rows="7"></textarea></label>
+        <div class="ph-actions"><button class="btn btn-sm" type="button" id="draft-copy">Copy draft</button><button id="draft-save" class="btn btn-sm" type="button">Download draft</button><a id="draft-send" class="btn btn-ink btn-sm" href="https://wa.me/919370461591" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+        <small role="status" id="copy-status"></small>
+      </div>
+    </div>
+  </form>
+</div><!--/xq--></section>
+  <div role="status" class="announce" id="announce"></div>
 </main>
 
 <footer>
   <div class="container foot">
-    <a href="/" class="brand"><svg viewBox="-6 -6 132 112" aria-hidden="true"><use href="/#xlogo"/></svg><span class="wordmark" style="font-size:19px">Xalveriq</span></a>
+    <a href="/" class="brand"><svg viewBox="-6 -6 132 112" aria-hidden="true"><use href="#xlogo"/></svg><span class="wordmark" style="font-size:19px">Xalveriq</span></a>
     <p>Business automation, WhatsApp CRM and websites. Remote-first, across India.</p>
-    <a href="/#services">Services</a><a href="/industries/pharmacy/">Pharmacy Discovery</a><a href="/#pricing">Pricing</a><a href="/#contact">Contact</a>
+    <a href="/#services">Services</a><a href="/industries/pharmacy/">Pharmacy Discovery</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="/terms/">Terms</a>
     <span>&copy; <span id="yr">2026</span> Xalveriq</span>
   </div>
   <div class="container wm">buildxharshal</div>
 </footer>
-
-<script>
-// Same WhatsApp number as CONFIG in /index.html. Keep both in sync.
-const WHATSAPP = '919370461591';
-document.querySelectorAll('.wa-link').forEach(a=>{a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi Xalveriq, I would like a free demo of Pharmacy Discovery.');a.target='_blank';a.rel='noopener'});
-const nav=document.getElementById('navwrap');
-const onScroll=()=>nav.classList.toggle('scrolled',scrollY>10);
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-const mb=document.getElementById('menubtn'),mm=document.getElementById('mmenu');
-mb.addEventListener('click',()=>{const o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',String(o))});
-mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.hidden=true;mb.setAttribute('aria-expanded','false')}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal,.stagger,.head').forEach(el=>io.observe(el));
-const gi=document.getElementById('gal-img'),gc=document.getElementById('gal-cap'),gb=[...document.querySelectorAll('.gal-th button')];
-document.querySelectorAll('.feat>div').forEach((d,i)=>d.style.setProperty('--i',i));
-const gt=document.querySelector('.gal-th'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const show=b=>{gi.src=b.dataset.src;gi.alt=b.dataset.cap;gc.textContent=b.dataset.cap+' · fictional demo store';gb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(!still){gi.classList.remove('swap');void gi.offsetWidth;gi.classList.add('swap')}};
-let gTimer=null,gSeen=false;
-const gStop=()=>{clearInterval(gTimer);gTimer=null;gt.classList.remove('auto')};
-let gPre=false;
-const gStart=()=>{if(!gPre){gPre=true;gb.forEach(b=>{const im=new Image();im.src=b.dataset.src})}if(still||gTimer)return;gt.classList.add('auto');gTimer=setInterval(()=>{const i=gb.findIndex(x=>x.getAttribute('aria-pressed')==='true');show(gb[(i+1)%gb.length])},4500)};
-gb.forEach(b=>b.addEventListener('click',()=>{gSeen=true;gStop();show(b)}));
-new IntersectionObserver(es=>es.forEach(e=>{if(gSeen)return;e.isIntersecting?gStart():gStop()}),{threshold:.4}).observe(document.querySelector('.gal-main'));
-document.getElementById('yr').textContent=new Date().getFullYear();
-</script>
+<script src="/assets/i18n/pharmacy.js"></script>
+<script src="/assets/js/pharmacy-estimate.js"></script>
+<script src="/assets/js/pharmacy-offer.js"></script>
 </body>
 </html>
+
