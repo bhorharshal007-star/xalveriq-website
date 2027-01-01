@@ -3,198 +3,221 @@
   const el = id => document.getElementById(id);
   const all = selector => Array.from(document.querySelectorAll(selector));
   let state = x.stateFromLocation();
-  const refresh = x.setupDraft(() => state);
-  const tabs = [el('retail'),el('hospital')];
+  const refresh = x.setupDraft(() => state, patch => {
+    if (patch.type && patch.type !== state.type) {
+      state.type = patch.type;
+      if (state.plan !== 'enterprise') state.plan = patch.type === 'hospital' ? 'pro-plus' : 'basic';
+      change(patch.type === 'hospital' ? 'Hospital website selected' : 'Medical store website selected');
+    } else if (patch.plan && patch.plan !== state.plan) {
+      state.plan = patch.plan;
+      state.type = p.plans[patch.plan].type;
+      change(p.plans[patch.plan].name);
+    } else if (typeof patch.maintenance === 'boolean') {
+      state.maintenance = patch.maintenance;
+      change('Managed assistance ' + (state.maintenance ? 'added' : 'removed'));
+    } else if (patch.toggleModule) {
+      toggleModule(patch.toggleModule);
+    }
+  });
+  const typeButtons = all('[data-choose-type]');
   const modules = all('[data-module]');
   const changes = all('[data-plan]');
-  const selected = () => [...state.requests,...state.addons];
-  const oldAnchor = /^#(?:plan-)?(starter|standard|managed|dfy|hospital)$/i;
+  const selected = () => [...state.requests, ...state.addons];
+  const oldAnchor = /^#(?:plan-)?(starter|standard|managed|dfy|hospital|professional)$/i;
+  const fmt = (n, fromOnly) => (fromOnly ? 'From ' : '') + p.money(n);
+
   function draw(message = '') {
     const q = p.quote(state);
-    el('legacy').hidden = el('choose').hidden = !!q;
-    el('totals').hidden = !q;
-    tabs.forEach(tab => {
-      const active = state.type === tab.id;
-      tab.setAttribute('aria-selected',String(active));
-      tab.tabIndex = active ? 0 : -1;
-      el(tab.id+'-info').hidden = !active;
-    });
-    el('edits').checked = state.maintenance;
-    el('disclosure').checked = state.disclosure;
-    el('review').textContent = state.disclosure && state.plan !== 'enterprise'
-      ? 'Review required. Only Enterprise includes PTR/PTC publication. Your price has not changed.' : '';
+    const hasError = !q;
+    for (const id of ['legacy', 'choose']) {
+      const node = el(id);
+      if (!node) continue;
+      node.hidden = !hasError;
+      node.setAttribute('aria-hidden', String(!hasError));
+    }
+    el('totals').hidden = hasError;
+    el('totals').setAttribute('aria-hidden', String(hasError));
+    if (el('edits')) el('edits').checked = state.maintenance;
     changes.forEach(button => {
-      const id = button.dataset.plan, active = state.plan === id;
-      button.closest('article').classList.toggle('selected',active);
-      button.setAttribute('aria-pressed',String(active));
-      button.textContent = (active ? 'Selected · ' : 'Choose ') + p.plans[id].name;
+      const id = button.dataset.plan;
+      const active = !hasError && state.plan === id;
+      const plan = p.plans[id];
+      button.closest('article').classList.toggle('selected', active);
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? 'Selected · ' + plan.shortName + ' ↓' : plan.cta;
     });
     modules.forEach(button => {
       const id = button.dataset.module;
       const name = p.catalogue.find(m => m.id === id).name;
       const active = selected().includes(id);
-      button.setAttribute('aria-pressed',String(active));
-      button.textContent = active ? 'Remove ' + (p.confirmed(id) ? 'add-on' : 'request') : button.dataset.original;
-      button.setAttribute('aria-label',button.textContent + ' · ' + name);
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '✓' : '+';
+      button.setAttribute('aria-label', (active ? 'Remove ' : 'Add ') + name);
     });
     refresh();
     if (!q) {
       el('announce').textContent = message + ' Choose a current plan for a new estimate.';
       return;
     }
-    const type = state.type === 'hospital' ? 'Hospital' : 'Retail';
-    el('selection').textContent = p.plans[state.plan].name + ' · ' + type + ' pharmacy';
-    el('first-cost').textContent = p.money(q.initial);
-    el('next-cost').textContent = p.money(q.monthly);
-    el('care-note').textContent = state.maintenance ? 'With managed edits' : 'Self-service';
+    const plan = p.plans[state.plan];
+    const typeLabel = state.type === 'hospital' ? 'Hospital website' : 'Medical store website';
+    el('selection').textContent = plan.name + ' · ' + typeLabel;
+    el('estimate-heading').textContent = q.fromOnly ? 'Starting estimate' : 'Your estimate';
+    el('first-label').textContent = q.fromOnly ? 'First year (from)' : 'First-year total';
+    el('first-cost').textContent = fmt(q.firstYear, q.fromOnly);
+    el('first-sub').textContent = fmt(q.setup, q.fromOnly) + ' setup + ' + fmt(q.annual, q.fromOnly) + '/yr';
+    if (el('year2-cost')) el('year2-cost').textContent = fmt(q.year2, q.fromOnly) + '/yr';
+    if (el('care-sub')) el('care-sub').textContent = state.maintenance ? '+ ₹1,000/mo optional edits' : 'Annual renewal';
+    if (el('plan-note')) {
+      const show = state.plan === 'basic' || q.fromOnly;
+      el('plan-note').hidden = !show;
+      el('plan-note').textContent = state.plan === 'basic'
+        ? p.subdomainNote
+        : q.fromOnly
+          ? 'Final quote confirmed after scope review.'
+          : '';
+    }
     const rows = [
-      ['One-time setup',q.setup],['Plan per month',p.plans[state.plan].monthly],
-      ...(state.maintenance ? [['Managed edits per month',p.maintenance]] : []),
-      ...state.addons.map(id=>[p.catalogue.find(m=>m.id===id).name+' per month',p.fees[id].monthly]),
-      ['12-month example including setup',q.twelve]
+      ['One-time setup', fmt(q.setup, q.fromOnly)],
+      ['Year 1 subscription', fmt(q.annual, q.fromOnly)],
+      ['50% to start (after quote)', fmt(q.advance, q.fromOnly)],
+      ['50% before launch', fmt(q.balance, q.fromOnly)],
+      ['From year 2', fmt(q.year2, q.fromOnly) + '/year'],
+      ...(state.maintenance ? [['Optional managed edits (separate)', p.money(p.maintenance) + '/month']] : [])
     ];
-    el('line-items').replaceChildren(...rows.map(([label,n])=>{
+    el('line-items').replaceChildren(...rows.map(([label, val]) => {
       const row = document.createElement('div');
       const dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = label;
-      dd.textContent = p.money(n);
-      row.append(dt,dd);
+      dd.textContent = val;
+      row.append(dt, dd);
       return row;
     }));
-    el('pending').replaceChildren(...q.pending.map(text=>{
+    el('pending').replaceChildren(...q.pending.map(text => {
       const li = document.createElement('li');
       li.textContent = text;
       return li;
     }));
-    el('remove').replaceChildren(...selected().map(id=>{
+    el('remove').replaceChildren(...selected().map(id => {
       const b = document.createElement('button');
-      b.textContent = 'Remove · ' + p.catalogue.find(m=>m.id===id).name;
+      b.type = 'button';
+      b.textContent = '× ' + p.catalogue.find(m => m.id === id).name;
       b.onclick = () => {
         toggleModule(id);
         (el('remove').firstElementChild || el('download')).focus();
       };
       return b;
     }));
-    for (const [id,need] of [['request','quote'],['meet','demo']]) {
-      el(id).href = '/?industry=pharmacy&need=' + need + '&' + p.encode(state) + '#contact';
-    }
-    if (message) el('announce').textContent = message + '. ' + p.money(q.initial) + ' initially, ' + p.money(q.monthly) + ' monthly.';
+    if (el('request')) el('request').href = '#contact';
+    if (message) el('announce').textContent = message + '. ' + fmt(q.firstYear, q.fromOnly) + ' first year.';
   }
+
   function change(message) {
     const params = p.encode(state);
     state = p.parse(params);
     const hash = oldAnchor.test(location.hash) ? '#pricing' : location.hash;
-    history.pushState(null,'','?' + params + hash);
+    history.pushState(null, '', '?' + params + hash);
     draw(message);
   }
+
   function toggleModule(id) {
     const key = p.confirmed(id) ? 'addons' : 'requests';
     const active = state[key].includes(id);
-    state[key] = active ? state[key].filter(v => v !== id) : [...state[key],id];
-    change(p.catalogue.find(m=>m.id===id).name + (active ? ' removed' : ' added for ' + (key === 'addons' ? 'estimate' : 'discussion')));
+    state[key] = active ? state[key].filter(v => v !== id) : [...state[key], id];
+    change(p.catalogue.find(m => m.id === id).name + (active ? ' removed' : ' added'));
   }
-  tabs.forEach((tab,i) => {
-    tab.onclick = () => { if (tab.id !== state.type) { state.type = tab.id; change(tab.textContent); } };
-    tab.onkeydown = event => {
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-      event.preventDefault();
-      const next = tabs[event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1-i];
-      next.focus();
-      next.click();
+
+  function goContact() {
+    const target = el('contact');
+    if (target) {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      setTimeout(() => document.querySelector('#ph-form input[name="business"]')?.focus({ preventScroll: true }), 450);
+    }
+  }
+
+  typeButtons.forEach(btn => {
+    btn.onclick = () => {
+      state.type = btn.dataset.chooseType;
+      if (btn.dataset.choosePlan) state.plan = btn.dataset.choosePlan;
+      else if (state.type === 'hospital' && state.plan === 'basic') state.plan = 'pro-plus';
+      change(state.type === 'hospital' ? 'Hospital website selected' : 'Medical store website selected');
+      goContact();
     };
   });
+
+  // Selecting any plan updates the estimate and smoothly jumps straight to the WhatsApp form
   changes.forEach(b => {
     b.onclick = () => {
       state.plan = b.dataset.plan;
+      state.type = p.plans[state.plan].type;
       change(p.plans[state.plan].name);
-      x.measure('pharmacy_plan_view',state.plan);
+      x.measure('pharmacy_plan_view', state.plan);
+      goContact();
     };
   });
-  el('edits').onchange = event => {
-    state.maintenance = event.target.checked;
-    change('Managed edits ' + (state.maintenance ? 'added' : 'removed'));
-  };
-  el('disclosure').onchange = event => {
-    state.disclosure = event.target.checked;
-    change('Disclosure requirement updated');
-  };
-  modules.forEach(b => { b.dataset.original = b.textContent; b.onclick = () => toggleModule(b.dataset.module); });
-  const groups = all('[data-group]');
-  const filters = p.categories.map((label,i) => {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.onclick = () => {
-      groups.forEach((g,j) => { g.hidden = i !== j; filters[j].setAttribute('aria-pressed',String(i===j)); });
+
+  if (el('edits')) {
+    el('edits').onchange = event => {
+      state.maintenance = event.target.checked;
+      change('Managed edits ' + (state.maintenance ? 'added' : 'removed'));
     };
-    document.querySelector('.filters').append(b);
-    return b;
-  });
-  filters[0].click();
-  el('download').onclick = () => x.download('Xalveriq-'+state.plan+'-estimate.html',x.estimate(state),'text/html');
+  }
+  modules.forEach(b => { b.onclick = () => toggleModule(b.dataset.module); });
+
+  el('download').onclick = () => x.download('Xalveriq-' + state.plan + '-estimate.html', x.estimate(state), 'text/html');
   el('print').onclick = () => {
     const frame = document.createElement('iframe');
     frame.title = 'Printable estimate';
     frame.style.cssText = 'position:fixed;width:1px;height:1px;bottom:0;border:0';
     frame.onload = () => {
-      frame.contentWindow.onafterprint = () => setTimeout(() => frame.remove(),500);
+      frame.contentWindow.onafterprint = () => setTimeout(() => frame.remove(), 500);
       frame.contentWindow.print();
     };
     frame.srcdoc = x.estimate(state);
     document.body.append(frame);
   };
-  const gallery = all('.gallery a');
-  const viewer = el('viewer');
-  let current = 0;
-  function view(i) {
-    current = (i + gallery.length) % gallery.length;
-    const link = gallery[current];
-    el('large').src = link.href;
-    el('large').alt = link.firstElementChild.alt;
-    el('caption').textContent = link.nextElementSibling.textContent;
-    if (!viewer.open) viewer.showModal();
+
+  // Screenshot tour. Reduced motion uses manual steps only.
+  const slider = el('hero-slider');
+  if (slider) {
+    const slides = all('.hs-slide');
+    let idx=0;
+    const go = n => {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle('active', i === idx); s.setAttribute('aria-hidden',String(i !== idx)); });
+    };
+    go(0);
+    slider.onclick=()=>go(idx+1);
+    slider.onkeydown=e=>{
+      if(!['ArrowRight','ArrowLeft','Enter',' '].includes(e.key))return;
+      e.preventDefault();
+      go(idx+(e.key==='ArrowLeft'?-1:1));
+    };
   }
-  gallery.forEach((link,i) => link.onclick = event => {
-    if (typeof viewer.showModal !== 'function') return;
-    event.preventDefault();
-    view(i);
-  });
-  el('prev').onclick = () => view(current-1);
-  el('next').onclick = () => view(current+1);
-  el('close').onclick = () => viewer.close();
-  viewer.onkeydown = e => {
-    if (e.key === 'ArrowLeft') view(current-1);
-    if (e.key === 'ArrowRight') view(current+1);
-  };
-  const menu = el('mmenu'), button = el('menubtn');
-  function expand(open) {
-    menu.hidden = !open;
-    button.setAttribute('aria-expanded',String(open));
-    button.setAttribute('aria-label',open?'Close menu':'Open menu');
-  }
-  button.onclick = () => expand(menu.hidden);
-  menu.onclick = () => expand(false);
-  document.addEventListener('keydown',e => {
-    if (e.key === 'Escape' && !menu.hidden) { expand(false); button.focus(); }
-  });
-  addEventListener('scroll',()=>el('navwrap').classList.toggle('scrolled',scrollY>10),{passive:true});
+
   function restore() {
     state = x.stateFromLocation();
     draw();
     if (oldAnchor.test(location.hash)) el('pricing').scrollIntoView();
-    const alias = {'#why':'#type','#trust':'#faq','#plans':'#pricing'};
-    if (alias[location.hash]) document.querySelector(alias[location.hash]).scrollIntoView();
+    const alias = { '#why': '#templates', '#type': '#templates', '#hospital-templates': '#templates', '#demo': '#hero-slider', '#trust': '#faq', '#plans': '#pricing' };
+    if (alias[location.hash]) document.querySelector(alias[location.hash])?.scrollIntoView();
     if (!state.plan && location.hash === '#contact') el('ph-summary').textContent = el('legacy').textContent;
   }
-  addEventListener('popstate',restore);
-  addEventListener('pageshow',restore);
+  addEventListener('popstate', restore);
+  addEventListener('pageshow', restore);
   document.documentElement.classList.add('ph-ready');
   restore();
   el('yr').textContent = new Date().getFullYear();
-  const observer = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      x.measure('pharmacy_plan_view',state.plan);
-      observer.disconnect();
-    }
-  });
-  observer.observe(document.querySelector('.tiers'));
+
+  const reveals = all('.reveal');
+  if (reveals.length && 'IntersectionObserver' in window) {
+    const revObs = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+      }
+    }, { threshold: 0.06 });
+    reveals.forEach(r => revObs.observe(r));
+  } else {
+    reveals.forEach(r => r.classList.add('in'));
+  }
 })();

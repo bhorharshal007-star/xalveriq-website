@@ -1,15 +1,15 @@
-/* Xalveriq Pharmacy Solutions: white and medical green, built for slow phones.
-   System fonts only (no downloads), no heavy animation. */
+/* Xalveriq Pharmacy Solutions.
+   System fallbacks support Hindi when the local display font lacks a glyph. */
 :root {
-  --g: #0a7a4b;
-  --g-dark: #075c38;
+  --g: #007268;
+  --g-dark: #075856;
   --g-50: #ebf6f0;
   --g-100: #d2ecdf;
-  --ink: #12201a;
-  --muted: #55635c;
-  --line: #d9e4de;
+  --ink: #102744;
+  --muted: #455b70;
+  --line: #dbe6ef;
   --bg: #ffffff;
-  --soft: #f5f9f7;
+  --soft: #f6f9fd;
   --amber: #8a5300;
   --amber-bg: #fff3dc;
   --red: #b42318;
@@ -178,4 +178,38 @@ dialog .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   #panel-qr > *:not(.qr-wrap), .qr-wrap > *:not(.poster), .toast { display: none !important; }
   .poster { border-width: 3px; margin: 0 auto; max-width: 14cm; break-inside: avoid; }
   .poster #qr-box { width: 9cm; }
+}
+
+/* Keep the fictional storefront distinct from the main marketing pages. */
+@media screen {
+  .dash-head {background:linear-gradient(112deg,#102744 30%,#085562)}
+  .dash-head .wrap,.site-head .wrap {padding-block:20px}
+  .dash-head h1,.site-head h1 {letter-spacing:-.025em;font-size:clamp(18px,2vw,23px)}
+  .dash-head .btn:hover {background:#ffffff1a}
+  .search {background:linear-gradient(159deg,#f4f9ff 62%,#e5f6f4 62%,#e2efff);padding-block:clamp(28px,4vw,56px)}
+  .search h2 {font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.15}
+  .search .sub {margin:12px 0 24px}
+  .search input[type=search],.search select,.field input,.field select {border-color:#879fb5}
+  .search input[type=search],.search select {min-height:52px}
+  .tabs button {padding:14px 16px}
+  .tabs button[aria-selected=true] {background:#e9f8f6}
+  .stats {gap:16px;margin:20px 0}
+  .stat,.card,.med {padding:clamp(14px,2vw,24px);box-shadow:0 6px 22px -16px #17396133}
+  .stat b {font-size:clamp(28px,4vw,36px);letter-spacing:-.04em}
+  .stat {border-top:3px solid #5575d3}
+  .stat.st-in_stock {border-top-color:#12b3a4}
+  .stat.st-low {border-top-color:#ffc531}
+  .stat.st-out_of_stock {border-top-color:#ff5b57}
+  .tabs button:focus-visible,.dash-head .btn:focus-visible {outline:3px solid #2485ed;outline-offset:-4px}
+  .btn {transition:background .18s,box-shadow .18s}
+  @media(max-width:540px) {
+    .stats {gap:10px}
+    .dash-head .right {margin-left:0}
+    .site-head .wrap {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+    .site-head .logo-mark {height:36px;width:36px}
+    .banner .wrap {gap:6px}
+    .search-row,.stats,.field,.med>* {min-width:0}
+    .med {overflow-wrap:anywhere}
+  }
+  @media(prefers-reduced-motion:reduce) {.btn {transition:none}}
 }

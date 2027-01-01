@@ -45,7 +45,7 @@ export const DICT = {
     sampleData: 'sample data',
     // dashboard
     dashTitle: 'Pharmacy dashboard',
-    dashDemo: 'Demo dashboard: no sign-in and data is saved only in this browser. Client dashboards use secure sign-in and a cloud database.',
+    dashDemo: 'Demo dashboard: no sign-in and data is saved only in this browser.',
     viewSite: 'View website',
     tabOverview: 'Overview',
     tabMedicines: 'Medicines',
@@ -192,7 +192,7 @@ export const DICT = {
     loadError: 'स्टॉक सूची लोड नहीं हुई। कृपया दुकान पर कॉल करें।',
     sampleData: 'नमूना डेटा',
     dashTitle: 'फ़ार्मेसी डैशबोर्ड',
-    dashDemo: 'डेमो डैशबोर्ड: कोई लॉगिन नहीं, डेटा केवल इसी ब्राउज़र में सेव होता है। ग्राहकों के डैशबोर्ड में सुरक्षित लॉगिन और क्लाउड डेटाबेस होता है।',
+    dashDemo: 'डेमो डैशबोर्ड: कोई लॉगिन नहीं, डेटा केवल इसी ब्राउज़र में सेव होता है।',
     viewSite: 'वेबसाइट देखें',
     tabOverview: 'सारांश',
     tabMedicines: 'दवाएँ',

@@ -7,7 +7,31 @@
   const label = 'Pharmacy / medical store';
   other.innerHTML = general.innerHTML;
   document.documentElement.classList.add('ph-ready');
-  const refresh = x.setupDraft(x.stateFromLocation);
+  // Store only public quote choices in the URL. Personal details stay in the form.
+  const refresh = x.setupDraft(x.stateFromLocation, patch => {
+    const state = x.stateFromLocation();
+    if (patch.plan) {
+      state.plan = patch.plan;
+      state.type = x.ph.plans[patch.plan].type;
+    }
+    if (patch.type) {
+      state.type = patch.type;
+      if (state.plan !== 'enterprise') state.plan = patch.type === 'hospital' ? 'pro-plus' : 'basic';
+    }
+    if (typeof patch.maintenance === 'boolean') state.maintenance = patch.maintenance;
+    if (patch.toggleModule) {
+      const key = x.ph.confirmed(patch.toggleModule) ? 'addons' : 'requests';
+      const ids = new Set(state[key]);
+      if (ids.has(patch.toggleModule)) ids.delete(patch.toggleModule);
+      else ids.add(patch.toggleModule);
+      state[key] = [...ids];
+    }
+    const query = x.ph.encode(state);
+    query.set('industry', 'pharmacy');
+    query.set('need', pharmacy.elements.need.value);
+    history.replaceState(null, '', '?' + query + '#contact');
+    refresh();
+  });
   function display(on) {
     byId('general-contact').hidden = on;
     byId('ph-home').hidden = !on;
@@ -19,7 +43,7 @@
       if (general.value === label) general.selectedIndex = 0;
     }
     for (const link of document.querySelectorAll('header a[href="#contact"]')) {
-      link.textContent = on ? (pharmacy.elements.need.value === 'demo' ? 'Book a pharmacy demo' : 'Request a pharmacy quote') : 'Get free audit';
+      link.textContent = on ? (pharmacy.elements.need.value === 'demo' ? 'Book a pharmacy demo' : 'Request a pharmacy quote') : 'Discuss a workflow';
     }
     refresh();
   }
@@ -28,14 +52,14 @@
   }
   general.addEventListener('change', () => {
     if (general.value !== label) return;
-    history.pushState(null,'','/?industry=pharmacy&need=quote#contact');
+    history.pushState(null,'','/india/?industry=pharmacy&need=quote#contact');
     display(true);
     other.focus();
   });
   other.addEventListener('change', () => {
     if (other.value === label) return;
     general.value = other.value;
-    history.pushState(null,'','/#contact');
+    history.pushState(null,'','/india/#contact');
     display(false);
     byId('general-contact').classList.add('in');
     general.focus();

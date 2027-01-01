@@ -3,16 +3,25 @@
     <h2 id="ph-heading">Request a pharmacy quote</h2>
     <p id="ph-summary" class="js-only"></p>
     <a id="ph-edit" href="/industries/pharmacy/#pricing">Compare or change plans</a>
-    <p>Prepare a draft, then copy it into WhatsApp. Nothing is sent until you send it yourself.</p>
+    <p>This form lists districts in Uttar Pradesh, India. For other locations, contact us directly below.</p>
+    <p>Review the message in WhatsApp and tap Send. Nothing is sent automatically and no booking is confirmed until Xalveriq sends a written quote.</p>
     <div class="ph-actions"><a class="btn btn-sm" href="tel:CONTACT_TEL">Call Xalveriq</a>
     <a class="btn btn-sm" href="https://wa.me/CONTACT_NUMBER" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
   </div>
   <form id="ph-form" class="form js-only" novalidate>
     <div class="form-body">
-      <label>I'm interested in<select name="need"><option value="quote">Request a pharmacy quote</option><option value="demo">Book a pharmacy demo</option></select></label>
-      <div class="row2"><label>Pharmacy name<input name="business" required autocomplete="organization" maxlength="100"></label>
-      <label>City (Uttar Pradesh)<select name="city" required autocomplete="address-level2">
-        <option value="">Select city / district</option>
+      <div class="row2">
+        <label>I'm interested in<select name="need"><option value="quote">Request a pharmacy quote</option><option value="demo">Book a pharmacy demo</option></select></label>
+        <label>Website type<select name="websiteType"><option value="retail">Medical store website</option><option value="hospital">Hospital website with pharmacy section</option></select></label>
+      </div>
+      <label>Desired plan<select name="planChoice">
+        <option value="basic">Basic Medical Store — ₹2,999/year + ₹299 setup</option>
+        <option value="pro-plus">Pro Plus Hospital — ₹9,999/year + ₹1,499 setup</option>
+        <option value="enterprise">Enterprise Custom — from ₹11,999/year + from ₹4,999 setup</option>
+      </select></label>
+      <div class="row2"><label>Pharmacy / hospital name<input name="business" required autocomplete="organization" maxlength="100"></label>
+      <label>District in Uttar Pradesh<select name="city" required autocomplete="address-level2">
+        <option value="">Select a UP district</option>
         <option value="Agra">Agra</option>
         <option value="Aligarh">Aligarh</option>
         <option value="Ambedkar Nagar">Ambedkar Nagar</option>
@@ -89,15 +98,28 @@
         <option value="Unnao">Unnao</option>
         <option value="Varanasi">Varanasi</option>
       </select></label></div>
+      <label>Locality / area (optional)<input name="locality" autocomplete="address-line2" maxlength="100" placeholder="e.g. Gomti Nagar, Station Road"></label>
       <div class="row2"><label>Contact person<input name="person" required autocomplete="name" maxlength="80"></label>
       <label>Reply by<select name="method"><option>WhatsApp message</option><option>WhatsApp call</option></select></label></div>
+      <label class="check"><input name="maintenanceOpt" type="checkbox"> Include optional managed assistance (₹1,000/month — billed separately)</label>
+      <fieldset class="mod-checks"><legend>Optional add-ons to discuss</legend>
+        <label class="check"><input type="checkbox" name="reqMod" value="whatsapp"> WhatsApp automation</label>
+        <label class="check"><input type="checkbox" name="reqMod" value="billing"> Billing integration</label>
+        <label class="check"><input type="checkbox" name="reqMod" value="expiry"> Expiry &amp; returns</label>
+        <label class="check"><input type="checkbox" name="reqMod" value="audit"> Mobile stock audit</label>
+        <label class="check"><input type="checkbox" name="reqMod" value="rack"> Medicine rack locator</label>
+        <label class="check"><input type="checkbox" name="reqMod" value="ward"> Ward requests</label>
+        <label class="check"><input type="checkbox" name="reqMod" value="sheets"> Google Sheets sync</label>
+        <label class="check"><input type="checkbox" name="reqMod" value="branch"> Multi-branch stock</label>
+      </fieldset>
       <label>Business details (optional)<textarea name="notes" rows="2" maxlength="400" aria-describedby="private"></textarea></label>
-      <small id="private">Business information only. Leave out patient details, prescriptions and medicine records.</small>
+      <small id="private">Business information only. Do not send patient records, prescriptions or medicine histories.</small>
       <label class="check"><input name="consent" type="checkbox" required> I agree that Xalveriq may reply about this enquiry using the method above on the number I message from.</label>
-      <button type="submit" class="btn btn-ink">Prepare WhatsApp draft</button>
+      <button type="submit" class="btn btn-ink">Continue to WhatsApp</button>
+      <small>Review the message in WhatsApp and tap Send.</small>
       <div id="draft-result" hidden>
-        <label>Review your unsent draft<textarea id="draft-text" readonly rows="7"></textarea></label>
-        <div class="ph-actions"><button class="btn btn-sm" type="button" id="draft-copy">Copy draft</button><button id="draft-save" class="btn btn-sm" type="button">Download draft</button><a id="draft-send" class="btn btn-ink btn-sm" href="https://wa.me/CONTACT_NUMBER" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+        <label>Review your unsent WhatsApp message<textarea id="draft-text" readonly rows="8"></textarea></label>
+        <div class="ph-actions"><a id="draft-send" class="btn btn-ink btn-sm" href="https://wa.me/CONTACT_NUMBER" target="_blank" rel="noopener noreferrer">Open WhatsApp</a><button class="btn btn-sm" type="button" id="draft-copy">Copy message</button><button id="draft-save" class="btn btn-sm" type="button">Download draft</button></div>
         <small role="status" id="copy-status"></small>
       </div>
     </div>

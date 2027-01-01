@@ -1,7 +1,8 @@
 {
   "framework": null,
-  "buildCommand": "",
-  "outputDirectory": ".",
+  "installCommand": "",
+  "buildCommand": "node scripts/public-site.mjs",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/(.*)",

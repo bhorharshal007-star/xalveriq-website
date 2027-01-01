@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="weft" x1="0" y1=".62" x2=".72" y2=".02">
+      <stop stop-color="#f3fbff"/>
+      <stop offset=".24" stop-color="#bbdcff"/>
+      <stop offset=".41" stop-color="#8abaff"/>
+      <stop offset=".56" stop-color="#7373fc"/>
+      <stop offset=".68" stop-color="#b4a2fc"/>
+      <stop offset=".78" stop-color="#ffb579"/>
+      <stop offset=".9" stop-color="#ff921c"/>
+      <stop offset="1" stop-color="#ffd07b"/>
+    </linearGradient>
+    <linearGradient id="ray" x2=".87" y2=".25">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#ffe5a2"/>
+      <stop offset=".8" stop-color="#ffad40"/>
+      <stop offset="1" stop-color="#ff7e35" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".94" y2=".38">
+      <stop stop-color="#e8f5ff"/><stop offset=".42" stop-color="#9bcdff"/>
+      <stop offset=".73" stop-color="#7487ff"/><stop offset=".9" stop-color="#a3b9ff"/>
+      <stop offset="1" stop-color="#c4eaff"/>
+    </linearGradient>
+    <linearGradient id="shine" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".67" stop-color="#ddf6ff" stop-opacity=".64"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="1" y2=".1">
+      <stop stop-color="white"/><stop offset=".22" stop-color="white" stop-opacity=".08"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#edge)" d="M-55 -100 C220 447 833 234 1220 896 L1280 469 C676 236 727 -90 680 -100Z"/>
+  <path fill="url(#weft)" d="M-60 -103 C230 402 808 247 1250 850 L1250 610 C916 369 982 184 771 -103Z"/>
+  <path fill="url(#ray)" d="M136 -102 C576 71 760 348 1190 595 C910 349 907 89 660 -102Z"/>
+  <path fill="url(#shine)" d="M4 -80 C272 319 842 299 1220 867 C912 259 391 305 4 -80"/>
+  <path fill="url(#shine)" d="M228 -100 C644 126 859 144 1210 740 C953 113 571 46 228 -100"/>
+  <path fill="url(#fade)" d="M-60 -103 C225 448 833 234 1220 896 L1260 469 L1260 -110Z"/>
+</svg>
