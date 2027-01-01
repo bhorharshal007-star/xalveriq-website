@@ -1,6 +1,11 @@
 // Shared contact destinations
 window.XQ_SITE = {
   email: 'xalveriq.official@gmail.com',
+  socials: {
+    instagram: 'https://www.instagram.com/xalveriq.official/',
+    linkedin: 'https://www.linkedin.com/company/144153052/',
+    youtube: 'https://www.youtube.com/@buidxharshal'
+  },
   schedulingUrl: '', // Set only after the calendar owner verifies the destination.
   enquiryUrl: '', // Empty uses the local email composer.
 

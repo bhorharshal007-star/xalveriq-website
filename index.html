@@ -523,7 +523,31 @@ footer{border-top:1px solid var(--line);padding:36px 0 20px;font-size:14px;color
       <a href="/workflows/" class="onward">See work and demos</a>
     </div>
     <a href="/agencies/" class="partner-tile">
-      <span class="process-symbols" aria-hidden="true"><i>✳</i><i>→</i><i>✓</i></span>
+      <svg class="handoff-art" viewBox="0 0 400 90" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="handoff-rail" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#82f5ff"/><stop offset=".55" stop-color="#9987ff"/><stop offset="1" stop-color="#ffc67c"/>
+          </linearGradient>
+          <path id="handoff-path" d="M49 45H84C117 45 109 15 149 15H239C279 15 273 45 308 45H351"/>
+        </defs>
+        <g stroke="url(#handoff-rail)" stroke-width="1.6">
+          <use href="#handoff-path"/><use href="#handoff-path" transform="translate(0 90) scale(1 -1)"/>
+          <path d="M49 45H351" opacity=".5"/>
+        </g>
+        <g class="signals" stroke="white" stroke-linecap="round" stroke-width="3">
+          <use href="#handoff-path"/><use href="#handoff-path" transform="translate(0 90) scale(1 -1)"/>
+        </g>
+        <g fill="#122c65" stroke-width="1.7">
+          <rect x="1" y="21" width="48" height="48" rx="14" stroke="#88e7ff"/>
+          <rect x="173" y="21" width="48" height="48" rx="14" stroke="#b8acff"/>
+          <rect x="351" y="21" width="48" height="48" rx="14" stroke="#ffcf9a"/>
+        </g>
+        <g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke="#9ef2ff" d="M14 37H36V53H14ZM14 37L25 46L36 37"/>
+          <path stroke="#d0c5ff" d="M192 38L185 45L192 52M202 38L209 45L202 52M199 36L195 54"/>
+          <path class="approved" stroke="#ffd394" d="M365 45L372 52L386 37"/>
+        </g>
+      </svg>
       <h3>For agencies</h3>
       <p>Bring a client enquiry or onboarding process. We’ll scope a pilot, test it and hand it over to your team.</p>
       <span class="onward">Explore a partner pilot</span>

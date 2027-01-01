@@ -103,9 +103,6 @@
 .partner-tile h3{font-size:38px;color:white}
 .partner-tile p{color:#e5f2ef;font-size:17px;margin-top:14px}
 .studio .partner-tile .onward{color:#acffdf}
-.process-symbols{display:flex;gap:8px;align-items:center;margin-bottom:30px}
-.process-symbols i{display:grid;place-items:center;font:500 23px var(--body);width:42px;height:42px;border:1px solid #b7f7de7d;border-radius:13px;color:#99f1d6}
-.process-symbols i:nth-child(2){border:0;width:24px}
 .studio .faq summary{font-weight:540}
 .studio .faq a,.reading a{color:#5037e8}
 .studio .faq details[open] summary i{background:#d5eee9}
@@ -361,7 +358,6 @@ html[lang=hi] .discovery .hero-slider .hs-track:after{content:'अगली त�
 @keyframes node-in{0%{opacity:0;transform:scale(.35)}65%{opacity:1;transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes lift-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes settle-in{from{opacity:0;transform:translate3d(18px,12px,0) scale(.98)}to{opacity:1;transform:none}}
-@keyframes highlight-step{0%,70%,100%{transform:translateY(0)}15%{transform:translateY(-5px);color:white;border-color:#97dfff}35%{transform:translateY(0)}}
 @keyframes trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes float-globe{from{transform:translate(-50%,-45%) scale(.93)}to{transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:no-preference){
@@ -376,9 +372,6 @@ html[lang=hi] .discovery .hero-slider .hs-track:after{content:'अगली त�
   #about .in .story p{animation-delay:.15s}
   #about .in .story a{animation-delay:.21s}
   #about .in .partner-tile{animation:settle-in .76s cubic-bezier(.2,.8,.2,1) .16s backwards}
-  #about .in .process-symbols i{animation:highlight-step 3.6s ease .45s infinite}
-  #about .in .process-symbols i:nth-child(2){animation-delay:.71s}
-  #about .in .process-symbols i:nth-child(3){animation-delay:.97s}
   .studio .stock-example[open] .duo{animation:lift-in .38s ease-out}
   .studio .service-list tr.arrived,#pricing :is(.pc,.tier,.rate-strip>a).arrived{
     animation:lift-in .52s cubic-bezier(.2,.8,.2,1) var(--arrival,0s) backwards;
@@ -439,3 +432,56 @@ html[lang=hi] .discovery .hero-slider .hs-track:after{content:'अगली त�
   .subpage .switches button{transition:color .2s,transform .22s}
   .subpage .switches button:is(:hover,:focus-visible){transform:translateY(-2px)}
 }
+
+/* Keep the channel links together, including when the footer wraps. */
+footer .social-links{display:flex;gap:3px;align-items:center;margin-left:auto}
+footer .social-links a{display:grid;place-items:center;width:44px;height:44px;color:#233455;border-radius:50%}
+footer .social-links a:is(:hover,:focus-visible){background:#eff3ff;color:#513bec}
+footer .social-links a:focus-visible{outline:2px solid #513bec;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .social-links a{transition:background .24s,color .24s,transform .32s cubic-bezier(.2,.9,.18,1.25)}
+  .social-links a:is(:hover,:focus-visible){transform:translateY(-3px)}
+}
+
+footer .social-links .founder-channel{width:auto;display:flex;gap:9px;align-items:center;padding-inline:12px;font-size:14px;font-weight:550;border-radius:8px}
+footer .social-links .founder-channel svg{color:#db2433}
+footer .social-links{order:5;flex-basis:100%;justify-content:end;border-top:1px solid #e1e8f4;padding-top:16px}
+@media(max-width:520px){
+  footer .social-links{justify-content:space-between;gap:0}
+  footer .social-links .founder-channel{font-size:13px;padding-inline:4px;gap:6px}
+}
+
+.studio #sky{background:linear-gradient(#f7fbff,#e4f3ff 45%,#d6eaff);mask-image:linear-gradient(transparent,#000 15%);height:clamp(205px,33vw,575px)}
+.studio #playbook{scroll-margin-top:76px}
+#timeline article:after{content:"";position:absolute;width:19px;height:19px;top:-9px;left:calc(50% - 9px);border-radius:50%;border:1px solid var(--stage);opacity:0;pointer-events:none}
+#timeline article{--beat:0s}
+#timeline article:nth-child(2){--beat:2.1s}
+#timeline article:nth-child(3){--beat:4.2s}
+@keyframes process-ring{0%{opacity:0;transform:scale(.66)}8%{opacity:.76}27%,100%{opacity:0;transform:scale(2.15)}}
+@keyframes process-highlight{0%,32%,100%{transform:translateY(0)}14%{transform:translateY(-3px);color:var(--accent)}}
+@media(prefers-reduced-motion:no-preference){
+  .studio #timeline.in article:after{animation:process-ring 6.3s ease-out calc(1s + var(--beat)) infinite}
+  .studio #timeline.in article h3{animation:lift-in .55s var(--delay) backwards,process-highlight 6.3s ease-in-out calc(1s + var(--beat)) infinite}
+  #timeline article p{transition:color .4s}
+  #timeline article:hover p{color:#132648}
+}
+@media(min-width:741px) and (max-width:1000px){
+  .studio #timeline article{padding:28px 6%}
+  .studio #timeline h3{font-size:clamp(19px,2.57vw,24px)}
+}
+@media(max-width:740px){
+  .studio #sky{height:49vw}
+  #timeline article:after{top:23px;left:-26px}
+}
+
+.studio .partner-tile{background:radial-gradient(ellipse at 78% 0%,#4842a0,transparent 68%),linear-gradient(125deg,#081d50,#132d69);overflow:hidden}
+.handoff-art{display:block;width:100%;max-width:410px;margin:0 0 28px}
+.handoff-art .signals{stroke-dasharray:18 360;stroke-dashoffset:19}
+@keyframes handoff-trace{to{stroke-dashoffset:-359}}
+@keyframes handoff-check{0%,58%{stroke-dashoffset:32}76%,100%{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+  #about .in .signals use{animation:handoff-trace 3.8s cubic-bezier(.33,.1,.62,.96) infinite}
+  #about .in .signals use+use{animation-delay:.36s}
+  #about .in .approved{stroke-dasharray:32;animation:handoff-check 3.8s ease-in-out infinite}
+}
+.studio #planet{mask-image:linear-gradient(transparent,#000 10%,#000 86%,transparent 94%)}

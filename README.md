@@ -13,13 +13,13 @@ Visitors start with the studio offer, then see the tools, services, process, stu
 | Identity | The supplied Primary Logo appears in full in About. The header and footer show the symbol and name side by side using two views of the same asset. The symbol settles into place once on entry. | `assets/primary-logo.webp`, `.official-logo` and `.brand-seal` in `assets/studio.css` |
 | Navigation | Each link lifts 3 px and scales to 104% on hover or keyboard focus. Opening the mobile menu staggers links by 60 ms. Escape returns focus to the menu button. | `assets/studio.css` and `assets/js/navigation.js` |
 | Background | Two diagonal layers glide on alternating 16 and 13 second cycles. Their edges stay sharp. | `.silk` in `assets/studio.css` and `assets/silk.svg` |
-| Earth | The view begins over India. Automatic rotation is 0.061 radians per second. Mouse movement steers the view, dragging rolls both axes, and scrolling tilts the globe. Double-click or Home restores the starting position. Arrow keys rotate by 18 degrees. Space toggles motion while focused. | `initial`, `move`, `spin` and `tick` in `assets/js/globe.js` |
-| Type | The globe extracts the supplied wordmark from the square logo once. The bright lettering and smaller service strips move in opposite directions. The strip interval is 400 texture units with a 58-unit caption. | Keep `typeMask`, `makeMap` and `texture` in sync with the shader in `assets/js/sphere.js` when changing the logo or band spacing. |
-| Routes | A seeded set of arcs joins 50 geographic points. Each path has 48 segments. Travel takes roughly 3–5.4 seconds, followed by a fading trail. Markers on the far side stay hidden. | Keep `nodes` and `countries` in the same order. Coordinates are longitude then latitude. The same camera projects the land, arcs and pins. |
+| Earth | A 10.91-second opening move passes over the Atlantic, the Americas and the pole, then eases into continuous rotation. The 132 camera orientations were estimated from the supplied recording. No video is downloaded by the site. Scrolling, dragging or using the arrow keys interrupts the opening. Home and double-click return to India. Space toggles motion. | `assets/orbit.json` stores normalized rotations in x, y, z, w order. See `sampleTour` in `assets/js/globe.js`. The perspective distance is 2.23 Earth radii in both renderers. |
+| Type | The globe wraps uppercase Xalveriq lettering and smaller service strips in opposite directions. Each strip repeats every 310 texture units with a 58-unit caption. The site logo uses the supplied artwork separately. | Keep `makeMap` and `texture` in sync with the shader in `assets/js/sphere.js`. |
+| Routes | Intercontinental flights connect 50 points. Shorter routes join cities within three regional groups. Each path has 48 segments. The GPU interpolates the light along the arc and expands it at arrival. The software fallback projects the path on a smaller canvas. | Keep `nodes` and `countries` in the same order. Coordinates are longitude then latitude. The same camera projects land, arcs and pins. |
 | Landings | A visible arrival triggers a short pulse and one Demo country label. The label tracks the endpoint for 2.24 seconds. At least 2.6 seconds pass before the next highlight. No visitor location or transaction feed is used. | `showArrival` in `assets/js/globe.js` and `.landing-pin` in `assets/studio.css` |
 | Services and pricing | Newly visible rows rise into place in 65 ms increments. Opening the stock example shows a local three-step demonstration. | `assets/js/navigation.js` and `assets/js/studio.js` |
 | Workflows and agencies | Switching demo tabs reveals a sample conversation or stock result. Each workflow step lights briefly. The agency example traces the four steps in sequence. | `assets/js/workflow.js` and the subpage rules in `assets/studio.css` |
-| How we work | A pointer-responsive fan accompanies the process steps. The About seal enters on scroll. | `assets/js/horizon.js` and `assets/studio.css` |
+| How we work | Three waves of filaments rise from a moving horizon. The numbered steps pulse in order, with the timeline switching to a vertical layout on phones. The agency illustration traces an enquiry through development and handover. | `assets/js/horizon.js` and `assets/studio.css` |
 
 The globe uses WebGL 2 when supported and a smaller software canvas otherwise. It stops automatic rendering when offscreen or in a hidden tab. The operating system’s reduced-motion setting disables automatic rotation and decorative transitions. Manual globe controls remain available. Test with motion both enabled and reduced after changing timing.
 
@@ -31,7 +31,7 @@ Vercel runs `node scripts/public-site.mjs` without installing dependencies and s
 
 | Location | What it controls |
 | --- | --- |
-| assets/type.css and assets/fonts/ | DM Sans for body and headings. Local Space Grotesk Bold for globe captions and fallback lettering. Both fonts include SIL Open Font License files. |
+| assets/type.css and assets/fonts/ | DM Sans for body and headings. DM Sans Bold for globe captions. Both fonts include SIL Open Font License files. |
 | `index.html` | Company homepage, services table with pharmacy first, expandable sample stock handoff, FAQ, email enquiry and base styles |
 | `assets/orbit.css` | Shared layouts and responsive motion styles |
 | `assets/js/globe.js`, `assets/js/sphere.js`, `assets/silk.svg` and `assets/earth.json` | Interactive globe, simulated trails and simplified [Natural Earth 1:50m land](https://www.naturalearthdata.com/about/terms-of-use/) coastlines in hundredths of a degree |
@@ -68,6 +68,8 @@ Some price and contact labels also appear directly in the HTML or shared templat
 
 ## Contact and configuration
 
+The seven company pages use `socials` in `assets/config/site.js`. Instagram and LinkedIn are company profiles. YouTube currently points to the founder’s BuildXHarshal channel. If changing to a company channel, update both the URL and founder label in `assets/js/navigation.js`. A blank URL hides its icon.
+
 The homepage prepares an email locally, with a copy option. WhatsApp links prepare drafts. No message is sent until the visitor sends it. Keep private credentials and enquiry records outside the site directory. The globe and stock example are illustrations.
 
 Leave `schedulingUrl` empty until a verified calendar is available. A calendar click does not confirm a booking. The local `xq:interaction` event carries only an event name. No tracking provider is connected.
@@ -77,4 +79,3 @@ Leave `enquiryUrl` empty for email drafts. To enable direct delivery, use a trus
 ## Checks
 
 The original test command is `node --test "tests/*.test.mjs"`. Two suites use historic Git commit `1535a16`, absent from this isolated project, and some assertions describe older offers and styling. XLSX tests require the declared ExcelJS development dependency. The core, CSV and QR/language suites can run directly with Node. Lint and type checking require the development tools in the package manifest.
-

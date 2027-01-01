@@ -52,6 +52,40 @@
   addEventListener('scroll', scroll, {passive:true});
   scroll();
 
+  // Only display channels with an explicitly configured public address.
+  const footer=document.querySelector('footer .foot');
+  const channels=window.XQ_SITE?.socials;
+  if(footer && channels){
+    const group=document.createElement('nav');
+    group.className='social-links';
+    group.setAttribute('aria-label','Xalveriq on social media');
+    const icons={
+      Instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.45" cy="6.65" r=".53"/>',
+      LinkedIn:'<path stroke="none" fill="currentColor" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m1 7h3v10H5zm1.5-4.8a1.75 1.75 0 1 0 .01 3.5 1.75 1.75 0 0 0-.01-3.5M10 9v10h3v-5.3c0-3.1 3.45-3.1 3.45 0V19h3v-6.2c0-4.55-4.8-5.15-6.5-2.55V9z"/>',
+      YouTube:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 6Q3 4.5 12 4.5T22 6Q23 7 23 12T22 18Q21 19.5 12 19.5T2 18Q1 17 1 12T2 6M10 8.5v7l6-3.5z"/>'
+    };
+    for(const [name,icon] of Object.entries(icons)){
+      const address=channels[name.toLowerCase()];
+      if(!address?.startsWith('https://'))continue;
+      const link=document.createElement('a');
+      link.href=address;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      const founder=name==='YouTube';
+      link.title=founder?'BuildXHarshal on YouTube':('Xalveriq on '+name);
+      link.setAttribute('aria-label',link.title+' (opens in a new tab)');
+      link.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9">'+icon+'</svg>';
+      if(founder){
+        link.className='founder-channel';
+        const caption=document.createElement('span');
+        caption.textContent='Harshal’s founder journey';
+        link.append(caption);
+      }
+      group.append(link);
+    }
+    if(group.childElementCount)footer.append(group);
+  }
+
   const track=document.querySelector('.tool-track');
   if(track){
     const copy=track.firstElementChild.cloneNode(true);

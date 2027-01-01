@@ -15,84 +15,76 @@
   section.addEventListener('pointerleave',()=>{aimX=aimY=0;});
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI,min}=Math;
-  let w,h,view=false,shade=0;
-  let last=0,frame=0,index=0,phase=0,clock=0;
-  const rays=Array.from({length:584},(_,i)=>{
-    const depth=(i+.5)/584;
-    return [i*2.399963,depth,Math.sqrt(1-depth*depth),.81+.175*sin(i*8.122),i%11];
+  let w,h,view=false,frame=0,clock=0,last=0;
+  // Three overlapping layers. Each filament has a fixed heading and seed.
+  // A moving wave passes across neighbours instead of spinning the whole fan.
+  const rays=Array.from({length:348},(_,i)=>{
+    const band=i%3,seed=(i*.618033989)%1;
+    return {band,seed,t:(Math.floor(i/3)+seed)/116,variation:sin(17.19*i)};
   });
   const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-  const palettes=[
-    [[36,93,244],[41,146,248],[49,69,238]],
-    [[43,118,244],[46,180,215],[61,94,233]],
-    [[57,96,234],[58,152,238],[60,69,212]],
-    [[34,86,224],[54,150,247],[68,102,230]]
-  ];
   function paint(){
-    const t=phase/5, twilight=t*t*(3-2*t);
-    const next=palettes[(index+1)%4];
-    const colors=palettes[index].map((rgb,i)=>mix(rgb,next[i],twilight));
-    const r=min(w*.50,h*.93);
+    if(!w||!h)return;
+    const sunset=.5-.5*cos(clock*.38);
+    const focus=.5+.22*focusX;
+    const r=min(w*.51,h*.96);
+    const reach=min(w*.475,r*1.25);
+    const rise=motion.matches?1:1-Math.pow(1-min(1,clock/1.35),3);
     ctx.clearRect(0,0,w,h);
     ctx.save();
-    ctx.translate(w*(.5+.135*focusX),h+1);
-    // Backlight, orbiting filaments, the solar limb and a thin horizon.
-    const glow=ctx.createRadialGradient(0,0,0,0,0,r*1.24);
-    glow.addColorStop(0,'#ffb64a');
-    glow.addColorStop(.23,'rgba('+mix([255,198,87],[255,231,169],shade)+',.93)');
-    glow.addColorStop(.54,'rgba(255,216,140,.46)');
-    glow.addColorStop(1,'rgba(220,239,255,0)');
+    ctx.translate(w*(.5+.072*focusX),h+1);
+    const sky=ctx.createRadialGradient(0,0,0,0,0,h*1.18);
+    sky.addColorStop(0,'#fff5c6');
+    sky.addColorStop(.18,'rgb('+mix([255,198,89],[255,165,84],sunset)+')');
+    sky.addColorStop(.42,'rgb('+mix([225,215,181],[255,213,164],sunset)+')');
+    sky.addColorStop(.72,'rgb('+mix([189,222,255],[200,209,255],sunset)+')');
+    sky.addColorStop(1,'rgba(224,242,255,0)');
     ctx.save();
-    ctx.scale(1.55,1);
-    ctx.fillStyle=glow;
+    ctx.scale(1.67,1);
+    ctx.fillStyle=sky;
     ctx.fillRect(-w,-h-2,w*2,h+2);
     ctx.restore();
-    const blueprints=colors.map(colour=>{
-      const brush=ctx.createRadialGradient(0,0,0,0,0,r);
-      brush.addColorStop(0,'rgba(255,165,76,.38)');
-      brush.addColorStop(.32,'rgba('+colour+',.53)');
-      brush.addColorStop(.68,'rgba('+colour+',.68)');
-      brush.addColorStop(1,'rgba('+colour+',.8)');
-      return brush;
+    const colors=[[44,144,255],[45,87,245],[54,61,237]].map((a,i)=>mix(a,[[64,107,255],[88,74,236],[52,55,218]][i],sunset));
+    const strokes=colors.map(c=>{
+      const g=ctx.createRadialGradient(0,0,0,0,0,r);
+      g.addColorStop(0,'rgba(255,176,52,0)');
+      g.addColorStop(.24,'rgba(236,136,55,.54)');
+      g.addColorStop(.69,'rgba('+c+',.78)');
+      g.addColorStop(1,'rgb('+c+')');
+      return g;
     });
-    ctx.save();
-    ctx.scale(min(w*.485/r,1.23),1);
-    const length= w<630?315:rays.length;
-    for(let i=0;i<length;i++){
-      const [phi,depth,horizontal,len,accent]=rays[Math.floor(i*rays.length/length)];
-      const angle=phi+clock*.185+focusX*.49;
-      const z=horizontal*sin(angle);
-      const wave=sin(depth*13+2*angle+clock*.83);
-      const size=r*len*(.95+.046*wave-.07*focusY);
-      const x=size*horizontal*cos(angle),y=-size*depth;
-      const k=accent%3;
-      const intensity=.79+z*.2;
-      ctx.lineWidth=w<630?.68:1.04;
-      ctx.globalAlpha=intensity;
-      ctx.strokeStyle=blueprints[k];
-      ctx.beginPath();
-      ctx.moveTo(0,0);
-      ctx.lineTo(x,y);
-      ctx.stroke();
-      const dot=(w<630?1.18:2.16)*(1+z*.42)*(accent===1?1.6:.95);
-      ctx.globalAlpha=.82+z*.16;
+    for(const {band,t,seed,variation} of rays){
+      if(w<620 && seed<.35)continue;
+      const wave=sin(t*12-clock*1.04+band*.85);
+      const sweep=cos(t*5+clock*.67);
+      const near=Math.exp(-95*(t-focus)**2);
+      const angle=t*PI+.016*wave*sin(t*PI);
+      const length=(.85-band*.163+.105*variation+.055*wave+.026*sweep+
+        .085*near*(Math.abs(focusX)-focusY))*(.49+.51*rise);
+      const x=-cos(angle)*reach*length,y=-sin(angle)*r*length;
+      const k=(seed>.81?2:band);
+      const size=(w<620?1.05:1.64)*(.6+1.15*seed);
+      ctx.lineWidth=(w<620?.58:.93)*(.68+seed*.68);
+      ctx.globalAlpha=(.52+.43*seed)*(.68+rise*.32);
+      ctx.strokeStyle=strokes[k];
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(x,y);ctx.stroke();
       ctx.fillStyle='rgb('+colors[k]+')';
-      ctx.beginPath();
-      ctx.arc(x,y,dot,0,PI*2);
-      ctx.fill();
-      if(accent===1 || accent===2){
-        const p=(depth*47+clock*.27)%1;
-        ctx.globalAlpha=sin(p*PI);
-        ctx.strokeStyle='white';
-        ctx.lineWidth=dot;
-        ctx.beginPath();
-        ctx.moveTo(x*p,y*p);
-        ctx.lineTo(x*(p-.025),y*(p-.025));
-        ctx.stroke();
+      ctx.beginPath();ctx.arc(x,y,size,0,2*PI);ctx.fill();
+      if(seed>.79){
+        const p=(clock*.3+t*2.5+seed)%1;
+        ctx.globalAlpha=sin(p*PI)*.85;
+        ctx.strokeStyle='#fff';ctx.lineWidth=size*.83;
+        ctx.beginPath();ctx.moveTo(x*p,y*p);ctx.lineTo(x*(p-.038),y*(p-.038));ctx.stroke();
       }
     }
-    ctx.restore();
     ctx.globalAlpha=1;
+    const light=ctx.createRadialGradient(0,0,0,0,0,r*.42);
+    light.addColorStop(0,'#fff');
+    light.addColorStop(.13,'#fffadc');
+    light.addColorStop(.46,'rgba(255,197,76,.55)');
+    light.addColorStop(1,'rgba(255,153,0,0)');
+    ctx.fillStyle=light;
+    ctx.fillRect(-r,-r,r*2,r+2);
     ctx.restore();
   }
   function schedule(){
@@ -105,9 +97,7 @@
 
     last=now;
     clock+=dt;
-    phase=clock%5;
-    index=Math.floor(clock/5)%palettes.length;
-    shade=.46*(1-cos(clock*.34));
+
     focusX+=(aimX-focusX)*(1-Math.exp(-dt*7));
     focusY+=(aimY-focusY)*(1-Math.exp(-dt*7));
     paint();
@@ -120,7 +110,7 @@
   });
   document.addEventListener('visibilitychange',schedule);
   new ResizeObserver(()=>{
-    const scale=min(devicePixelRatio,1.5);
+    const scale=min(devicePixelRatio,2);
     w=canvas.clientWidth;h=canvas.clientHeight;
     canvas.width=w*scale;canvas.height=h*scale;
     ctx.scale(scale,scale);paint();

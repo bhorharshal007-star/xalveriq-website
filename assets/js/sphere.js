@@ -38,80 +38,128 @@ window.xqSphere = function createSphere(canvas, paths, sparks) {
       float r2=dot(pos,pos);
       if(r2>1.) discard;
       float z=sqrt(1.-r2);
-      vec3 n=camera*vec3(pos,z);
+      const float d=2.23;
+      const float f2=d*d-1.;
+      float t=(d-z)/(f2+r2);
+      vec3 n=camera*vec3(pos*sqrt(f2)*t,d-f2*t);
       vec2 uv=vec2(.5+atan(n.x,n.z)*.159154943, .5-asin(clamp(n.y,-1.,1.))*.318309886);
-      float line=(uv.y*2048.-802.)/400.;
-      float speed=mix(-1.45,1.,step(.145,fract(line))) * (1.-2.*mod(floor(line),2.));
+      float line=(uv.y*2048.-869.)/310.;
+      float speed=mix(-1.45,1.,step(.187097,fract(line))) * (1.-2.*mod(floor(line),2.));
       float level=clamp(log2(detail/max(.06,z)),0.,3.);
       vec4 coast=textureLod(land,uv,level);
-      vec3 bands=textureLod(typeMap,uv+vec2(time*.012*speed,0.),level).rgb;
+      vec3 bands=textureLod(typeMap,uv+vec2(time*.006*speed,0.),level).rgb;
       vec3 tint=mix(bands,coast.rgb,coast.a);
-      tint*=1.-.2*smoothstep(.46,1.,r2);
+      tint*=1.-.085*smoothstep(.65,1.,r2);
       tint+=vec3(.053,.064,.086)*max(.0,.58-dot(pos+.35,pos+.35));
       tint=mix(tint,vec3(.67,.79,1.),.53*pow(1.-z,5.));
       colour=vec4(tint,1.);
     }`);
+  // Each arc is a screen-space strip. Vary its width and light along the
+  // path, so that both high-DPI and standard displays get a tapered trail.
   const routes=program(`
     layout(location=0) in vec3 spot;
     layout(location=1) in vec4 timing;
     layout(location=2) in vec3 pigment;
+    layout(location=3) in vec3 tangent;
     uniform mat3 camera;
     uniform float time, scale;
     out vec4 tint;
     out vec3 coord;
+    out float across,age;
+    const float d=2.23;
+    vec3 mapPoint(vec3 world){
+      vec3 eye=transpose(camera)*world;
+      eye.xy*=sqrt(d*d-1.)/(d-eye.z);
+      return eye;
+    }
     void main(){
-      coord=transpose(camera)*spot;
-      gl_Position=vec4(coord.xy*vec2(.716,-.716),0,1);
-      float age=fract(timing.y+time*timing.z)*1.38-timing.x;
-      float tail=smoothstep(-.028,.002,age)*(1.-smoothstep(.02,.68,age));
-      float size=timing.w;
-      float alpha=size>0. ? .76+.21*sin(time*1.85+timing.y) : tail;
-      if(size<0.){
-        size=-size;
-        alpha=1.-smoothstep(.0,.026,abs(age));
+      coord=mapPoint(spot);
+      vec2 screen=coord.xy;
+      age=fract(timing.y+time*timing.z)*1.38-timing.x;
+      across=timing.w;
+      float alpha=1.;
+      gl_PointSize=1.;
+      if(abs(across)==1.){
+        vec2 delta=mapPoint(spot+tangent).xy-screen;
+        vec2 normal=vec2(-delta.y,delta.x)/max(.000001,length(delta));
+        screen+=normal*across*.013;
+      }else{
+        float size=abs(across);
+        if(across<0.){
+          float progress=fract(timing.y+time*timing.z)*1.38;
+          // A single vertex per moving light. Interpolate on the great
+          // circle between the two unit vectors, then raise it above land.
+          float theta=acos(clamp(dot(spot,tangent),-.99999,.99999));
+          float t=min(progress,1.);
+          vec3 v=(sin((1.-t)*theta)*spot+sin(t*theta)*tangent)/sin(theta);
+          coord=mapPoint(v*(1.+timing.x*sin(3.14159265*t)));
+          screen=coord.xy;
+          float burst=smoothstep(.95,1.,progress);
+          size*=1.+burst*2.25;
+          alpha=1.-smoothstep(1.,1.15,progress);
+        }else{
+          alpha=.7+.26*sin(time*2.4+timing.y);
+          size*=1.+.2*sin(time*2.1+timing.y);
+        }
+        gl_PointSize=max(1.,scale*size);
       }
-      if(size>0. && alpha<.003)gl_Position=vec4(2.,2.,0.,1.);
-      gl_PointSize=max(1.,scale*size*(1.+.18*sin(time*1.85+timing.y)));
+      gl_Position=vec4(screen*vec2(.716,-.716),0,1);
       tint=vec4(pigment,alpha);
     }`,`
     in vec4 tint;
     in vec3 coord;
+    in float across,age;
     uniform bool points;
     out vec4 colour;
     void main(){
-      if(coord.z<0. && dot(coord.xy,coord.xy)<1.) discard;
+      if(coord.z<1./2.23 && dot(coord.xy,coord.xy)<1.)discard;
       colour=tint;
       if(points){
-        float d=length(gl_PointCoord-.5)*2.;
-        colour.a*=1.-smoothstep(.18,1.,d);
-        colour.rgb=mix(vec3(1.),colour.rgb,smoothstep(.18,.45,d));
+        float r=length(gl_PointCoord-.5)*2.;
+        float core=1.-smoothstep(.14,.34,r);
+        colour.a*=min(1.,core+.56*exp(-r*r*5.5));
+        colour.rgb=mix(colour.rgb,vec3(1.),1.-smoothstep(.05,.16,r));
+      }else{
+        float trail=smoothstep(-.006,.012,age)*(1.-smoothstep(.05,.82,age));
+        float edge=abs(across);
+        float width=.06+.21*trail;
+        float line=1.-smoothstep(width*.4,width+.13,edge);
+        colour.a*=trail*(.86*line+.24*exp(-edge*edge*4.));
+        colour.rgb=mix(tint.rgb,vec3(1.),line*.34*exp(-age*age*90.));
       }
     }`);
   const vertices=[];
+  const rgbOf=colour=>[1,3,5].map(i=>parseInt(colour.slice(i,i+2),16)/255);
+  const indices=[];
   for(const {path,phase,rate,colour} of paths){
-    const rgb=[1,3,5].map(i=>parseInt(colour.slice(i,i+2),16)/255);
-    for(let i=1;i<path.length;i++){
-      for(const j of [i-1,i])vertices.push(...path[j],j/(path.length-1),phase,rate,0,...rgb);
+    const rgb=rgbOf(colour);
+    for(let j=0;j<path.length;j++){
+      const prev=path[Math.max(0,j-1)],next=path[Math.min(path.length-1,j+1)];
+      const tangent=next.map((v,k)=>(v-prev[k])*.5);
+      const base=vertices.length/13;
+      for(const side of [-1,1])vertices.push(...path[j],j/(path.length-1),phase,rate,side,...rgb,...tangent);
+      if(j)indices.push(base-2,base-1,base,base,base-1,base+1);
     }
   }
-  const count=vertices.length/10;
+  const count=vertices.length/13;
   for(const [x,y,z,phase,r] of sparks){
-    const rgb=phase<2?[1,.57,.18]:phase<4?[.24,.85,1]:[.94,.97,1];
-    vertices.push(x,y,z,0,phase,0,r*5.4,...rgb);
+    const rgb=phase<1.6?[1,.28,.12]:phase<3.1?[.08,1,.95]:phase<4.9?[.97,.42,1]:[.94,.97,1];
+    vertices.push(x,y,z,0,phase,0,r*7.6,...rgb,0,0,0);
   }
-  // A brief highlight travels with each route. Only its leading point is lit.
   for(const {path,phase,rate,colour} of paths){
-    const rgb=[1,3,5].map(i=>parseInt(colour.slice(i,i+2),16)/255);
-    for(let j=0;j<path.length;j++)vertices.push(...path[j],j/(path.length-1),phase,rate,-7,...rgb);
+    const height=Math.hypot(...path[24])-1;
+    vertices.push(...path[0],height,phase,rate,-10,...rgbOf(colour),...path[48]);
   }
-  const pointCount=vertices.length/10-count;
+  const pointCount=vertices.length/13-count;
   const vao=gl.createVertexArray();
   gl.bindVertexArray(vao);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
-  for(const [index,size,offset] of [[0,3,0],[1,4,12],[2,3,28]]){
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+  for(const [index,size,offset] of [[0,3,0],[1,4,12],[2,3,28],[3,3,40]]){
     gl.enableVertexAttribArray(index);
-    gl.vertexAttribPointer(index,size,gl.FLOAT,false,40,offset);
+    gl.vertexAttribPointer(index,size,gl.FLOAT,false,52,offset);
   }
   const detail=globe.locate('detail'),scale=routes.locate('scale'),points=routes.locate('points');
   const matrix=new Float32Array(9);
@@ -133,14 +181,16 @@ window.xqSphere = function createSphere(canvas, paths, sparks) {
     gl.disable(gl.BLEND);
     gl.bindVertexArray(null);
     globe.use(matrix,clock);
-    gl.uniform1f(detail,910./canvas.width);
+    gl.uniform1f(detail,610./canvas.width);
     gl.drawArrays(gl.TRIANGLES,0,3);
     gl.enable(gl.BLEND);
     gl.bindVertexArray(vao);
     routes.use(matrix,clock);
     gl.uniform1f(scale,canvas.width*.00138);
     gl.uniform1i(points,0);
-    gl.drawArrays(gl.LINES,0,count);
+    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform1i(points,1);
     gl.drawArrays(gl.POINTS,count,pointCount);
   }
